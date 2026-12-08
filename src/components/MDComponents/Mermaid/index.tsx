@@ -30,6 +30,25 @@ const mermaidConfig: MermaidConfig = {
   },
 };
 
+// Flowchart-only build: `mermaid/slim` bundles no diagrams, so only the
+// flowchart diagram is pulled in. Created once, shared by all diagrams.
+let mermaidPromise: Promise<{
+  render: (id: string, text: string) => Promise<{ svg: string }>;
+}> | null = null;
+
+function getMermaid() {
+  mermaidPromise ??= (async () => {
+    const [{ createMermaid }, { flowchart }] = await Promise.all([
+      import('mermaid/slim'),
+      import('@mermaid-js/diagram-flowchart'),
+    ]);
+    const mermaid = createMermaid({ diagrams: [flowchart] });
+    mermaid.initialize(mermaidConfig);
+    return mermaid;
+  })();
+  return mermaidPromise;
+}
+
 function useIsVisible(ref: React.RefObject<HTMLElement | null>) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -57,13 +76,9 @@ export default function Mermaid({ chart }: { chart: string }) {
     if (!visible) return;
     let cancelled = false;
     (async () => {
-      const { default: mermaid } = await import('mermaid');
       try {
-        mermaid.initialize(mermaidConfig);
-        const { svg } = await mermaid.render(
-          id,
-          chart.replaceAll('\\n', '\n')
-        );
+        const mermaid = await getMermaid();
+        const { svg } = await mermaid.render(id, chart.replaceAll('\\n', '\n'));
         if (!cancelled) setSvg(svg);
       } catch (error) {
         console.error('Error while rendering mermaid', error);
@@ -77,7 +92,7 @@ export default function Mermaid({ chart }: { chart: string }) {
   return (
     <div
       ref={ref}
-      style={{ overflowX: 'auto', margin: '1.5rem 0', textAlign: 'center' }}
+      style={{ textAlign: 'center' }}
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   );
