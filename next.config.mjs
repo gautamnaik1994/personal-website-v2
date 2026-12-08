@@ -13,7 +13,7 @@ import rehypeUnwrapImages from 'rehype-unwrap-images';
 import withSerwistInit from '@serwist/next';
 import rehypePrettyCode from 'rehype-pretty-code';
 import withBundleAnalyzer from '@next/bundle-analyzer';
-import { remarkMermaid } from '@theguild/remark-mermaid';
+import remarkMermaid from './src/utils/remarkMermaid.mjs';
 const currentDir = path.resolve(process.cwd());
 
 console.log(currentDir);

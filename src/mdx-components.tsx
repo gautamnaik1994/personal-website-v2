@@ -16,6 +16,7 @@ import Alert from '@/components/MDComponents/Alert';
 import Image from '@/components/MDComponents/CustomImage';
 import ExpandableSeeMore from '@/components/MDComponents/ExpandableSeeMore';
 import { Aside } from '@/components/MDComponents/Aside';
+import Mermaid from '@/components/MDComponents/Mermaid';
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
@@ -32,6 +33,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     Alert: Alert,
     img: Image,
     Aside: Aside,
+    Mermaid: Mermaid,
     ExpandableSeeMore: ExpandableSeeMore,
     blockquote: BlockQuote,
     // code: Code,
