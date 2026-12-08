@@ -15,6 +15,7 @@ interface Props {
   readTime: string;
   banner: ImageData;
   className?: string;
+  priority?: boolean;
 }
 
 const PostItemMain = ({
@@ -26,10 +27,11 @@ const PostItemMain = ({
   readTime,
   banner,
   className = ``,
+  priority = false,
 }: Props): React.ReactElement => (
   <div className={`${styles.PostItem}  ${className}`}>
     <div className={styles[`img-container`]}>
-      <Image src={banner} alt={title} />
+      <Image src={banner} alt={title} priority={priority} />
     </div>
     <Link
       title={`Read more about ${title}`}

@@ -34,15 +34,18 @@ export default function BlogGrid({
         <CategoryList activeCategory={title} />
         <div className={styles.Grid}>
           {posts.map(
-            ({
-              slug,
-              title,
-              date,
-              categories,
-              bannerPath,
-              readingTime,
-              description,
-            }) => (
+            (
+              {
+                slug,
+                title,
+                date,
+                categories,
+                bannerPath,
+                readingTime,
+                description,
+              },
+              index
+            ) => (
               <PostItemMain
                 key={slug}
                 link={slug}
@@ -52,6 +55,7 @@ export default function BlogGrid({
                 categories={categories}
                 readTime={readingTime.text}
                 banner={bannerPath}
+                priority={index < 3}
               />
             )
           )}

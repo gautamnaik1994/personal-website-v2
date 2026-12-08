@@ -5,5 +5,6 @@ Disallow: /vim
 Disallow: /Vim
 Disallow: /blog/2
 Disallow: /blog/case study/
+Disallow: /blog/category/web-development
 
 Sitemap: https://www.gautamnaik.com/sitemap.xml
