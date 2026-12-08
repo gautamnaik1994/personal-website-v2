@@ -2,7 +2,7 @@ const siteMetaData = {
   siteUrl: `https://www.gautamnaik.com`,
   ogImage: `https://www.gautamnaik.com/img/og-image.png`,
   title: `Gautam Naik`,
-  description: `Gautam Naik is a Software Engineer, Data Scientist, and Machine Learning Engineer. He is passionate about building innovative solutions that leverage the power of data and machine learning to solve real-world problems.`,
+  description: `Gautam Naik is a Software Engineer, Data Scientist, and AI/ML Engineer. He is passionate about building innovative solutions that leverage the power of data and machine learning to solve real-world problems.`,
   projectPageDescription: `A showcase of my software engineering and AI/Machine learning projects.`,
   keywords: [
     `responsive web design`,
@@ -24,7 +24,11 @@ const siteMetaData = {
     `data analysis`,
     `data visualization`,
     `data engineering`,
+    `software engineering`,
     `artificial intelligence`,
+    `generative AI`,
+    `deep learning`,
+    `natural language processing`,
     `cloud computing`,
   ],
 };

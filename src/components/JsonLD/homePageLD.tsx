@@ -8,7 +8,7 @@ export default async function JsonLD() {
     '@type': `Person`,
     name: siteMetaData.title,
     url: siteMetaData.siteUrl,
-    jobTitle: `Software Engineer, Data Scientist, Machine Learning Engineer`,
+    jobTitle: `Software Engineer, Data Scientist, AI/ML Engineer`,
     description: siteMetaData.description,
     image: `${siteMetaData.siteUrl}/icons/icon-512x512.png`,
     email: `gautamnaik1994@gmail.com`,
@@ -19,22 +19,12 @@ export default async function JsonLD() {
         name: `Padre Conceicao College of Engineering`,
         url: `https://pccegoa.edu.in/`,
       },
-      {
-        '@type': `EducationalOrganization`,
-        name: `Woolf University`,
-        url: `https://woolf.university/`,
-      },
     ],
     hasCredential: [
       {
         '@type': `EducationalOccupationalCredential`,
         name: `Bachelor of Computer Science`,
         educationalLevel: `BachelorDegree`,
-      },
-      {
-        '@type': `EducationalOccupationalCredential`,
-        name: `Masters in Computer Science: AI and ML`,
-        educationalLevel: `MasterDegree`,
       },
     ],
     skills: [
@@ -55,6 +45,11 @@ export default async function JsonLD() {
       },
       {
         '@type': `DefinedTerm`,
+        name: `AI/ML Engineering`,
+        description: `Building AI/ML systems`,
+      },
+      {
+        '@type': `DefinedTerm`,
         name: `Backend Development`,
         description: `Building server-side applications`,
       },
@@ -70,6 +65,12 @@ export default async function JsonLD() {
       `Game Development`,
       `Progressive Web Apps`,
       `Unity Game Development`,
+      `AI/ML`,
+      `Data Science`,
+      `Machine Learning`,
+      `Deep Learning`,
+      `Natural Language Processing`,
+      `Generative AI`,
       `Photoshop`,
       `Illustrator`,
       `Figma`,
