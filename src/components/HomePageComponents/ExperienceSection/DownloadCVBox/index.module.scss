@@ -3,7 +3,7 @@
   padding: 18px;
   padding-bottom: 25px;
   background: var(--sideCardColor);
-  border-radius: 8px;
+  border-radius: var(--globalBorderRadius);
   min-height: 290px;
   display: flex;
   flex-direction: column;

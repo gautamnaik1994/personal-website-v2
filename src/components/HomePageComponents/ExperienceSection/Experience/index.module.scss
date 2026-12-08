@@ -9,7 +9,7 @@
 
 .Experience {
   padding: 40px 18px 30px 18px;
-  border-radius: 8px;
+  border-radius: var(--globalBorderRadius);
   background: var(--cardColor);
   box-shadow: var(--cardShadow);
   display: flex;

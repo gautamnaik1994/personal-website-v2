@@ -1,7 +1,7 @@
 .ProjectItemStyles {
   padding: 15px;
   margin-bottom: 40px;
-  border-radius: 8px;
+  border-radius: var(--globalBorderRadius);
   background-color: var(--cardColor);
   box-shadow: var(--cardShadow);
   position: relative;

@@ -9,7 +9,7 @@
     display: inline-block;
     border: 2px dashed grey;
     padding: 15px 50px;
-    border-radius: 8px;
+    border-radius: var(--globalBorderRadius);
   }
   @include desktop {
     width: 680px;

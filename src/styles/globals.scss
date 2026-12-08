@@ -218,12 +218,12 @@ body {
   --fontWeightLight: 300;
   --theme: dark;
   --primary: #2196f3;
-  --primaryRgb: 33, 150, 243;
+  // --primaryRgb: 33, 150, 243;
   --accent: #ee5651;
   --tertiary: #ffc107;
   // --bodyBackgroundColor: #212738;
   --bodyBackgroundColor: hsl(224 26% 15% / 1);
-  --bodyBackgroundColorRgb: 28, 34, 48;
+  // --bodyBackgroundColorRgb: 28, 34, 48;
   --bodyColor: #b5c3d1;
   --cardColor: hsl(223 26% 22% / 1);
   --sideCardColor: #0d1117;
@@ -233,6 +233,7 @@ body {
   --desktop: 992px;
   --globalBlurRadius: 30px;
   --globalBlurTransparency: 50%;
+  --globalBorderRadius: 16px;
   // --cardColor: rgba(42, 50, 71, var(--globalBlurTransparency));
   // --sideCardColor: rgba(13, 17, 23, var(--globalBlurTransparency));
 }
@@ -377,7 +378,7 @@ a {
 .blog-wide-section {
   width: 100% !important;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--globalBorderRadius);
   max-width: 1366px;
 }
 

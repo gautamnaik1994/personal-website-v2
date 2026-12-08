@@ -1,7 +1,7 @@
 .LinkBox {
   background: var(--sideCardColor);
   padding: 20px;
-  border-radius: 8px;
+  border-radius: var(--globalBorderRadius);
   box-shadow: var(--cardShadow);
   position: relative;
   overflow: hidden;

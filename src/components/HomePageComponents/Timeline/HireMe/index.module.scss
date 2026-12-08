@@ -1,7 +1,7 @@
 .StyledHireMe {
   padding: 30px;
   background: var(--sideCardColor);
-  border-radius: 8px;
+  border-radius: var(--globalBorderRadius);
   min-height: 350px;
   display: flex;
   flex-direction: column;

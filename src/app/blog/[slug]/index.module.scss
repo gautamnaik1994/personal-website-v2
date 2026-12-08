@@ -22,7 +22,7 @@
   }
   pre {
     padding: 15px;
-    border-radius: 8px;
+    border-radius: var(--globalBorderRadius);
     border: 1px solid #4c4c4c;
     code {
       font-size: 12px;
@@ -71,7 +71,7 @@
     margin-right: auto;
     width: 1140px;
     img {
-      border-radius: 8px;
+      border-radius: var(--globalBorderRadius);
     }
   }
 }

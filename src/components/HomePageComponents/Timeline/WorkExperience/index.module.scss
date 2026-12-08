@@ -41,7 +41,7 @@
 
 .WorkExperienceMainItem {
   --gap: 28px;
-  border-radius: 8px;
+  border-radius: var(--globalBorderRadius);
   margin-bottom: 1rem;
   margin-top: var(--gap);
   background-color: var(--cardColor);

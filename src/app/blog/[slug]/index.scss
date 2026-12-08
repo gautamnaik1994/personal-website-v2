@@ -57,7 +57,7 @@ figure[data-rehype-pretty-code-figure] {
 .blog-wide-section {
   width: 100% !important;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--globalBorderRadius);
   max-width: 1366px;
 }
 

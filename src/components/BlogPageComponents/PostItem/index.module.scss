@@ -2,7 +2,7 @@
   padding: 15px;
   overflow: hidden;
   z-index: 0;
-  border-radius: 8px;
+  border-radius: var(--globalBorderRadius);
   background-color: var(--cardColor);
   white-space: normal;
   box-shadow: var(--cardShadow);

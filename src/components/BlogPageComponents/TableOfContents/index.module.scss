@@ -1,7 +1,7 @@
 .TOC {
   background: var(--sideCardColor);
   padding: 20px 15px;
-  border-radius: 8px;
+  border-radius: var(--globalBorderRadius);
   margin-top: 2rem;
   & > ul {
     margin-bottom: 0;

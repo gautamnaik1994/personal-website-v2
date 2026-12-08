@@ -1,5 +1,5 @@
 .Skill {
-  border-radius: 8px;
+  border-radius: var(--globalBorderRadius);
   background-color: var(--cardColor);
   padding: 15px;
   padding-top: 25px;
