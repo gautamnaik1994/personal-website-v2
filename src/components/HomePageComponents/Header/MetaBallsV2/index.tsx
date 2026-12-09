@@ -41,15 +41,58 @@ const Metaballs: React.FC = () => {
   const webGLMetaballs = useMemo(() => new WebGLMetaballs(state), [state]);
 
   useEffect(() => {
-    webGLMetaballs.cancelAll();
-
     const canvasElem = canvasRef.current;
-    if (canvasElem) {
-      webGLMetaballs.initialize(canvasElem);
-    }
+    if (!canvasElem) return;
+
+    webGLMetaballs.initialize(canvasElem);
+
+    const reducedMotion = window.matchMedia(`(prefers-reduced-motion: reduce)`);
+    let visible = true;
+
+    // Animate only while the header is on screen and motion is allowed;
+    // otherwise keep a still frame.
+    const sync = () => {
+      if (visible && !reducedMotion.matches) {
+        webGLMetaballs.start();
+      } else {
+        webGLMetaballs.stop();
+        webGLMetaballs.draw();
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(canvasElem);
+    reducedMotion.addEventListener(`change`, sync);
+
+    const onPointerMove = (e: PointerEvent) => {
+      // Touch is for scrolling, not hovering
+      if (e.pointerType === `touch`) {
+        webGLMetaballs.setPointer(null);
+        return;
+      }
+      webGLMetaballs.setPointer(e.clientX, e.clientY);
+    };
+    const onPointerOut = (e: PointerEvent) => {
+      // relatedTarget is null when the pointer leaves the window
+      if (e.relatedTarget === null) webGLMetaballs.setPointer(null);
+    };
+    const onBlur = () => webGLMetaballs.setPointer(null);
+
+    window.addEventListener(`pointermove`, onPointerMove, { passive: true });
+    window.addEventListener(`pointerout`, onPointerOut);
+    window.addEventListener(`blur`, onBlur);
 
     return () => {
-      webGLMetaballs.cancelAll();
+      webGLMetaballs.stop();
+      observer.disconnect();
+      reducedMotion.removeEventListener(`change`, sync);
+      window.removeEventListener(`pointermove`, onPointerMove);
+      window.removeEventListener(`pointerout`, onPointerOut);
+      window.removeEventListener(`blur`, onBlur);
+      webGLMetaballs.setPointer(null);
     };
   }, [webGLMetaballs]);
 

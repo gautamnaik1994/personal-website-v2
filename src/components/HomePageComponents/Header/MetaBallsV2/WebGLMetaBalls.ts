@@ -1,4 +1,3 @@
-// ts-nocheck
 interface MetaBallObject {
   key: number;
   x: number;
@@ -26,8 +25,6 @@ interface IState {
 const webglOptions = {
   powerPreference: `high-performance`,
   antialias: false,
-  transparent: true,
-  resolution: 0.1,
   alpha: false,
   desynchronized: true,
   depth: false,
@@ -36,18 +33,38 @@ const webglOptions = {
   preserveDrawingBuffer: true,
 };
 
+// Ball velocities were tuned when the loop effectively ran at ~30fps
+// (setTimeout + rAF stacked). Keep that apparent speed, but at any refresh rate.
+const BASE_FRAME_MS = 1000 / 30;
+// Longest time step we simulate, so returning from a background tab doesn't jump.
+const MAX_FRAME_MS = 50;
+
+const CURSOR_BALL_RADIUS = 80;
+const CURSOR_EASE = 0.15;
+const ATTRACT_RANGE = 380;
+const ATTRACT_STRENGTH = 0.06;
+const MAX_SPEED_FACTOR = 2.5;
+const DRAG_PER_FRAME = 0.99;
+
 export class WebGLMetaballs {
   private gl: WebGLRenderingContext | null = null;
+  private canvas: HTMLCanvasElement | null = null;
   private metaballsHandle: WebGLUniformLocation | null = null;
   private bgColorUniformLocation: WebGLUniformLocation | null = null;
   private animationRequest: number | null = null;
-  private timerID: ReturnType<typeof setTimeout> | null = null;
+  private running = false;
+  private lastTime: number | null = null;
   private CANVAS_WIDTH: number = 0;
   private CANVAS_HEIGHT: number = 0;
   private CANVAS_CENTER_X: number = 0;
   private CANVAS_CENTER_Y: number = 0;
   private metaBalls: Array<MetaBallObject> = [];
   private state: IState;
+  // x, y, r for every ball plus the cursor ball (last), reused every frame
+  private gpuData: Float32Array = new Float32Array(0);
+  // Pointer position in viewport (client) coordinates, null when absent
+  private pointer: { x: number; y: number } | null = null;
+  private cursorBall = { x: 0, y: 0, r: 0 };
 
   constructor(state: IState) {
     this.state = state;
@@ -63,17 +80,9 @@ export class WebGLMetaballs {
       : this.CANVAS_WIDTH / (this.state.radiusDivider * 100);
   };
 
-  cancelAll = (): void => {
-    const cancelAnimationFrame = window.cancelAnimationFrame;
-    if (this.animationRequest !== null) {
-      cancelAnimationFrame(this.animationRequest);
-    }
-    if (this.timerID !== null) {
-      clearTimeout(this.timerID);
-    }
-  };
-
+  // Sets up GL and the balls. Does not start animating: call start() or draw().
   initialize(canvasElem: HTMLCanvasElement): void {
+    this.canvas = canvasElem;
     this.CANVAS_HEIGHT =
       canvasElem.parentElement?.clientHeight || this.state.canvasHeight;
     this.CANVAS_WIDTH =
@@ -97,20 +106,96 @@ export class WebGLMetaballs {
       return;
     }
 
+    this.gpuData = new Float32Array(3 * (this.state.ballCount + 1));
+    this.metaBalls = [];
+    this.cursorBall = { x: 0, y: 0, r: 0 };
     this.setupGL(this.gl);
     this.renderBalls(this.state.ballCount);
     this.changeBackground();
-    this.step();
+    this.draw();
   }
 
-  step = (): void => {
-    const requestAnimationFrame = window.requestAnimationFrame;
+  // Latest pointer position in client coordinates; null when it left the page.
+  setPointer(clientX: number | null, clientY?: number): void {
+    this.pointer =
+      clientX === null || clientY === undefined
+        ? null
+        : { x: clientX, y: clientY };
+  }
 
-    const ballCount = this.state.ballCount;
+  start = (): void => {
+    if (this.running || !this.gl) return;
+    this.running = true;
+    this.lastTime = null;
+    this.animationRequest = requestAnimationFrame(this.step);
+  };
+
+  stop = (): void => {
+    this.running = false;
+    this.lastTime = null;
+    if (this.animationRequest !== null) {
+      cancelAnimationFrame(this.animationRequest);
+      this.animationRequest = null;
+    }
+  };
+
+  step = (time: number): void => {
+    if (!this.running) return;
+
+    const dt = Math.min(
+      this.lastTime === null ? BASE_FRAME_MS : time - this.lastTime,
+      MAX_FRAME_MS
+    );
+    this.lastTime = time;
+    this.update(dt / BASE_FRAME_MS);
+    this.draw();
+
+    this.animationRequest = requestAnimationFrame(this.step);
+  };
+
+  // Pointer in canvas pixels (GL origin is bottom-left), or null if outside.
+  private getCanvasPointer = (): { x: number; y: number } | null => {
+    if (!this.pointer || !this.canvas) return null;
+    const rect = this.canvas.getBoundingClientRect();
+    const x = this.pointer.x - rect.left;
+    const y = rect.bottom - this.pointer.y;
+    if (x < 0 || y < 0 || x > rect.width || y > rect.height) return null;
+    return { x, y };
+  };
+
+  private update = (frameScale: number): void => {
+    const { xSpeed, ySpeed, ballCount } = this.state;
+    const cruiseSpeed = Math.max(xSpeed, ySpeed);
+    const maxSpeed = cruiseSpeed * MAX_SPEED_FACTOR;
+    const drag = Math.pow(DRAG_PER_FRAME, frameScale);
+    const pointer = this.getCanvasPointer();
 
     for (let i = 0; i < ballCount; i++) {
       const mb: MetaBallObject = this.metaBalls[i];
-      mb.x += mb.vx;
+
+      if (pointer) {
+        const dx = pointer.x - mb.x;
+        const dy = pointer.y - mb.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 1 && dist < ATTRACT_RANGE) {
+          const force =
+            ATTRACT_STRENGTH * (1 - dist / ATTRACT_RANGE) * frameScale;
+          mb.vx += (dx / dist) * force;
+          mb.vy += (dy / dist) * force;
+        }
+      }
+
+      // Cap speed, and bleed off any excess over cruise speed
+      const speed = Math.hypot(mb.vx, mb.vy);
+      if (speed > maxSpeed) {
+        mb.vx *= maxSpeed / speed;
+        mb.vy *= maxSpeed / speed;
+      } else if (speed > cruiseSpeed) {
+        mb.vx *= drag;
+        mb.vy *= drag;
+      }
+
+      mb.x += mb.vx * frameScale;
       if (mb.x - mb.r < 0) {
         mb.x = mb.r + 1;
         mb.vx = Math.abs(mb.vx);
@@ -118,7 +203,7 @@ export class WebGLMetaballs {
         mb.x = this.CANVAS_WIDTH - mb.r;
         mb.vx = -Math.abs(mb.vx);
       }
-      mb.y += mb.vy;
+      mb.y += mb.vy * frameScale;
       if (mb.y - mb.r < 0) {
         mb.y = mb.r + 1;
         mb.vy = Math.abs(mb.vy);
@@ -127,21 +212,45 @@ export class WebGLMetaballs {
         mb.vy = -Math.abs(mb.vy);
       }
     }
-    const dataToSendToGPU = new Float32Array(3 * ballCount);
-    for (let i = 0; i < ballCount; i++) {
-      const baseIndex = 3 * i;
-      const mb = this.metaBalls[i];
-      dataToSendToGPU[baseIndex + 0] = mb.x;
-      dataToSendToGPU[baseIndex + 1] = mb.y;
-      dataToSendToGPU[baseIndex + 2] = mb.r;
+
+    // Cursor ball eases toward the pointer, and grows/shrinks with its presence
+    const ease = 1 - Math.pow(1 - CURSOR_EASE, frameScale);
+    const cursor = this.cursorBall;
+    if (pointer) {
+      if (cursor.r < 1) {
+        cursor.x = pointer.x;
+        cursor.y = pointer.y;
+      } else {
+        cursor.x += (pointer.x - cursor.x) * ease;
+        cursor.y += (pointer.y - cursor.y) * ease;
+      }
+      cursor.r +=
+        (CURSOR_BALL_RADIUS * this.widthMultiplier() - cursor.r) * ease;
+    } else {
+      cursor.r += (0 - cursor.r) * ease;
+      if (cursor.r < 0.5) cursor.r = 0;
     }
-    this.gl?.uniform3fv(this.metaballsHandle, dataToSendToGPU);
+  };
 
-    this.gl?.drawArrays(this.gl.TRIANGLE_STRIP, 0, 4);
+  // Upload current ball positions and render one frame
+  draw = (): void => {
+    const gl = this.gl;
+    if (!gl) return;
 
-    this.timerID = setTimeout(() => {
-      this.animationRequest = requestAnimationFrame(this.step);
-    }, 1000 / 60);
+    const ballCount = this.state.ballCount;
+    for (let i = 0; i < ballCount; i++) {
+      const mb = this.metaBalls[i];
+      this.gpuData[3 * i] = mb.x;
+      this.gpuData[3 * i + 1] = mb.y;
+      this.gpuData[3 * i + 2] = mb.r;
+    }
+    const cursorBase = 3 * ballCount;
+    this.gpuData[cursorBase] = this.cursorBall.x;
+    this.gpuData[cursorBase + 1] = this.cursorBall.y;
+    this.gpuData[cursorBase + 2] = this.cursorBall.r;
+
+    gl.uniform3fv(this.metaballsHandle, this.gpuData);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
 
   renderBalls = (n: number): void => {
@@ -159,8 +268,10 @@ export class WebGLMetaballs {
       });
     }
   };
+
   setupGL = (gl: WebGLRenderingContext): void => {
-    const ballCount = this.state.ballCount;
+    // +1 for the cursor ball
+    const totalBalls = this.state.ballCount + 1;
     const vertexShader = this.compileShader(
       `
       attribute vec2 position;
@@ -176,22 +287,23 @@ export class WebGLMetaballs {
     const fragmentShader = this.compileShader(
       `
       precision highp float;
-      uniform vec3 metaballs[${ballCount}];
+      uniform vec3 metaballs[${totalBalls}];
       const float WIDTH = ${this.CANVAS_WIDTH}.0;
       const float HEIGHT = ${this.CANVAS_HEIGHT}.0;
       uniform vec4 bg_color;
       uniform vec4 metaball_color;
-  
+
       void main(){
           float x = gl_FragCoord.x;
           float y = gl_FragCoord.y;
           float v = 0.0;
-          for (int i = 0; i < ${ballCount}; i++) {
+          for (int i = 0; i < ${totalBalls}; i++) {
               vec3 mb = metaballs[i];
               float dx = mb.x - x;
               float dy = mb.y - y;
               float r = mb.z;
-              v += r*r/(dx*dx + dy*dy) ;
+              // epsilon avoids 0/0 for a zero-radius (hidden) ball
+              v += r*r/(dx*dx + dy*dy + 0.0001) ;
           }
           if (v > 1.0) {
               gl_FragColor = vec4(metaball_color.x,y/HEIGHT,metaball_color.z ,  1.0);
@@ -204,7 +316,7 @@ export class WebGLMetaballs {
       gl
     );
 
-    const program: WebGLProgram = gl.createProgram();
+    const program = gl.createProgram() as WebGLProgram;
     gl.attachShader(program, vertexShader);
     gl.attachShader(program, fragmentShader);
     gl.linkProgram(program);
@@ -220,7 +332,7 @@ export class WebGLMetaballs {
       1.0,
       -1.0, // bottom right
     ]);
-    const vertexDataBuffer: WebGLBuffer = gl.createBuffer();
+    const vertexDataBuffer = gl.createBuffer() as WebGLBuffer;
     gl.bindBuffer(gl.ARRAY_BUFFER, vertexDataBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, vertexData, gl.STATIC_DRAW);
 
@@ -282,7 +394,7 @@ export class WebGLMetaballs {
     gl: WebGLRenderingContext
   ): WebGLUniformLocation => {
     const uniformLocation = gl.getUniformLocation(program, name);
-    if (uniformLocation === -1 || uniformLocation === null) {
+    if (uniformLocation === null) {
       throw new Error(`Can not find uniform ` + name + `.`);
     }
     return uniformLocation;
