@@ -7,7 +7,7 @@ interface MetaBallObject {
   r: number;
 }
 
-interface IState {
+export interface IState {
   radiusDivider: number;
   smallCircleRadius: number;
   distributionRadius: number;
@@ -20,6 +20,10 @@ interface IState {
   webGLNotSupported: boolean;
   canvasWidth: number;
   canvasHeight: number;
+  filmGrain: boolean;
+  glowIntensity: number;
+  contourDensity: number;
+  contourFalloff: number;
 }
 
 const webglOptions = {
@@ -39,6 +43,7 @@ const BASE_FRAME_MS = 1000 / 30;
 // Longest time step we simulate, so returning from a background tab doesn't jump.
 const MAX_FRAME_MS = 50;
 
+const GRAIN_STRENGTH = 0.025;
 const CURSOR_BALL_RADIUS = 80;
 const CURSOR_EASE = 0.15;
 const ATTRACT_RANGE = 380;
@@ -51,6 +56,13 @@ export class WebGLMetaballs {
   private canvas: HTMLCanvasElement | null = null;
   private metaballsHandle: WebGLUniformLocation | null = null;
   private bgColorUniformLocation: WebGLUniformLocation | null = null;
+  private timeHandle: WebGLUniformLocation | null = null;
+  private glowHandle: WebGLUniformLocation | null = null;
+  private contourDensityHandle: WebGLUniformLocation | null = null;
+  private contourFalloffHandle: WebGLUniformLocation | null = null;
+  private grainHandle: WebGLUniformLocation | null = null;
+  // Seconds of animated time; only advances while running
+  private time = 0;
   private animationRequest: number | null = null;
   private running = false;
   private lastTime: number | null = null;
@@ -87,6 +99,11 @@ export class WebGLMetaballs {
       canvasElem.parentElement?.clientHeight || this.state.canvasHeight;
     this.CANVAS_WIDTH =
       canvasElem.parentElement?.clientWidth || this.state.canvasWidth;
+    this.CANVAS_HEIGHT = Math.max(0, this.CANVAS_HEIGHT);
+    // this.CANVAS_HEIGHT = Math.floor(
+    //   this.CANVAS_HEIGHT - this.CANVAS_HEIGHT * 0.1
+    // ); // Subtract 10% of the height
+
     canvasElem.setAttribute(`height`, this.CANVAS_HEIGHT + `px`);
     canvasElem.setAttribute(`width`, this.CANVAS_WIDTH + `px`);
     this.CANVAS_CENTER_X = this.CANVAS_WIDTH / 2;
@@ -170,6 +187,8 @@ export class WebGLMetaballs {
     const drag = Math.pow(DRAG_PER_FRAME, frameScale);
     const pointer = this.getCanvasPointer();
 
+    this.time += (frameScale * BASE_FRAME_MS) / 1000;
+
     for (let i = 0; i < ballCount; i++) {
       const mb: MetaBallObject = this.metaBalls[i];
 
@@ -249,6 +268,11 @@ export class WebGLMetaballs {
     this.gpuData[cursorBase + 1] = this.cursorBall.y;
     this.gpuData[cursorBase + 2] = this.cursorBall.r;
 
+    gl.uniform1f(this.timeHandle, this.time);
+    gl.uniform1f(this.glowHandle, this.state.glowIntensity);
+    gl.uniform1f(this.contourDensityHandle, this.state.contourDensity);
+    gl.uniform1f(this.contourFalloffHandle, this.state.contourFalloff);
+    gl.uniform1f(this.grainHandle, this.state.filmGrain ? GRAIN_STRENGTH : 0);
     gl.uniform3fv(this.metaballsHandle, this.gpuData);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
@@ -292,6 +316,31 @@ export class WebGLMetaballs {
       const float HEIGHT = ${this.CANVAS_HEIGHT}.0;
       uniform vec4 bg_color;
       uniform vec4 metaball_color;
+      uniform float time;
+      uniform float glow_intensity;
+      uniform float contour_density;
+      uniform float contour_falloff;
+      uniform float grain_strength;
+
+      // Background effect strengths (tuning knobs)
+      const float CONTOUR_STRENGTH = 0.06;
+      const float VIGNETTE_MIN = 0.72;
+      const float NOISE_STRENGTH = 0.05;
+
+      float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+      }
+
+      float vnoise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 s = f * f * (3.0 - 2.0 * f);
+          return mix(
+              mix(hash(i), hash(i + vec2(1.0, 0.0)), s.x),
+              mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), s.x),
+              s.y
+          );
+      }
 
       void main(){
           float x = gl_FragCoord.x;
@@ -305,10 +354,34 @@ export class WebGLMetaballs {
               // epsilon avoids 0/0 for a zero-radius (hidden) ball
               v += r*r/(dx*dx + dy*dy + 0.0001) ;
           }
+          vec3 fillColor = vec3(metaball_color.x, y/HEIGHT, metaball_color.z);
           if (v > 1.0) {
-              gl_FragColor = vec4(metaball_color.x,y/HEIGHT,metaball_color.z ,  1.0);
+              gl_FragColor = vec4(fillColor, 1.0);
           } else {
-              gl_FragColor=bg_color;
+              vec2 uv = gl_FragCoord.xy / vec2(WIDTH, HEIGHT);
+              vec3 bg = bg_color.rgb;
+
+              // Soft glow around the blobs
+              bg += fillColor * smoothstep(0.25, 1.0, v) * glow_intensity;
+
+              // Contour rings: u is roughly distance / radius from the blobs
+              float u = inversesqrt(max(v, 0.0001));
+              float ring = 1.0 - smoothstep(
+                  0.0, 0.05, abs(fract(u * contour_density - time * 0.1) - 0.5)
+              );
+              ring *= 1.0 - smoothstep(1.0, 1.0 + contour_falloff, u);
+              bg += fillColor * ring * CONTOUR_STRENGTH;
+
+              // Vignette
+              bg *= mix(VIGNETTE_MIN, 1.0, smoothstep(0.85, 0.3, length(uv - 0.5)));
+
+              // Slow drifting noise
+              bg += (vnoise(uv * 3.0 + time * 0.02) - 0.5) * NOISE_STRENGTH;
+
+              // Grain / dither, updated ~12 times per second
+              bg += (hash(gl_FragCoord.xy + floor(time * 12.0)) - 0.5) * grain_strength;
+
+              gl_FragColor = vec4(bg, 1.0);
           }
       }
       `,
@@ -348,6 +421,19 @@ export class WebGLMetaballs {
     );
 
     this.metaballsHandle = this.getUniformLocation(program, `metaballs`, gl);
+    this.timeHandle = this.getUniformLocation(program, `time`, gl);
+    this.glowHandle = this.getUniformLocation(program, `glow_intensity`, gl);
+    this.contourDensityHandle = this.getUniformLocation(
+      program,
+      `contour_density`,
+      gl
+    );
+    this.contourFalloffHandle = this.getUniformLocation(
+      program,
+      `contour_falloff`,
+      gl
+    );
+    this.grainHandle = this.getUniformLocation(program, `grain_strength`, gl);
     this.bgColorUniformLocation = this.getUniformLocation(
       program,
       `bg_color`,

@@ -1,28 +1,14 @@
 'use client';
 import React, { useRef, useEffect, useMemo } from 'react';
-import { WebGLMetaballs } from './WebGLMetaBalls';
-
-interface IState {
-  radiusDivider: number;
-  smallCircleRadius: number;
-  distributionRadius: number;
-  xSpeed: number;
-  ySpeed: number;
-  ballCount: number;
-  r: number;
-  g: number;
-  b: number;
-  webGLNotSupported: boolean;
-  canvasWidth: number;
-  canvasHeight: number;
-}
+import { WebGLMetaballs, type IState } from './WebGLMetaBalls';
+import styles from './index.module.scss';
 
 const Metaballs: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const state: IState = useMemo(
     () => ({
-      ballCount: 5,
+      ballCount: 6,
       smallCircleRadius: 100,
       distributionRadius: 90,
       xSpeed: 1,
@@ -32,6 +18,10 @@ const Metaballs: React.FC = () => {
       g: 0.5,
       b: 0.89,
       webGLNotSupported: false,
+      filmGrain: false,
+      glowIntensity: 0.15,
+      contourDensity: 10.0,
+      contourFalloff: 3.0,
       canvasWidth: typeof window !== `undefined` ? window.innerWidth : 0,
       canvasHeight: typeof window !== `undefined` ? window.innerHeight : 0,
     }),
@@ -97,13 +87,9 @@ const Metaballs: React.FC = () => {
   }, [webGLMetaballs]);
 
   return (
-    <div
-      style={{
-        height: `100vh`,
-        overflow: `hidden`,
-      }}
-    >
+    <div className={styles['meta-balls-container']}>
       <canvas ref={canvasRef} id='main'></canvas>
+      <div className={styles['meta-balls-overlay']}></div>
     </div>
   );
 };

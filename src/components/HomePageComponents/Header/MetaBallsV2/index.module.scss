@@ -1,0 +1,14 @@
+.meta-balls-container {
+  height: 105vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.meta-balls-overlay {
+  position: absolute;
+  background: linear-gradient(0deg, var(--bodyBackgroundColor), transparent);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5vh;
+}
