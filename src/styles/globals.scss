@@ -349,9 +349,9 @@ a {
   }
 }
 .section-spacer {
-  margin: 6rem 0;
+  padding: 3rem 0;
   @include desktop {
-    margin: 10rem 0;
+    padding: 5rem 0;
   }
 }
 

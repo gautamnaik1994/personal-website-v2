@@ -12,6 +12,7 @@ import Sidebar from '@/components/Sidebar';
 import Footer from '@/components/Footer';
 import OuterLinks from '@/components/OuterLinks';
 import siteMetaData from '@/content/staticData/siteMetaData';
+import DecorativeGrid from '@/components/DecorativeGrid';
 
 const ubuntuFont = Ubuntu({
   variable: '--font-ubuntu',
@@ -104,6 +105,7 @@ export default function RootLayout({
         <Navbar />
         <Sidebar />
         {children}
+        <DecorativeGrid />
         <OuterLinks />
         <Footer />
         <SpeedInsights />
