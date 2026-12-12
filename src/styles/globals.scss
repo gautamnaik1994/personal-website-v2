@@ -506,3 +506,7 @@ a {
   word-wrap: normal !important;
   word-break: normal;
 }
+
+.blueprint-grid:has(~ article.blog-article) {
+  display: none;
+}

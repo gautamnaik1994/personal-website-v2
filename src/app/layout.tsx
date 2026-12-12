@@ -13,6 +13,7 @@ import Footer from '@/components/Footer';
 import OuterLinks from '@/components/OuterLinks';
 import siteMetaData from '@/content/staticData/siteMetaData';
 import DecorativeGrid from '@/components/DecorativeGrid';
+import BlueprintGrid from '@/components/BlueprintGrid';
 
 const ubuntuFont = Ubuntu({
   variable: '--font-ubuntu',
@@ -102,10 +103,10 @@ export default function RootLayout({
       </head>
       <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID || ``} />
       <body className={`${ubuntuFont.variable} toc-not-in-view `}>
+        <BlueprintGrid />
         <Navbar />
         <Sidebar />
         {children}
-        <DecorativeGrid />
         <OuterLinks />
         <Footer />
         <SpeedInsights />

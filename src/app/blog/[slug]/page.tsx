@@ -15,6 +15,7 @@ import styles from './index.module.scss';
 import Container from '@/components/Container';
 import { format } from 'date-fns';
 import siteMetaData from '@/content/staticData/siteMetaData';
+import DecorativeGrid from '@/components/DecorativeGrid';
 
 export default async function Page({
   params,
@@ -35,7 +36,7 @@ export default async function Page({
   return (
     <>
       <div className={styles[`dot-pattern`]}></div>
-      <article className={styles.article}>
+      <article className={`${styles.article} blog-article`}>
         <div className={styles.headerImageWrapper}>
           <Image
             className='headerImage'
@@ -99,6 +100,7 @@ export default async function Page({
         </div>
       </Container>
       <TableOfContentsWrapper items={toc} />
+      <DecorativeGrid />
     </>
   );
 }
