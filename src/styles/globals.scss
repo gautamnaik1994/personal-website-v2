@@ -235,6 +235,7 @@ body {
   --globalBlurTransparency: 50%;
   --globalBorderRadius: 16px;
   timeline-scope: --header-timeline, --toc-view;
+  trigger-scope: --toc-view;
   // --cardColor: rgba(42, 50, 71, var(--globalBlurTransparency));
   // --sideCardColor: rgba(13, 17, 23, var(--globalBlurTransparency));
 }
@@ -485,5 +486,4 @@ a {
 
 header {
   view-timeline-name: --header-timeline;
-  view-timeline-axis: block;
 }

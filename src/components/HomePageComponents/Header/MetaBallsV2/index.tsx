@@ -2,30 +2,23 @@
 import React, { useRef, useEffect, useMemo } from 'react';
 import { WebGLMetaballs, type GridConfig, type IState } from './WebGLMetaBalls';
 import styles from './index.module.scss';
-
-// const parseHexColor = (value: string): GridConfig['color'] | null => {
-//   const match = /^#([0-9a-f]{6})$/i.exec(value.trim());
-//   if (!match) return null;
-//   const n = parseInt(match[1], 16);
-//   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
-// };
+import { isDesktop } from '@/utils/MediaQueries';
 
 // Reads the live BlueprintGrid settings so the shader grid lines up with it
 const readGridConfig = (): GridConfig => {
-  // BlueprintGrid's --major is calc(var(--cell) * 4); custom properties come back
-  // unevaluated, so the multiple is mirrored here
   const MAJOR_MULTIPLE = 4;
   const DEFAULT_GRID_COLOR: GridConfig['color'] = [0.129, 0.588, 0.953];
 
-  const gridElem = document.querySelector<HTMLElement>(`.blueprint-grid`);
-  const style = getComputedStyle(gridElem ?? document.documentElement);
-  const cell = parseFloat(style.getPropertyValue(`--cell`)) || 32;
-  const rect = gridElem?.getBoundingClientRect();
+  // const gridElem = document.querySelector<HTMLElement>(`.blueprint-grid`);
+  const cell = isDesktop() ? 40 : 32;
+  // const rect = gridElem?.getBoundingClientRect();
   return {
     cell,
     major: cell * MAJOR_MULTIPLE,
-    viewportWidth: rect?.width || document.documentElement.clientWidth,
-    viewportHeight: rect?.height || document.documentElement.clientHeight,
+    // viewportWidth: rect?.width || document.documentElement.clientWidth,
+    // viewportHeight: rect?.height || document.documentElement.clientHeight,
+    viewportWidth: document.documentElement.clientWidth,
+    viewportHeight: document.documentElement.clientHeight,
     color: DEFAULT_GRID_COLOR,
   };
 };

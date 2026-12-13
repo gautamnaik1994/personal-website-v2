@@ -32,34 +32,34 @@ const TableOfContents = ({
     }
   };
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          document.body.classList.remove(`toc-not-in-view`);
-        } else {
-          document.body.classList.add(`toc-not-in-view`);
-        }
-      },
-      {
-        root: null,
-        rootMargin: `0px 0px 300px 0px`,
-        threshold: 0.1,
-      }
-    );
+  // useEffect(() => {
+  //   const observer = new IntersectionObserver(
+  //     ([entry]) => {
+  //       if (entry.isIntersecting) {
+  //         // document.body.classList.remove(`toc-not-in-view`);
+  //       } else {
+  //         // document.body.classList.add(`toc-not-in-view`);
+  //       }
+  //     },
+  //     {
+  //       root: null,
+  //       rootMargin: `0px 0px 300px 0px`,
+  //       threshold: 0.1,
+  //     }
+  //   );
 
-    const currentTocRef = tocRef.current;
-    if (currentTocRef && !isPopup) {
-      observer.observe(currentTocRef);
-    }
+  //   const currentTocRef = tocRef.current;
+  //   if (currentTocRef && !isPopup) {
+  //     observer.observe(currentTocRef);
+  //   }
 
-    return () => {
-      if (currentTocRef) {
-        observer.unobserve(currentTocRef);
-      }
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  //   return () => {
+  //     if (currentTocRef) {
+  //       observer.unobserve(currentTocRef);
+  //     }
+  //   };
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, []);
 
   const renderItems = (items: TOCItem[], level = 0) => {
     return (

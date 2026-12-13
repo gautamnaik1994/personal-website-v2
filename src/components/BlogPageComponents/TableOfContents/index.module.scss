@@ -9,8 +9,15 @@
   li {
     margin-top: 8px;
   }
+  view-timeline-name: --toc-view;
+
+  /* Named timeline trigger for scroll-triggered animations (animation-trigger) */
+  // timeline-trigger: --toc-view view();
 
   &.toc-popup {
+    // unset view-timeline properties for popup TOC
+    view-timeline-name: none;
+    // timeline-trigger: none;
     margin-top: 0;
     position: fixed;
     bottom: 80px;

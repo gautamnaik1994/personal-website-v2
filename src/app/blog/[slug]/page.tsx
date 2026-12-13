@@ -99,8 +99,8 @@ export default async function Page({
           )}
         </div>
       </Container>
-      <TableOfContentsWrapper items={toc} />
       <DecorativeGrid />
+      <TableOfContentsWrapper items={toc} />
     </>
   );
 }

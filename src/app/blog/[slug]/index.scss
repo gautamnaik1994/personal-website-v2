@@ -5,29 +5,47 @@
   }
 }
 
-.floating-toc-button {
-  transition:
-    transform 0.5s ease-in,
-    opacity 0.5s ease-in;
-  transform: translate(50%, 0);
-  opacity: 0;
-  pointer-events: none;
-}
-.floating-toc {
-  transition:
-    transform 0.3s ease-in,
-    opacity 0.3s ease-in;
-  transform: translate(10%, 0);
-  opacity: 0;
-  pointer-events: none;
-}
-body.toc-not-in-view {
-  .floating-toc,
-  .floating-toc-button {
+@keyframes reveal-toc-fab {
+  0% {
+    transform: translate(50%, 0);
+    pointer-events: none;
+    opacity: 0;
+  }
+  50% {
+    opacity: 0;
+    transform: translate(25%, 0);
+    pointer-events: none;
+  }
+  100% {
+    // background-color: red;
     transform: translate(0px, 0);
     opacity: 1;
     pointer-events: auto;
   }
+}
+
+.floating-toc-button {
+  animation: reveal-toc-fab 0.6s ease-in both;
+  animation-range: exit 30% exit 100%;
+  animation-timeline: --toc-view;
+  // @supports (animation-trigger: --toc-view play-backwards play-forwards) {
+  //   animation-timeline: auto;
+  //   animation-range: normal;
+  //   animation-trigger: --toc-view play-backwards play-forwards;
+  // }
+}
+
+.floating-toc {
+  animation: reveal-toc-fab 0.6s ease-in both;
+  // Fallback for browsers without animation-trigger
+  animation-timeline: --toc-view;
+  animation-range: exit 30% exit 100%;
+
+  // @supports (animation-trigger: --toc-view play-backwards play-forwards) {
+  //   animation-timeline: auto;
+  //   animation-range: normal;
+  //   animation-trigger: --toc-view play-backwards play-forwards;
+  // }
 }
 
 span[data-rehype-pretty-code-figure] {
