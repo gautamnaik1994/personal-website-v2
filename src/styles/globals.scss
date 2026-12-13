@@ -234,6 +234,7 @@ body {
   --globalBlurRadius: 30px;
   --globalBlurTransparency: 50%;
   --globalBorderRadius: 16px;
+  timeline-scope: --header-timeline, --toc-view;
   // --cardColor: rgba(42, 50, 71, var(--globalBlurTransparency));
   // --sideCardColor: rgba(13, 17, 23, var(--globalBlurTransparency));
 }
@@ -305,11 +306,11 @@ a {
 .category-shadow {
   box-shadow: 0 4px 3px 0px rgba(0, 0, 0, 0.16);
 }
-.navbar-special-styles.navbar-special-styles {
-  box-shadow: none;
-  background-color: transparent;
-  backdrop-filter: none;
-}
+// .navbar-special-styles.navbar-special-styles {
+//   box-shadow: none;
+//   background-color: transparent;
+//   backdrop-filter: none;
+// }
 
 .half-rem-mt {
   margin-top: 0.5rem;
@@ -406,35 +407,6 @@ a {
 .scroll-top-margin {
   scroll-margin-top: 100px;
 }
-
-// table {
-//   border-spacing: 0;
-//   border-collapse: separate;
-//   border-radius: 10px;
-//   // border: 1px solid black;
-// }
-
-// // add border radius to table
-// table tr:first-child th:first-child,
-// table tr:first-child td:first-child {
-//   border-top-left-radius: 10px;
-// }
-
-// table tr:first-child th:last-child,
-// table tr:first-child td:last-child {
-//   border-top-right-radius: 10px;
-// }
-
-// table tr:last-child th:first-child,
-// table tr:last-child td:first-child {
-//   border-bottom-left-radius: 10px;
-// }
-
-// table tr:last-child th:last-child,
-// table tr:last-child td:last-child {
-//   border-bottom-right-radius: 10px;
-// }
-
 @keyframes swim {
   from {
     background-position-x: 0px;
@@ -509,4 +481,9 @@ a {
 
 .blueprint-grid:has(~ article.blog-article) {
   display: none;
+}
+
+header {
+  view-timeline-name: --header-timeline;
+  view-timeline-axis: block;
 }

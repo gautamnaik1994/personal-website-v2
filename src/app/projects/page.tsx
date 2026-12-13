@@ -53,6 +53,7 @@ async function ProjectsPage() {
   return (
     <>
       <ProjectListLD projects={[...softwareProjects, ...aiProjects]} />
+      <header />
       <HeroFn title='Projects' />
       <Container className={styles[`c-container`]}>
         <h2 className={styles.h2}>AI & Machine Learning Projects</h2>

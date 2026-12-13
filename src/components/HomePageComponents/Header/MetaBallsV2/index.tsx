@@ -1,7 +1,34 @@
 'use client';
 import React, { useRef, useEffect, useMemo } from 'react';
-import { WebGLMetaballs, type IState } from './WebGLMetaBalls';
+import { WebGLMetaballs, type GridConfig, type IState } from './WebGLMetaBalls';
 import styles from './index.module.scss';
+
+// const parseHexColor = (value: string): GridConfig['color'] | null => {
+//   const match = /^#([0-9a-f]{6})$/i.exec(value.trim());
+//   if (!match) return null;
+//   const n = parseInt(match[1], 16);
+//   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+// };
+
+// Reads the live BlueprintGrid settings so the shader grid lines up with it
+const readGridConfig = (): GridConfig => {
+  // BlueprintGrid's --major is calc(var(--cell) * 4); custom properties come back
+  // unevaluated, so the multiple is mirrored here
+  const MAJOR_MULTIPLE = 4;
+  const DEFAULT_GRID_COLOR: GridConfig['color'] = [0.129, 0.588, 0.953];
+
+  const gridElem = document.querySelector<HTMLElement>(`.blueprint-grid`);
+  const style = getComputedStyle(gridElem ?? document.documentElement);
+  const cell = parseFloat(style.getPropertyValue(`--cell`)) || 32;
+  const rect = gridElem?.getBoundingClientRect();
+  return {
+    cell,
+    major: cell * MAJOR_MULTIPLE,
+    viewportWidth: rect?.width || document.documentElement.clientWidth,
+    viewportHeight: rect?.height || document.documentElement.clientHeight,
+    color: DEFAULT_GRID_COLOR,
+  };
+};
 
 const Metaballs: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -20,8 +47,6 @@ const Metaballs: React.FC = () => {
       webGLNotSupported: false,
       filmGrain: false,
       glowIntensity: 0.15,
-      contourDensity: 10.0,
-      contourFalloff: 3.0,
       canvasWidth: typeof window !== `undefined` ? window.innerWidth : 0,
       canvasHeight: typeof window !== `undefined` ? window.innerHeight : 0,
     }),
@@ -34,6 +59,7 @@ const Metaballs: React.FC = () => {
     const canvasElem = canvasRef.current;
     if (!canvasElem) return;
 
+    webGLMetaballs.setGrid(readGridConfig());
     webGLMetaballs.initialize(canvasElem);
 
     const reducedMotion = window.matchMedia(`(prefers-reduced-motion: reduce)`);
@@ -71,9 +97,26 @@ const Metaballs: React.FC = () => {
     };
     const onBlur = () => webGLMetaballs.setPointer(null);
 
+    // A still frame must be redrawn for the grid to track scroll and resize
+    let redrawRequest: number | null = null;
+    const redrawIfIdle = () => {
+      if (!visible || webGLMetaballs.isRunning || redrawRequest !== null)
+        return;
+      redrawRequest = requestAnimationFrame(() => {
+        redrawRequest = null;
+        webGLMetaballs.draw();
+      });
+    };
+    const onResize = () => {
+      webGLMetaballs.setGrid(readGridConfig());
+      redrawIfIdle();
+    };
+
     window.addEventListener(`pointermove`, onPointerMove, { passive: true });
     window.addEventListener(`pointerout`, onPointerOut);
     window.addEventListener(`blur`, onBlur);
+    window.addEventListener(`scroll`, redrawIfIdle, { passive: true });
+    window.addEventListener(`resize`, onResize);
 
     return () => {
       webGLMetaballs.stop();
@@ -82,6 +125,9 @@ const Metaballs: React.FC = () => {
       window.removeEventListener(`pointermove`, onPointerMove);
       window.removeEventListener(`pointerout`, onPointerOut);
       window.removeEventListener(`blur`, onBlur);
+      window.removeEventListener(`scroll`, redrawIfIdle);
+      window.removeEventListener(`resize`, onResize);
+      if (redrawRequest !== null) cancelAnimationFrame(redrawRequest);
       webGLMetaballs.setPointer(null);
     };
   }, [webGLMetaballs]);
@@ -89,7 +135,6 @@ const Metaballs: React.FC = () => {
   return (
     <div className={styles['meta-balls-container']}>
       <canvas ref={canvasRef} id='main'></canvas>
-      <div className={styles['meta-balls-overlay']}></div>
     </div>
   );
 };

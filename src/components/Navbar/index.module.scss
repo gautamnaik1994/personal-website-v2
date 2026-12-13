@@ -6,20 +6,44 @@
   justify-content: flex-end;
   gap: 25px;
   // background-color: rgba(var(--bodyBackgroundColorRgb), 0.7);
-  background-color: color-mix(
-    in srgb,
-    var(--bodyBackgroundColor) 70%,
-    transparent
-  );
-  box-shadow: 0 1px 9px 1px rgba(0, 0, 0, 0.3);
+  // background-color: color-mix(
+  //   in srgb,
+  //   var(--bodyBackgroundColor) 70%,
+  //   transparent
+  // );
+
   padding: 0px 30px 0px 15px;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 2;
-  backdrop-filter: blur(10px);
+  // backdrop-filter: blur(10px);
   height: 60px;
+
+  /* Standard animation properties */
+  animation: change-nav-bg linear forwards;
+
+  /* Link to the header's timeline (must come AFTER the animation shorthand) */
+  animation-timeline: --header-timeline;
+
+  /* Trigger only as the header exits the top of the viewport */
+  animation-range: exit 80% exit 100%;
+}
+
+@keyframes change-nav-bg {
+  from {
+    background-color: transparent;
+  }
+  to {
+    background-color: color-mix(
+      in srgb,
+      var(--bodyBackgroundColor) 70%,
+      transparent
+    );
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 9px 1px rgba(0, 0, 0, 0.3);
+  }
 }
 
 .navLink {
