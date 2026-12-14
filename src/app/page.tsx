@@ -17,7 +17,7 @@ export default function Home() {
       <JsonLD />
       <Header />
       {/* <BelowHeaderComponent /> */}
-      <Container>
+      <Container isMainContainer={true}>
         <AboutMeSection className='section-spacer ' />
         <ExperienceSection className='section-spacer ' />
         <SkillsSection className='section-spacer ' />
