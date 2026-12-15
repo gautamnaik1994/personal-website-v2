@@ -1,10 +1,8 @@
-import { readdir } from 'fs/promises';
-import path from 'path';
+import { paintingFiles } from './contentIndex';
 import { Painting } from '@/types';
 
 export async function getPaintings(): Promise<Painting[]> {
-  const files = await readdir(`src/content/paintings`);
-  const mdFiles = files.filter((file) => path.extname(file) === `.md`);
+  const mdFiles = paintingFiles();
 
   let paintings = await Promise.all(
     mdFiles.map(async (file) => {

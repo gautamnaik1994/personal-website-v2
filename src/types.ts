@@ -127,6 +127,8 @@ export type WorkExperience = {
   order: number;
   status: string;
   companyUrl: string;
+  /** One-line plain-text summary, used by /llms.txt (the body is compiled MDX). */
+  summary?: string;
   content: ElementType;
 };
 

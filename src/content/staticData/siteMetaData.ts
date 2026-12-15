@@ -31,5 +31,7 @@ const siteMetaData = {
     `natural language processing`,
     `cloud computing`,
   ],
+  totalAIMLExperience: 8,
+  totalSoftwareEngineeringExperience: 11,
 };
 export default siteMetaData;

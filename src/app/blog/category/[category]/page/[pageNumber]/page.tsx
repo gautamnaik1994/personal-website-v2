@@ -6,10 +6,14 @@ import {
   postsPerPage,
   categoryToSlugMap,
 } from '@/service/blog';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import BlogGrid from '@/components/BlogPageComponents/BlogGrid';
 import { Metadata } from 'next/types';
 import siteMetaData from '@/content/staticData/siteMetaData';
+
+// Category pages 2..N are prebuilt; anything else is a 404 before rendering.
+// Page 1 is redirected to the category root in next.config.mjs.
+export const dynamicParams = false;
 
 export default async function Page(props: {
   params: Promise<{ category: Category; pageNumber: number }>;
@@ -22,7 +26,6 @@ export default async function Page(props: {
 
   if (pageNumber < 1) notFound();
 
-  if (pageNumber == 1) redirect(`/blog/category/${category}`);
 
   const { posts, total } = await getPaginatedPostsByCategory({
     category,
@@ -70,11 +73,18 @@ export default async function Page(props: {
 export async function generateStaticParams() {
   const paths = await Promise.all(
     categories.map(async (category) => {
-      const posts = await getPostsByCategory({ category });
-      const pages = Math.ceil(posts.length / postsPerPage);
-      return [...Array(pages)].map((_, i) => ({
+      // getPostsByCategory expects the slug, not the display name.
+      const posts = await getPostsByCategory({
         category: categoryToSlugMap[category],
-        page: `${i + 1}`,
+      });
+      // Page 1 redirects to the category root, so only pages >= 2 are real.
+      const extraPages = Math.max(
+        Math.ceil(posts.length / postsPerPage) - 1,
+        0
+      );
+      return [...Array(extraPages)].map((_, i) => ({
+        category: categoryToSlugMap[category],
+        pageNumber: `${i + 2}`,
       }));
     })
   );
@@ -86,11 +96,12 @@ type Props = {
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const category = (await params).category;
+  const { category, pageNumber } = await params;
 
+  // Self-referencing canonical: page N is a distinct page in the sitemap.
   return {
     alternates: {
-      canonical: `/blog/category/${category}`,
+      canonical: `/blog/category/${category}/page/${pageNumber}`,
     },
   };
 }

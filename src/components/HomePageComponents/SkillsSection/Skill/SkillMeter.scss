@@ -2,10 +2,16 @@
   --glassDims: 130px;
   text-align: center;
   .value {
-    font-weight: var(--fontWeightMedium);
-    font-size: 26px;
-    letter-spacing: -1px;
-    margin-top: 1rem;
+    // font-weight: var(--fontWeightMedium);
+    // font-size: 26px;
+    // letter-spacing: -1px;
+    // margin-top: 1rem;
+    font-size: 16px;
+    margin-top: 2rem;
+    background: #ffffff1a;
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 8px;
   }
   position: relative;
   min-height: var(--glassDims);

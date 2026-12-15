@@ -5,6 +5,7 @@ timeRange: July 2025 - Present
 order: 7
 status: pause
 companyUrl: https://centricconsulting.com/
+summary: 'Architecting enterprise agentic AI (Teams/Copilot, Gen AI) apps: resource planning (-60% stakeholder time), SOW generation (-80% drafting time), resume conversion (-70% HR time), and Generative UI R&D.'
 ---
 
 <!--StartFragment-->

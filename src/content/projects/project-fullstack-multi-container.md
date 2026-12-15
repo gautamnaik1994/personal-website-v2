@@ -17,7 +17,7 @@ links:
     value: https://github.com/gautamnaik1994/fullstack_docker_multi_container/
   - key: Blog Link
     value: /blog/fullstack-docker-multi-container/
-mainLink: https://www.gautamnaik.com/blog/fullstack-multi-container-app/
+mainLink: https://www.gautamnaik.com/blog/fullstack-docker-multi-container/
 description: This application showcases using Docker to create a multi-container application with NextJS, MongoDB, and Redis.
 ---
 

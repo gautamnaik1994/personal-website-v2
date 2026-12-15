@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import BlogPostLD from '@/components/JsonLD/blogPostLD';
 import { getPostBySlug_v2 } from '@/service/blog';
 import { PostContent } from '@/types';
@@ -12,8 +13,9 @@ export default async function BlogLayout({
   params,
 }: BlogLayoutProps) {
   const { slug } = await params;
-  const { frontmatter, bannerPath, readingTime, toc }: PostContent =
-    await getPostBySlug_v2({ slug });
+  const post = await getPostBySlug_v2({ slug });
+  if (!post) notFound();
+  const { frontmatter, bannerPath, readingTime, toc }: PostContent = post;
 
   return (
     <>

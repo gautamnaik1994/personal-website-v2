@@ -1,10 +1,8 @@
 import { WorkExperience } from '@/types';
-import { readdir } from 'fs/promises';
-import path from 'path';
+import { workExperienceFiles } from './contentIndex';
 
 export async function getWorkEx(): Promise<WorkExperience[]> {
-  const files = await readdir(`src/content/workExperience`);
-  const mdFiles = files.filter((file) => path.extname(file) === `.md`);
+  const mdFiles = workExperienceFiles();
 
   const workex = await Promise.all(
     mdFiles.map(async (file) => {

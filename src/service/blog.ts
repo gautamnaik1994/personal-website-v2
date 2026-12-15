@@ -1,4 +1,4 @@
-import { readdir } from 'fs/promises';
+import { blogSlugs } from './contentIndex';
 import { Post, PostContent, PostContentLite } from '@/types';
 
 export const categories = [
@@ -30,17 +30,15 @@ export const categoryToSlugMap: Record<Category, string> = {
   Vim: `vim`,
 };
 
-export const postsPerPage = 9 as const;
+export const postsPerPage = 3 as const;
 
 export async function getPosts(): Promise<Post[]> {
-  // Retrieve slugs from post routes
-  const slugs = (
-    await readdir(`./src/content/blog`, { withFileTypes: true })
-  ).filter((dirent) => dirent.isDirectory());
+  // Post folders, indexed at build time (no filesystem access at runtime)
+  const slugs = blogSlugs();
 
   // Retrieve metadata from MDX files
   const posts = await Promise.all(
-    slugs.map(async ({ name }) => {
+    slugs.map(async (name) => {
       const { frontmatter, readingTime } = await import(
         `@/content/blog/${name}/index.mdx`
       );
@@ -63,10 +61,11 @@ export async function getPosts(): Promise<Post[]> {
   return posts;
 }
 
+/** `category` is the URL slug (e.g. `data-science`), not the display name. */
 export async function getPostsByCategory({
   category,
 }: {
-  category: Category;
+  category: string;
 }): Promise<Post[]> {
   const allPosts = await getPosts();
   const _category = slugToCategoryMap[category];
@@ -103,7 +102,8 @@ export async function getPaginatedPostsByCategory({
 }: {
   page: number;
   limit: number;
-  category: Category;
+  /** URL slug (e.g. `data-science`), not the display name. */
+  category: string;
 }): Promise<{ posts: Post[]; total: number }> {
   // console.log('category', category);
   const allCategoryPosts = await getPostsByCategory({ category });
@@ -120,6 +120,11 @@ export async function getPaginatedPostsByCategory({
   };
 }
 
+/** True if `slug` is a post folder in `content/blog` (build-time index). */
+export const postExists = (slug: string): boolean =>
+  blogSlugs().includes(slug);
+
+/** Callers must check `postExists(slug)` first: the import throws for unknown slugs. */
 export async function getPostBySlug({
   slug,
 }: {
@@ -140,13 +145,12 @@ export async function getPostBySlug_v2({
   slug,
 }: {
   slug: string;
-}): Promise<PostContent> {
+}): Promise<PostContent | null> {
   const allPosts = await getPosts();
   const post = allPosts.find((post) => post.slug === slug);
 
-  if (!post) {
-    throw new Error(`Post not found: ${slug}`);
-  }
+  // Unknown slug: let the caller decide (pages call notFound()).
+  if (!post) return null;
 
   let nextPost = allPosts[allPosts.indexOf(post) + 1];
   let prevPost = allPosts[allPosts.indexOf(post) - 1];

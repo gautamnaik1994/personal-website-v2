@@ -9,6 +9,9 @@ import { notFound } from 'next/navigation';
 import BlogGrid from '@/components/BlogPageComponents/BlogGrid';
 import siteMetaData from '@/content/staticData/siteMetaData';
 
+// All categories are prebuilt; an unknown one is a 404 before rendering.
+export const dynamicParams = false;
+
 export default async function CategoryHome(props: {
   params: Promise<{ category: Category }>;
 }) {

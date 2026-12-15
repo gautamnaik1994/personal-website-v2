@@ -1,9 +1,11 @@
 import Image from 'next/image';
+import { notFound } from 'next/navigation';
 import './index.scss';
 import type { Metadata } from 'next';
 import {
   getPostBySlug_v2,
   getPostBySlug,
+  postExists,
   categoryToSlugMap,
 } from '@/service/blog';
 import { PostContent, PostContentLite } from '@/types';
@@ -16,6 +18,10 @@ import Container from '@/components/Container';
 import { format } from 'date-fns';
 import siteMetaData from '@/content/staticData/siteMetaData';
 import DecorativeGrid from '@/components/DecorativeGrid';
+import { blogSlugs } from '@/service/contentIndex';
+
+// Every post is prebuilt; any other slug is a 404 before rendering.
+export const dynamicParams = false;
 
 export default async function Page({
   params,
@@ -23,6 +29,8 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const slug = (await params).slug;
+  const post = await getPostBySlug_v2({ slug });
+  if (!post) notFound();
   const {
     content: BlogPost,
     frontmatter,
@@ -31,10 +39,10 @@ export default async function Page({
     toc,
     nextPost,
     prevPost,
-  }: PostContent = await getPostBySlug_v2({ slug });
+  }: PostContent = post;
 
   return (
-    <>
+    <main>
       <div className={styles[`dot-pattern`]}></div>
       <article className={`${styles.article} blog-article`}>
         <div className={styles.headerImageWrapper}>
@@ -101,19 +109,12 @@ export default async function Page({
       </Container>
       <DecorativeGrid />
       <TableOfContentsWrapper items={toc} />
-    </>
+    </main>
   );
 }
 
 export async function generateStaticParams() {
-  const { readdir } = await import(`fs/promises`);
-
-  const files = await readdir(`src/content/blog`);
-  return files
-    .filter((file) => !file.startsWith(`.`)) // Ignore hidden files like .DS_Store
-    .map((file) => ({
-      slug: file.replace(/\.mdx?$/, ``), // Remove file extension if applicable
-    }));
+  return blogSlugs().map((slug) => ({ slug }));
 }
 
 type Props = {
@@ -122,6 +123,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = (await params).slug;
+  if (!postExists(slug)) notFound();
   const { frontmatter, bannerPath }: PostContentLite = await getPostBySlug({
     slug,
   });

@@ -110,7 +110,6 @@ export class WebGLMetaballs {
 
   // Sets up GL and the balls. Does not start animating: call start() or draw().
   initialize(canvasElem: HTMLCanvasElement): void {
-    this.canvas = canvasElem;
     this.CANVAS_HEIGHT =
       canvasElem.parentElement?.clientHeight || this.state.canvasHeight;
     this.CANVAS_WIDTH =
@@ -124,6 +123,18 @@ export class WebGLMetaballs {
     canvasElem.setAttribute(`width`, this.CANVAS_WIDTH + `px`);
     this.CANVAS_CENTER_X = this.CANVAS_WIDTH / 2;
     this.CANVAS_CENTER_Y = this.CANVAS_HEIGHT / 2;
+
+    // Already set up on this canvas: the effect re-ran on the same element
+    // (e.g. React StrictMode runs effects twice in dev). getContext() would
+    // return the same context, so rebuilding would only leak another
+    // program/buffer and reset the balls. Keep both; just match the
+    // (possibly resized) canvas and repaint.
+    if (this.gl && this.canvas === canvasElem && !this.gl.isContextLost()) {
+      this.gl.viewport(0, 0, this.CANVAS_WIDTH, this.CANVAS_HEIGHT);
+      this.draw();
+      return;
+    }
+    this.canvas = canvasElem;
 
     try {
       this.gl = canvasElem.getContext(

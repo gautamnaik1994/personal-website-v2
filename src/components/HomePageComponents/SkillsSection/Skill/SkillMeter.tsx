@@ -42,12 +42,14 @@ interface Props {
   level: number;
   order?: number;
   className?: string;
+  badge: string;
 }
 
 export default function SkillMeterFn({
   level,
   order = 0,
   className,
+  badge,
 }: Props): React.ReactElement {
   const currentConfig = config_v2[order];
   const glassRef = useRef<HTMLDivElement>(null);
@@ -140,8 +142,8 @@ export default function SkillMeterFn({
           />
         </svg>
       </div>
-      <div className='glass-shadow' />
-      <div className='value '>{currentConfig.label}</div>
+      {/* <div className='glass-shadow' /> */}
+      <div className='value '>{badge}</div>
     </div>
   );
 }

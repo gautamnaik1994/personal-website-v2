@@ -26,26 +26,36 @@ const SkillComponent = ({
   ...props
 }: Props): React.ReactNode => {
   return (
-    <div className={styles.Skill} {...props}>
+    <div
+      className={styles.Skill}
+      {...props}
+      style={{ '--accent': accent } as React.CSSProperties}
+    >
       <div className={styles['left-sec']}>
         <div className={styles[`box-title`]}>{name}</div>
-        <SkillMeter level={level} order={order} />
+        {/* <div className={styles.badge}> {badge}</div> */}
+        <SkillMeter level={level} order={order} badge={badge} />
       </div>
 
       <div className={styles[`info-sec`]}>
-        <div>
-          {tagline} | {badge}
-        </div>
+        <div className={styles.tagline}>{tagline}</div>
 
         {details.map(({ key, value }, i: number): ReactNode => (
           <div key={key} className={styles.Item}>
             <div className={styles[`label`]} style={{ color: accent }}>
               {key}
             </div>
-            <div className='value'>{value.join(`, `)}</div>
+            <div className={styles.value}>
+              {/* {value.map((val, j: number) => (
+                <span className={styles.pill} key={j}>
+                  {val}
+                </span>
+              ))} */}
+              {value.join(', ')}
+            </div>
           </div>
         ))}
-        <div>{impact}</div>
+        {/* <div>{impact}</div>
         {appliedIn.map((item, i: number) => (
           <a key={i} href={item.href} target='_blank' rel='noopener noreferrer'>
             {item.label}&emsp;
@@ -56,7 +66,7 @@ const SkillComponent = ({
           <div className={styles.content}>
             <Content />
           </div>
-        )}
+        )} */}
       </div>
     </div>
   );

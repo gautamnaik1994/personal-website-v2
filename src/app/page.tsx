@@ -13,11 +13,10 @@ import ContactMeSection from '@/components/HomePageComponents/ContactMeSection';
 
 export default function Home() {
   return (
-    <>
+    <main>
       <JsonLD />
       <Header />
-      {/* <BelowHeaderComponent /> */}
-      <Container isMainContainer={true}>
+      <Container>
         <AboutMeSection className='section-spacer ' />
         <ExperienceSection className='section-spacer ' />
         <SkillsSection className='section-spacer ' />
@@ -27,6 +26,6 @@ export default function Home() {
         <Declaration className='section-spacer ' />
         <ContactMeSection className='section-spacer ' />
       </Container>
-    </>
+    </main>
   );
 }

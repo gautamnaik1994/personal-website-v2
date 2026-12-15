@@ -5,6 +5,7 @@ timeRange: August 2015 - March 2017
 order: 3
 status: stop
 companyUrl: https://genorainfotech.com/
+summary: 'Designed and built responsive websites and UI/UX for SMB clients using JavaScript, Angular Material and Adobe Creative Cloud.'
 ---
 
 <!--StartFragment-->

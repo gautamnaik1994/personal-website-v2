@@ -5,6 +5,7 @@ timeRange: April 2017 - Dec 2023
 order: 4
 status: stop
 companyUrl: https://www.grassdoorlogitech.com/
+summary: 'Drove a 15% profit increase via ML sales forecasting and inventory optimisation, cut bounce rate by 70% with PyTorch text summarisation and recommenders, built AWS serverless microservices, and mentored a team of 7 developers.'
 ---
 
 <!--StartFragment-->

@@ -1,11 +1,12 @@
 import { Skill } from '@/types';
+import siteMetadata from './siteMetaData';
 
 export const skills: Skill[] = [
   {
     title: 'AI, ML & Analytics',
     tagline:
       'End-to-end statistical modeling, deep learning & multi-agent LLM systems',
-    badge: '8+ Yrs AI/ML',
+    badge: `${siteMetadata.totalAIMLExperience}+ Yrs AI/ML`,
     accent: `#4facfe`,
     value: 90,
     publish: true,
@@ -24,12 +25,10 @@ export const skills: Skill[] = [
       {
         key: 'Gen AI & Agents',
         value: [
-          'Multi-Agent Systems',
           'Agent Development',
+          'Multi-Agent Systems',
           'RAG & Vector Databases',
           'LLM Fine-tuning',
-          'Generative UI',
-          'LangGraph',
           'Copilot Studio',
         ],
       },
@@ -39,20 +38,11 @@ export const skills: Skill[] = [
           'Python',
           'PyTorch',
           'Scikit-learn',
-          'LightGBM',
-          'Prophet',
           'Pandas',
-          'Polars',
-          'NumPy',
-          'PySpark',
           'SparkML',
-          'SQL',
           'OpenAI',
-          'LangChain',
           'AWS Bedrock',
           'Azure Foundry',
-          'Tableau',
-          'Seaborn',
         ],
       },
     ],
@@ -93,7 +83,7 @@ export const skills: Skill[] = [
           'AWS CDK',
           'AWS Lambda',
           'AWS SageMaker',
-          'AWS API Gateway',
+
           'Azure Foundry',
           'Docker',
           'MLflow',
@@ -102,13 +92,7 @@ export const skills: Skill[] = [
       },
       {
         key: 'Data Engineering',
-        value: [
-          'SQL Optimization',
-          'PySpark',
-          'Web Scraping',
-          'Puppeteer',
-          'Self-Supervised Data Cleaning',
-        ],
+        value: ['PySpark', 'Web Scraping', 'Puppeteer', 'Data Cleaning'],
       },
     ],
     impact:
@@ -125,7 +109,7 @@ export const skills: Skill[] = [
     title: 'Fullstack Dev',
     tagline:
       'Event-driven microservices, interactive analytics dashboards & agentic web apps',
-    badge: '11+ Yrs Engineering',
+    badge: `${siteMetadata.totalSoftwareEngineeringExperience}+ Yrs Engineering`,
     accent: `#f7b71d`,
     value: 80,
     publish: true,
@@ -137,7 +121,7 @@ export const skills: Skill[] = [
           'Microservices Architecture',
           'Serverless Applications',
           'Fullstack Web Development',
-          'Interactive Simulation & UI',
+          'Game Development',
         ],
       },
       {
@@ -155,7 +139,7 @@ export const skills: Skill[] = [
       },
       {
         key: 'Databases',
-        value: ['DynamoDB', 'PostgreSQL', 'MySQL', 'MongoDB', 'CosmosDB'],
+        value: ['DynamoDB', 'PostgreSQL', 'MongoDB', 'CosmosDB'],
       },
     ],
     impact:

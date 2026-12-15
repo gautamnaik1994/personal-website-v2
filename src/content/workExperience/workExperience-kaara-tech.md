@@ -5,6 +5,7 @@ timeRange: Jan 2024 - June 2025
 order: 6
 status: stop
 companyUrl: https://kaaratech.com/
+summary: 'Built a multi-agent LangGraph app for therapy/clinical note analysis, a LangChain CV-evaluation system that accelerated hiring by 60%, and an LLM interview bot that cut recruiter workload by 50%.'
 ---
 
 <!--StartFragment-->

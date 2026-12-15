@@ -1,14 +1,27 @@
 import { getPaginatedPosts, getPosts, postsPerPage } from '@/service/blog';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import BlogGrid from '@/components/BlogPageComponents/BlogGrid';
 import { Metadata } from 'next/types';
 import siteMetaData from '@/content/staticData/siteMetaData';
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: `/blog`,
-  },
-};
+// Pages 2..N are prebuilt; anything else is a 404 before rendering.
+// Page 1 is redirected to /blog in next.config.mjs.
+export const dynamicParams = false;
+
+// Each paginated page is its own canonical URL (it's listed in the sitemap).
+// Pointing page N at /blog would tell crawlers to ignore it.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ pageNumber: string }>;
+}): Promise<Metadata> {
+  const { pageNumber } = await params;
+  return {
+    alternates: {
+      canonical: `/blog/page/${pageNumber}`,
+    },
+  };
+}
 
 export default async function Page(props: {
   params: Promise<{ pageNumber: number }>;
@@ -18,8 +31,6 @@ export default async function Page(props: {
   pageNumber = Number(pageNumber);
 
   if (pageNumber < 1) notFound();
-
-  if (pageNumber == 1) redirect(`/blog`);
 
   const { posts, total } = await getPaginatedPosts({
     page: pageNumber,
@@ -57,9 +68,7 @@ export default async function Page(props: {
 
 export async function generateStaticParams() {
   const posts = await getPosts();
-  const pages = Math.ceil(posts.length / postsPerPage);
-
-  return [...Array(pages)].map((_, i) => ({
-    pageNumber: `${i + 1}`,
-  }));
+  // Page 1 is redirected to /blog in next.config.mjs, so only pages >= 2.
+  const extraPages = Math.max(Math.ceil(posts.length / postsPerPage) - 1, 0);
+  return [...Array(extraPages)].map((_, i) => ({ pageNumber: `${i + 2}` }));
 }

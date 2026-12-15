@@ -35,6 +35,9 @@ export const metadata: Metadata = {
   keywords: siteMetaData.keywords,
   alternates: {
     canonical: `./`,
+    types: {
+      'text/plain': [{ url: `/llms.txt`, title: `LLM-friendly site summary` }],
+    },
   },
   category: `Portfolio`,
   robots: `index, follow`,

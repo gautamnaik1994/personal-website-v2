@@ -48,6 +48,31 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: '/:file(llms\\.txt|llms-full\\.txt)',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'text/plain; charset=utf-8',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=3600, must-revalidate',
+          },
+          {
+            key: 'Access-Control-Allow-Origin',
+            value: '*',
+          },
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex',
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
+          },
+        ],
+      },
+      {
         source: '/(.*)',
         headers: [
           {
@@ -62,6 +87,7 @@ const nextConfig = {
             key: 'Referrer-Policy',
             value: 'strict-origin-when-cross-origin',
           },
+
           {
             key: 'Content-Security-Policy',
             value: [
@@ -88,6 +114,23 @@ const nextConfig = {
             value: 'no-cache, no-store, must-revalidate',
           },
         ],
+      },
+    ];
+  },
+  // Page 1 of a paginated listing is the listing root. Redirecting here
+  // returns a real 308 before routing, so the [pageNumber] pages only need to
+  // prebuild pages 2..N (and dynamicParams = false 404s everything else).
+  async redirects() {
+    return [
+      {
+        source: '/blog/page/1',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/blog/category/:category/page/1',
+        destination: '/blog/category/:category',
+        permanent: true,
       },
     ];
   },
