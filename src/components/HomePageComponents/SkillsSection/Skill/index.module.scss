@@ -1,10 +1,20 @@
 .Skill {
-  border-radius: var(--globalBorderRadius);
-  background-color: var(--cardColor);
-  padding: 15px;
-  padding-top: 25px;
-  flex: 0 0 85%;
-  white-space: normal;
+  // border-radius: var(--globalBorderRadius);
+  // background-color: var(--cardColor);
+  // padding: 15px;
+  // padding-top: 25px;
+  margin-bottom: 40px;
+  .left-sec {
+    padding: 40px 20px;
+
+    background-color: var(--sideCardColor);
+    border-radius: var(--globalBorderRadius) var(--globalBorderRadius) 0 0;
+  }
+  .info-sec {
+    padding: 25px 15px;
+    border-radius: 0 0 var(--globalBorderRadius) var(--globalBorderRadius);
+    background-color: var(--cardColor);
+  }
   .box-title {
     font-weight: var(--fontWeightBold);
     font-size: 24px;
@@ -12,32 +22,30 @@
     text-transform: uppercase;
     margin-bottom: 2rem;
     text-align: center;
-    min-height: 56px;
-    line-height: 1.2;
+    // min-height: 56px;
+    // line-height: 1.2;
     display: flex;
     justify-content: center;
     align-items: center;
   }
-  .info-sec {
-    overflow: hidden;
-  }
-  .info-inner {
-    padding-top: 25px;
-  }
-  .more-less-btn {
-    border: none;
-    color: var(--primary);
-    i {
-      vertical-align: text-bottom;
-      transform: rotate(90deg);
-      display: inline-block;
-      margin-left: 3px;
-      font-weight: bold;
-      width: 16px;
-    }
-  }
+
   @include tablet {
-    flex: 0 0 340px;
+    background-color: initial;
+    display: flex;
+    gap: 30px;
+    padding: 0;
+    margin-bottom: 30px;
+
+    .left-sec {
+      flex: 0 0 310px;
+      margin-bottom: 0;
+      border-radius: var(--globalBorderRadius);
+    }
+    .info-sec {
+      padding: 25px;
+      border-radius: var(--globalBorderRadius);
+      flex: 1;
+    }
   }
 }
 
@@ -45,7 +53,7 @@
   .label {
     font-size: 16px;
     font-weight: var(--fontWeightBold);
-    color: var(--accent);
+    // color: var(--accent);
   }
   & + & {
     margin-top: 1rem;

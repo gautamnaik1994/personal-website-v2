@@ -8,5 +8,9 @@ companyUrl: https://centricconsulting.com/
 ---
 
 <!--StartFragment-->
+- Architected an enterprise-grade agentic Teams/Copilot application for resource and capacity planning, delivering a 60% reduction in time spent by stakeholders and resource managers.
+- Developed an agentic AI chat application to automatically generate Statements of Work (SOW) from uploaded proposals, resulting in an 80% reduction in time spent on document creation.
+- Implemented a resume builder and converter that leverages Gen AI to generate template based resumes using Pandoc, Power Automate, MS Copilot resulting in a 70% reduction in time spent by HR teams on resume formatting and conversion.
+- Spearheaded the R&D initiative for implementing Generative UI, enabling the display of analytical retail data based on chat-driven queries.
 
 <!--EndFragment-->

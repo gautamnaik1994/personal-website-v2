@@ -102,7 +102,7 @@ export default function RootLayout({
         <meta name='googlebot' content='all' />
       </head>
       <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID || ``} />
-      <body className={`${ubuntuFont.variable} toc-not-in-view `}>
+      <body className={ubuntuFont.variable} suppressHydrationWarning>
         <BlueprintGrid />
         <Navbar />
         <Sidebar />

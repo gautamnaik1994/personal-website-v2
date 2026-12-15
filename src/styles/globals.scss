@@ -226,6 +226,7 @@ body {
   --bodyColor: #b5c3d1;
   --cardColor: hsl(223 26% 22% / 1);
   --sideCardColor: #0d1117;
+  // --sideCardColor: hwb(216 5% 90% / 1);
   --cardShadow: 0px 22px 40px rgba(0, 0, 0, 0);
   --mobile: 576px;
   --tablet: 768px;
@@ -479,9 +480,17 @@ a {
   word-break: normal;
 }
 
-.blueprint-grid:has(~ article.blog-article) {
+// Hide the grid only while a blog post is the *visible* route. With Cache
+// Components, Next keeps recently visited routes in the DOM inside a hidden
+// <Activity>, and React hides them with an inline `display: none !important`,
+// so a hidden post's <article> would otherwise keep matching on other pages.
+.blueprint-grid:has(~ article.blog-article:not([style*='display: none'])) {
   display: none;
 }
+
+// .blueprint-grid:has(~ article.blog-article) {
+//   display: none;
+// }
 
 header {
   view-timeline-name: --header-timeline;

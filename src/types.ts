@@ -1,5 +1,5 @@
 import { Category } from '@/service/blog';
-import { ElementType } from 'react';
+import { ComponentType, ElementType } from 'react';
 
 export interface ImageData {
   src: string;
@@ -73,14 +73,24 @@ export interface SocialLink {
 
 export interface SkillDetail {
   key: string;
-  value: string;
+  value: Array<string>;
+  description?: string;
 }
 
 export interface Skill {
   title: string;
   value: number;
   publish: boolean;
+  tagline: string;
+  badge: string;
   details: SkillDetail[];
+  content?: ComponentType;
+  accent: string;
+  impact: string;
+  appliedIn: Array<{
+    label: string;
+    href?: string;
+  }>;
 }
 
 export interface ProjectDetails {

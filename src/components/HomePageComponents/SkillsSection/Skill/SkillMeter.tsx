@@ -1,42 +1,6 @@
+'use client';
 import React, { useEffect, useRef } from 'react';
 import './SkillMeter.scss';
-
-const config = [
-  {
-    label: `Beginner`,
-    limit: 25,
-    top: `4facfe`, // blue
-    bottom: `00f2fe`,
-    topDark: `3d8acb`,
-    bottomDark: `00c2cb`,
-  },
-  {
-    label: `Amateur`,
-    limit: 50,
-    top: `43e97b`, // green
-    bottom: `38f9d7`,
-    topDark: `36b868`,
-    bottomDark: `2bc7a9`,
-  },
-  {
-    label: `Semi Pro`,
-    // yellow
-    limit: 75,
-    top: `f7b71d`,
-    bottom: `fdef96`,
-    topDark: `c68f17`,
-    bottomDark: `cdbf78`,
-  },
-  {
-    label: `Professional`,
-    // red
-    limit: 100,
-    top: `ff0844`,
-    bottom: `ffb199`,
-    topDark: `cc0636`,
-    bottomDark: `cc8e7a`,
-  },
-];
 
 const config_v2 = [
   {
@@ -74,21 +38,16 @@ function generateForegroundUrl(topColor: string, bottomColor: string) {
   return `url("data:image/svg+xml,%3Csvg width='182' height='232' viewBox='0 0 182 232' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M182 18.1768C161.145 17.9924 156.144 0 131.344 0C120.904 0 112.216 4.63641 103.89 9.22013C95.5629 13.8038 83.7303 15.3054 75.5326 12.2759C67.3348 9.24647 59.3949 1.52791 46.0414 1.73865C34.0025 1.89671 29.4397 5.69013 22.6856 8.95669C15.3643 12.4867 7.6306 18.2558 0 18.1768V232H182V18.1768Z' fill='url(%23paint0_linear)'/%3E%3Cdefs%3E%3ClinearGradient id='paint0_linear' x1='91' y1='0' x2='91' y2='182' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23${topColor}'/%3E%3Cstop offset='1' stop-color='%23${bottomColor}'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E%0A")`;
 }
 
-const findIndex = (val: number) => {
-  if (val >= 75) return 3;
-  else if (val >= 50) return 2;
-  else if (val >= 25) return 1;
-  else return 0;
-};
-
 interface Props {
   level: number;
   order?: number;
+  className?: string;
 }
 
 export default function SkillMeterFn({
   level,
   order = 0,
+  className,
 }: Props): React.ReactElement {
   const currentConfig = config_v2[order];
   const glassRef = useRef<HTMLDivElement>(null);
@@ -122,7 +81,7 @@ export default function SkillMeterFn({
   }, []);
 
   return (
-    <div className='SkillMeter'>
+    <div className={`SkillMeter ${className ?? ``}`}>
       <div
         className='Glass'
         ref={glassRef}

@@ -1,77 +1,62 @@
-'use client';
-import React, { useState, useEffect, ReactNode } from 'react';
-import { useSpring, animated } from '@react-spring/web';
-import { useMeasure } from 'react-use';
+import React, { ComponentType, ReactNode } from 'react';
 import SkillMeter from './SkillMeter';
 import styles from './index.module.scss';
+import { type Skill as SkillType } from '@/types';
 
 interface Props {
-  name: string;
-  level: number;
-  details: Array<{ key: string; value: string }>;
-  className?: string;
-  order?: number;
+  skill: SkillType;
+  order: number;
 }
 
+const config_v2 = [`#4facfe`, `#43e97b`, `#f7b71d`];
+
 const SkillComponent = ({
-  name = `UI Designing`,
-  level = 55,
-  order = 0,
-  details,
+  skill: {
+    title: name,
+    value: level,
+    details,
+    content: Content,
+    accent,
+    tagline,
+    badge,
+    impact,
+    appliedIn,
+  },
+  order,
   ...props
 }: Props): React.ReactNode => {
-  const defaultHeight = 25;
-  const [open, toggle] = useState(false);
-  const [contentHeight, setContentHeight] = useState(defaultHeight);
-  const [ref, { height }] = useMeasure();
-  const expand = useSpring({
-    config: { mass: 4, tension: 250, friction: 30 },
-    height: open ? `${contentHeight + 25}px` : `${defaultHeight}px`,
-  });
-
-  const rotate = useSpring({
-    config: { mass: 4, tension: 250, friction: 30 },
-    transform: open ? `rotate(270deg)` : `rotate(90deg)`,
-  });
-  useEffect(() => {
-    // Sets initial height
-    setContentHeight(height);
-
-    // Adds resize event listener
-    const handleResize = () => setContentHeight(height);
-
-    window.addEventListener(`resize`, handleResize);
-
-    // Clean-up
-    return () => window.removeEventListener(`resize`, handleResize);
-  }, [height]);
   return (
     <div className={styles.Skill} {...props}>
-      <div className={styles[`box-title`]}>{name}</div>
-      <SkillMeter level={level} order={order} />
-      <animated.div className={styles[`info-sec`]} style={expand}>
-        <div
-          ref={ref as unknown as React.RefObject<HTMLDivElement>}
-          className={styles[`info-inner`]}
-        >
-          {details.map(
-            ({ key, value }): ReactNode => (
-              <div key={key} className={styles.Item}>
-                <div className={styles[`label`]}>{key}</div>
-                <div className='value'>{value}</div>
-              </div>
-            )
-          )}
+      <div className={styles['left-sec']}>
+        <div className={styles[`box-title`]}>{name}</div>
+        <SkillMeter level={level} order={order} />
+      </div>
+
+      <div className={styles[`info-sec`]}>
+        <div>
+          {tagline} | {badge}
         </div>
-      </animated.div>
-      <div className='button-holder text-center'>
-        <button
-          className={styles[`more-less-btn`]}
-          onClick={() => toggle(!open)}
-        >
-          {open ? `Less` : `More`}
-          <animated.i className='icon-arrow-right' style={rotate} />
-        </button>
+
+        {details.map(({ key, value }, i: number): ReactNode => (
+          <div key={key} className={styles.Item}>
+            <div className={styles[`label`]} style={{ color: accent }}>
+              {key}
+            </div>
+            <div className='value'>{value.join(`, `)}</div>
+          </div>
+        ))}
+        <div>{impact}</div>
+        {appliedIn.map((item, i: number) => (
+          <a key={i} href={item.href} target='_blank' rel='noopener noreferrer'>
+            {item.label}&emsp;
+          </a>
+        ))}
+
+        {Content && (
+          <div className={styles.content}>
+            <Content />
+          </div>
+        )}
       </div>
     </div>
   );

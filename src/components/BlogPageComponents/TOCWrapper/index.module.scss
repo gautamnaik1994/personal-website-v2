@@ -3,7 +3,7 @@
   bottom: 20px;
   right: 15px;
   box-shadow: var(--cardShadow);
-  & + :global(.outer-links) {
+  & ~ :global(.outer-links) {
     display: none;
   }
   @include tablet {
