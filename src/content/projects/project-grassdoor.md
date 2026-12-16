@@ -19,6 +19,23 @@ links:
 description: |
   Grassdoor is a web platform that allows users to place orders for medical supplies and get them delivered at home.
 mainLink: https://grassdoor.com/
+llmsSummary: A web platform for ordering medical supplies and arranging home delivery.
+techStack:
+  - ReactJS
+  - NextJS
+  - ES6
+  - Webpack
+  - Bootstrap
+  - Adobe XD
+  - Illustrator
+role: Lead Software Engineer
+status: null
+startDate: null
+endDate: null
+outcomes: null
+relatedPosts: null
+repoUrl: null
+liveUrl: https://grassdoor.com/
 ---
 
 <!--StartFragment-->

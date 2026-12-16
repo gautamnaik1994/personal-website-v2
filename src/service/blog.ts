@@ -30,7 +30,7 @@ export const categoryToSlugMap: Record<Category, string> = {
   Vim: `vim`,
 };
 
-export const postsPerPage = 3 as const;
+export const postsPerPage = 9 as const;
 
 export async function getPosts(): Promise<Post[]> {
   // Post folders, indexed at build time (no filesystem access at runtime)
@@ -121,8 +121,7 @@ export async function getPaginatedPostsByCategory({
 }
 
 /** True if `slug` is a post folder in `content/blog` (build-time index). */
-export const postExists = (slug: string): boolean =>
-  blogSlugs().includes(slug);
+export const postExists = (slug: string): boolean => blogSlugs().includes(slug);
 
 /** Callers must check `postExists(slug)` first: the import throws for unknown slugs. */
 export async function getPostBySlug({

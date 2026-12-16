@@ -6,6 +6,7 @@ import {
   categories,
   categoryToSlugMap,
 } from '@/service/blog';
+import { getProjects } from '@/service/projects';
 import { Post } from '@/types';
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
@@ -33,7 +34,7 @@ const paginationEntries = (baseUrl: string, total: number): SitemapEntry[] => {
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getPosts();
+  const [posts, projects] = await Promise.all([getPosts(), getProjects()]);
   const baseUrl = siteMetaData.siteUrl;
   const blogUrl = `${baseUrl}/blog`;
   const newestPostDate = latestDate(posts);
@@ -74,6 +75,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }));
 
+  const projectPages: SitemapEntry[] = projects.map((project) => ({
+    url: `${baseUrl}/project/${project.slug}`,
+    changeFrequency: CHANGE_FREQUENCY_MONTHLY,
+    priority: 0.8,
+  }));
+
   // Category root + its pagination, derived from the closed category list in
   // service/blog.ts. Posts store display names ("Data Science"), URLs use slugs.
   const categoryPages: SitemapEntry[] = categories.flatMap((category) => {
@@ -98,6 +105,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticPages,
     ...paginationEntries(blogUrl, posts.length),
     ...postPages,
+    ...projectPages,
     ...categoryPages,
   ];
 }

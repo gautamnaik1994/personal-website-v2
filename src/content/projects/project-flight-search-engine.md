@@ -18,6 +18,20 @@ links:
 mainLink: https://github.com/gautamnaik1994/Flight-Search-Engine
 description: |
   Demo project created as a part of interview test. The task was to create a flight search engine, where a user can enter source, destination and date. The user can also book tickets for round trips.
+llmsSummary: A flight search and round-trip booking demo that accepts a source, destination, and travel date.
+techStack:
+  - ReactJS
+  - Bootstrap CSS
+  - HTML
+  - CSS
+role: null
+status: null
+startDate: null
+endDate: null
+outcomes: null
+relatedPosts: null
+repoUrl: https://github.com/gautamnaik1994/Flight-Search-Engine
+liveUrl: https://flightsearchengine.netlify.app/
 ---
 
 Demo project created as a part of interview test. The task was to create a flight search engine, where a user can enter source, destination and date. The user can also book tickets for round trips.

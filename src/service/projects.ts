@@ -3,6 +3,9 @@ import { Project } from '@/types';
 
 export const categories = [`AI & Machine Learning`, `Software Engineering`];
 
+const projectSlugFromFile = (file: string): string =>
+  file.replace(/^project-/, ``).replace(/\.md$/, ``);
+
 export async function getProjects(): Promise<Project[]> {
   const mdFiles = projectFiles();
 
@@ -20,6 +23,7 @@ export async function getProjects(): Promise<Project[]> {
 
       return {
         ...frontmatter,
+        slug: projectSlugFromFile(file),
         content,
         banner,
       };
@@ -27,6 +31,15 @@ export async function getProjects(): Promise<Project[]> {
   );
   projects = projects.filter((project) => project.publish);
   return projects.sort((a, b) => b.order - a.order);
+}
+
+export async function getProjectBySlug({
+  slug,
+}: {
+  slug: string;
+}): Promise<Project | null> {
+  const projects = await getProjects();
+  return projects.find((project) => project.slug === slug) ?? null;
 }
 
 export async function getProjectsByCategory({

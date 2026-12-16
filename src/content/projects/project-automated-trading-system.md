@@ -21,6 +21,24 @@ links:
 mainLink: https://www.gautamnaik.com/blog/automated-trading-system/
 description: |
   This system scans daily market data to generate trade signals, automatically places orders, and saves trade data to a database.
+llmsSummary: An automated trading system that scans market data, generates signals, places orders, and stores trade data.
+techStack:
+  - Python
+  - Javascript
+  - React
+  - AWS Lambda
+  - DynamoDB
+  - Pandas
+  - Numpy
+role: null
+status: null
+startDate: null
+endDate: null
+outcomes: null
+relatedPosts:
+  - automated-trading-system
+repoUrl: null
+liveUrl: https://gmmm-dashboard.streamlit.app/
 ---
 
 <!--StartFragment-->

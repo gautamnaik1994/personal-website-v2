@@ -9,6 +9,12 @@ export interface ImageData {
   blurWidth: number;
   blurHeight: number;
 }
+export type BlogDifficulty = `beginner` | `intermediate` | `advanced`;
+
+export interface BlogSeries {
+  name: string;
+  order: number;
+}
 export interface Frontmatter {
   title: string;
   date: string;
@@ -21,6 +27,15 @@ export interface Frontmatter {
   categories: Category[];
   keywords: string[];
   bannerImage: string;
+  llmsSummary: string;
+  keyTakeaways: string[];
+  llmsExclude: boolean;
+  series: BlogSeries | null;
+  relatedPosts: string[] | null;
+  relatedProjects: string[] | null;
+  difficulty: BlogDifficulty;
+  prerequisites: string[] | null;
+  canonicalUrl: string | null;
 }
 
 export interface ReadingTime {
@@ -103,8 +118,11 @@ export interface ProjectLinks {
   value: string;
 }
 
+export type ProjectStatus = `active` | `maintained` | `archived`;
+
 export interface Project {
   title: string;
+  slug: string;
   banner?: ImageData;
   order: number;
   publish: boolean;
@@ -117,6 +135,16 @@ export interface Project {
   links: ProjectLinks[];
   content: ElementType;
   description: string;
+  llmsSummary: string;
+  techStack: string[];
+  role: string | null;
+  status: ProjectStatus | null;
+  startDate: string | null;
+  endDate: string | null;
+  outcomes: string[] | null;
+  relatedPosts: string[] | null;
+  repoUrl: string | null;
+  liveUrl: string | null;
   mainLink: string;
 }
 
@@ -124,11 +152,17 @@ export type WorkExperience = {
   title: string;
   role: string;
   timeRange: string;
+  startDate: string | null;
+  endDate?: string | null;
   order: number;
   status: string;
   companyUrl: string;
   /** One-line plain-text summary, used by /llms.txt (the body is compiled MDX). */
-  summary?: string;
+  summary: string | null;
+  highlights: string[] | null;
+  technologies: string[] | null;
+  location: string | null;
+  employmentType: string | null;
   content: ElementType;
 };
 

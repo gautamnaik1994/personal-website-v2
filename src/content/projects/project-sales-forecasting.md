@@ -23,6 +23,23 @@ description: |
   This project involves building a machine learning model to predict sales for a retail company based on historical data.
 
 mainLink: https://www.gautamnaik.com/blog/sales-forecasting/
+llmsSummary: A machine learning project that predicts retail sales from historical data.
+techStack:
+  - LightGBM
+  - Optuna
+  - Pandas
+  - Numpy
+  - Scikit-learn
+  - Seaborn
+role: Data Scientist and ML Engineer
+status: null
+startDate: null
+endDate: null
+outcomes: null
+relatedPosts:
+  - sales-forecasting
+repoUrl: https://github.com/gautamnaik1994/SalesForecasting_ML_CaseStudy
+liveUrl: https://sales-forecasting-gn.streamlit.app/
 ---
 
 <!--StartFragment-->

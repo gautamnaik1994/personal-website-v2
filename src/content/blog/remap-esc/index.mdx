@@ -16,6 +16,25 @@ keywords:
   - vim
   - keymap
 bannerImage: remap-esc.png
+llmsSummary: >-
+  This Vim tip maps the Insert-mode sequence jk to Escape, allowing a user to
+  switch to Normal mode without reaching for the Escape key. It also shows how
+  to disable Escape in Insert mode while adapting to the new mapping.
+keyTakeaways:
+  - 'Use inoremap jk <esc> to map jk to Escape in Insert mode.'
+  - 'The mapping switches Vim from Insert mode to Normal mode when jk is pressed.'
+  - 'Use inoremap <esc> <nop> to make Escape do nothing in Insert mode.'
+  - 'The post recommends jk because the sequence is unlikely to occur in ordinary typing.'
+llmsExclude: false
+series: null
+relatedPosts:
+  - create-quick-backup-vim
+  - view-different-branch-file
+relatedProjects: null
+difficulty: beginner
+prerequisites:
+  - 'Basic familiarity with Vim modes and configuration mappings'
+canonicalUrl: null
 ---
 
 By default,the <kbd>ESC</kbd> key is used to switch to Normal mode from Insert mode.

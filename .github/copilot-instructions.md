@@ -7,8 +7,7 @@
 - Use Node.js 26 from `.nvmrc` and pnpm with `pnpm-lock.yaml`. Check `node -v`
   after any unexpectedly silent build; a valid build should produce a route
   summary and `.next/BUILD_ID`.
-- Run commands from the repository root. Content services use repository-relative
-  paths such as `src/content/blog`.
+- Run commands from the repository root.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -85,7 +84,9 @@ keys aligned with the bracketed segment names. These routes set
   imports to every article.
 - `src/app/llms.txt/` and `src/app/llms-full.txt/` generate LLM-oriented site
   summaries through `src/service/llms.ts`, reusing the same typed content
-  services as the rendered pages.
+  services as the rendered pages. These routes are force-static, and the
+  builder validates required text, dates, arrays, and URLs, so malformed
+  portfolio content can fail a production build.
 
 ## Content and route conventions
 
@@ -95,9 +96,10 @@ keys aligned with the bracketed segment names. These routes set
   images and diagrams colocated in that directory. The directory name becomes
   the URL slug; `frontmatter.slug` does not control the route.
 - `src/service/blog.ts` sorts posts by `date` descending and controls the page
-  size (`postsPerPage`, currently 3), category filtering, featured posts, and
-  circular previous/next links. Current behavior includes every indexed blog
-  directory: blog `publish` is typed but ignored, and future dates are not
+  size (`postsPerPage`), category filtering, featured posts, and circular
+  previous/next links. Treat `postsPerPage` as the single source of truth rather
+  than repeating its value elsewhere. Current behavior includes every indexed
+  blog directory: blog `publish` is typed but ignored, and future dates are not
   hidden. Keep drafts outside `src/content/blog/` unless the loader is changed.
 - Blog `bannerImage` must name a file in the same post directory. The services
   dynamically import the banner as a static Next.js image object.
@@ -122,6 +124,8 @@ keys aligned with the bracketed segment names. These routes set
   by `publish`, ordered by descending `order`, and grouped into the exact
   `AI & Machine Learning` and `Software Engineering` categories. Any `.md` file
   in the directory is discovered; the `project-` prefix is only a convention.
+  Project detail slugs come from the filename with `project-` and `.md`
+  removed, and the `/project/[slug]` route is prerendered from that service.
 - `homepage` selects projects for the homepage. Project `image` values refer to
   colocated files and are dynamically imported as Next.js image objects.
 - Painting entries are `.md` files with colocated images, filtered by `publish`,

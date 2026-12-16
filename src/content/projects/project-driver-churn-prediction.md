@@ -22,6 +22,25 @@ links:
 mainLink: https://www.gautamnaik.com/blog/driver-churn-prediction/
 description: |
   This application predicts the driver churn rate for a ride-sharing company using machine learning algorithms.
+llmsSummary: A machine learning application that predicts driver churn for a ride-sharing company.
+techStack:
+  - Python
+  - Pandas
+  - Numpy
+  - Scikit-learn
+  - Matplotlib
+  - Seaborn
+  - Pyspark
+  - Tableau
+role: Data Scientist
+status: null
+startDate: null
+endDate: null
+outcomes: null
+relatedPosts:
+  - driver-churn-prediction
+repoUrl: https://github.com/gautamnaik1994/OLA-Driver-Churn-ML-CaseStudy
+liveUrl: https://driver-churn.streamlit.app/
 ---
 
 <!--StartFragment-->

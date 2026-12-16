@@ -81,10 +81,10 @@ const socialUrl = (key: string) => {
 const blogUrl = absolute(`/blog`, `blog URL`);
 const postUrl = (post: Post) => absolute(`/blog/${post.slug}`, `post URL`);
 const projectUrl = (project: Project) =>
-  absolute(project.mainLink, `${project.title} project URL`);
+  absolute(`/project/${project.slug}`, `${project.title} project URL`);
 
 const hasLlmsSummary = (job: WorkExperience): job is LlmsJob => {
-  if (job.summary === undefined) return false;
+  if (typeof job.summary !== `string`) return false;
   text(job.summary, `${job.title} summary`);
   return true;
 };

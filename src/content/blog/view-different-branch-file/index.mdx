@@ -17,6 +17,28 @@ keywords:
   - git
   - keymap
 bannerImage: view-other-file.png
+llmsSummary: >-
+  Vim-fugitive can open a file from another Git branch in a split or compare it
+  with the current file. This post gives commands for a supplied path and for
+  the path of the current buffer.
+keyTakeaways:
+  - 'Use :Gvsplit branch_name:path_of_file to open a specified file from another branch.'
+  - 'Use :Gvsplit branch_name:% to open the current file from another branch.'
+  - 'Use :Gvdiffsplit branch_name:% to compare the current file with its version on another branch.'
+  - ':Gvsplit opens the file in a vertical split.'
+  - 'The branch-file commands require the vim-fugitive plugin.'
+llmsExclude: false
+series: null
+relatedPosts:
+  - remap-esc
+  - create-quick-backup-vim
+relatedProjects: null
+difficulty: intermediate
+prerequisites:
+  - 'Vim'
+  - 'Git branches and file paths'
+  - 'vim-fugitive installed'
+canonicalUrl: null
 ---
 
 Over the past few months, VIM has become my goto text editor at both the workplace and at home. I still use Visual Studio Code when I want to inspect the project from a bird's eye view.

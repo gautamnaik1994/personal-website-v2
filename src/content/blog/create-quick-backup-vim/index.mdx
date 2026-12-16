@@ -16,6 +16,25 @@ keywords:
   - vim
   - keymap
 bannerImage: create-backup.png
+llmsSummary: >-
+  A Vim command can save a copy of the current file with a .bak extension in the
+  same directory. The article explains how :w, %, and the chosen extension
+  combine to create that backup.
+keyTakeaways:
+  - 'Run :w %.bak to write a copy of the current file with a .bak suffix.'
+  - ':w writes the file to disk.'
+  - '% represents the current file name.'
+  - 'The .bak suffix is an arbitrary extension that names the backup.'
+llmsExclude: false
+series: null
+relatedPosts:
+  - remap-esc
+  - view-different-branch-file
+relatedProjects: null
+difficulty: beginner
+prerequisites:
+  - 'Basic familiarity with Vim commands'
+canonicalUrl: null
 ---
 
 Sometimes we have to create a copy of the current working file, just for trying out some new thing or feature.

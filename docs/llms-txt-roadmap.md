@@ -88,9 +88,11 @@ Add a `validateLlms(output)` step that runs in the route handler at build time:
 
 1. Write `src/utils/remarkPlainText.mjs`. It walks the mdast and produces clean markdown or plain text. Drop `mdxjsEsm` (imports and exports), `mdxJsxFlowElement` and `mdxJsxTextElement` (except for known components such as `Mermaid`, which become a one-line placeholder), and images (keep the alt text). Keep headings, paragraphs, lists, code blocks and tables.
 2. Register it in `next.config.mjs` after the existing frontmatter and TOC plugins. Export it the same way `readingTime` is exported:
+
    ```js
    export const plainText = "...";
    ```
+
 3. Extend `service/blog.ts` so `getPosts()` (or a new `getPostsWithText()`) returns `plainText`. Keep the lightweight loader unchanged so listing pages do not pay for it.
 4. The generator then applies `full.postBodyWordLimit` and truncates at a paragraph boundary (never mid-sentence or mid-code-block).
 
@@ -107,12 +109,16 @@ Caveats:
 | `llmsSummary` | `string` | 1–2 sentences written for retrieval. `description` is SEO-tuned and often vague. |
 | `keyTakeaways` | `string[]` | 3–6 bullets. Cheap to write, very useful for models. |
 | `llmsExclude` | `boolean` | Fixes the "`publish` is never read" gap for LLM output without changing site behaviour. |
-| `series` | `{ name: string; order: number }` | Groups multi-part posts. |
-| `relatedPosts` | `string[]` (slugs) | "Read next" links and cross-references. |
-| `relatedProjects` | `string[]` (slugs) | Ties a post to the project it describes. |
+| `series` | `{ name: string; order: number } \| null` | Groups multi-part posts. |
+| `relatedPosts` | `string[] \| null` (folder slugs) | "Read next" links and cross-references. |
+| `relatedProjects` | `string[] \| null` (project filename stems) | Ties a post to the project it describes. |
 | `difficulty` | `'beginner' \| 'intermediate' \| 'advanced'` | Helps a model choose a post for the audience. |
-| `prerequisites` | `string[]` | Concepts the reader is assumed to know. |
-| `canonicalUrl` | `string` | Only for cross-posted articles. |
+| `prerequisites` | `string[] \| null` | Concepts the reader is assumed to know. |
+| `canonicalUrl` | `string \| null` | Only for cross-posted articles. |
+
+The blog backfill is stricter than the roadmap's optional-first convention: every indexed post contains all nine keys. Use YAML `null` when a nullable field does not apply. `relatedPosts` uses indexed `src/content/blog/<folder>` names, while `relatedProjects` uses the matching `src/content/projects/*.md` filename without `.md`.
+
+This metadata-only phase does not change `llms.txt` output. The generator must consume these fields in a later implementation step.
 
 Also add an `outline` that is derived, not authored. The `toc` export already exists, so list the H2 headings per post in `llms-full.txt`:
 

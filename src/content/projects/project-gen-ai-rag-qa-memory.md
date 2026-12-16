@@ -20,6 +20,19 @@ links:
 mainLink: https://gen-ai-document-rag.streamlit.app/
 description: | 
     This app allows users to upload PDF documents and interactively ask questions, receiving answers along with relevant source citations and also remembering the context of the conversation.
+llmsSummary: A document Q&A app that answers questions about uploaded PDFs with source citations and conversation memory.
+techStack:
+  - Streamlit
+  - LangChain
+  - LLM
+role: ML Engineer
+status: null
+startDate: null
+endDate: null
+outcomes: null
+relatedPosts: null
+repoUrl: https://github.com/gautamnaik1994/GenAI_DocumentQA_Bot
+liveUrl: https://gen-ai-document-rag.streamlit.app/
 ---
 
 <!--StartFragment-->
