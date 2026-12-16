@@ -2,22 +2,23 @@
 title: Gautam Blogs
 order: 7
 publish: true
+homepage: false
 category: Software Engineering
 externalProject: false
 projectColor: '#2196f3'
 details:
   - key: Technologies Used
-    value: Gatsby, Graphql
+    value: Next.js, React, MDX, Sass, Serwist
   - key: Languages
-    value: HTML, CSS, React, Typescript
+    value: TypeScript, JavaScript, Sass, Markdown
 links:
   - key: App Link
     value: https://www.gautamnaik.com/blog/
   - key: Github
-    value: https://github.com/gautamnaik1994/personal-website
+    value: https://github.com/gautamnaik1994/personal-website-v2
 description: |
-  Gautam Blogs contains articles about CSS, Data Science and VIM for now. More content will be added in the future.
+  A Next.js portfolio and technical blog featuring in-depth articles on AI/ML, data science, software engineering and developer tooling.
 mainLink: https://www.gautamnaik.com/blog/
 ---
 
-Gautam Blogs contains articles about CSS, Data Science and VIM for now. More content will be added in the future.
+A Next.js portfolio and technical blog featuring in-depth articles on AI/ML, data science, software engineering and developer tooling.

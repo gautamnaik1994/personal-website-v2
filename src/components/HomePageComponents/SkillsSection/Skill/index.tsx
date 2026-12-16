@@ -18,7 +18,6 @@ const SkillComponent = ({
     content: Content,
     accent,
     tagline,
-    badge,
     impact,
     appliedIn,
   },
@@ -33,40 +32,64 @@ const SkillComponent = ({
     >
       <div className={styles['left-sec']}>
         <div className={styles[`box-title`]}>{name}</div>
-        {/* <div className={styles.badge}> {badge}</div> */}
-        <SkillMeter level={level} order={order} badge={badge} />
+
+        <SkillMeter level={level} order={order} />
+
+        <p className={styles.tagline}>{tagline}</p>
       </div>
 
+      {/* <div className={styles.connector} aria-hidden='true'>
+        <span className={styles['connector-particle']} />
+        <span className={styles['connector-particle']} />
+        <span className={styles['connector-particle']} />
+      </div> */}
+
       <div className={styles[`info-sec`]}>
-        <div className={styles.tagline}>{tagline}</div>
-
-        {details.map(({ key, value }, i: number): ReactNode => (
-          <div key={key} className={styles.Item}>
-            <div className={styles[`label`]} style={{ color: accent }}>
-              {key}
+        <div className={styles.details}>
+          {details.map(({ key, value }): ReactNode => (
+            <div key={key} className={styles.Item}>
+              <p className={styles[`label`]} style={{ color: accent }}>
+                {key}
+              </p>
+              <p className={styles.value}>{value.join(', ')}</p>
             </div>
-            <div className={styles.value}>
-              {/* {value.map((val, j: number) => (
-                <span className={styles.pill} key={j}>
-                  {val}
-                </span>
-              ))} */}
-              {value.join(', ')}
+          ))}
+        </div>
+
+        <div className={styles['proof-panel']}>
+          <div className={styles['impact-block']}>
+            <div className={styles['proof-label']}>Impact</div>
+            <p className={styles.impact}>{impact}</p>
+          </div>
+
+          <div className={styles['applied-in']}>
+            <div className={styles['proof-label']}>Applied in</div>
+            <div className={styles['applied-list']}>
+              {appliedIn.map(({ label, href }) =>
+                href ? (
+                  <a
+                    key={label}
+                    className={styles['applied-item']}
+                    href={href}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                  >
+                    {label}&nbsp;
+                    <span className='icon-open-new-tab'></span>
+                  </a>
+                ) : (
+                  <span
+                    key={label}
+                    className={`${styles['applied-item']} ${styles['applied-item-static']}`}
+                  >
+                    {label}
+                    <span className='icon-open-new-tab'></span>
+                  </span>
+                )
+              )}
             </div>
           </div>
-        ))}
-        {/* <div>{impact}</div>
-        {appliedIn.map((item, i: number) => (
-          <a key={i} href={item.href} target='_blank' rel='noopener noreferrer'>
-            {item.label}&emsp;
-          </a>
-        ))}
-
-        {Content && (
-          <div className={styles.content}>
-            <Content />
-          </div>
-        )} */}
+        </div>
       </div>
     </div>
   );

@@ -5,35 +5,26 @@ export const skills: Skill[] = [
   {
     title: 'AI, ML & Analytics',
     tagline:
-      'End-to-end statistical modeling, deep learning & multi-agent LLM systems',
-    badge: `${siteMetadata.totalAIMLExperience}+ Yrs AI/ML`,
+      'I build forecasting, deep-learning, and agentic AI systems through to production',
     accent: `#4facfe`,
-    value: 90,
+    value: 70,
     publish: true,
     details: [
       {
-        key: 'AI & ML Expertise',
+        key: 'Capabilities',
         value: [
           'Supervised & Unsupervised Learning',
           'Time Series Forecasting',
           'Recommender Systems',
-          'Deep Learning',
-          'NLP',
+          'Deep Learning & NLP',
           'Business Intelligence',
-        ],
-      },
-      {
-        key: 'Gen AI & Agents',
-        value: [
-          'Agent Development',
-          'Multi-Agent Systems',
+          'Multi-Agent AI',
           'RAG & Vector Databases',
           'LLM Fine-tuning',
-          'Copilot Studio',
         ],
       },
       {
-        key: 'Tech Stack',
+        key: 'Stack & Data',
         value: [
           'Python',
           'PyTorch',
@@ -43,56 +34,51 @@ export const skills: Skill[] = [
           'OpenAI',
           'AWS Bedrock',
           'Azure Foundry',
+          'Copilot Studio',
         ],
       },
     ],
-    impact:
-      '+15% e-commerce profit via forecasting • -70% bounce rate via PyTorch summarization',
+    impact: `+${siteMetadata.profile.achievements.ecommerceProfit.percent}% e-commerce profit via forecasting,  -${siteMetadata.profile.achievements.bounceRate.percent}% bounce rate via PyTorch summarization`,
     appliedIn: [
       {
         label: 'Sales Forecasting (14% MAPE)',
         href: '/blog/sales-forecasting',
       },
       { label: 'Gemma 3 Medical Fine-Tuning', href: '/blog/llm-fine-tuning' },
-      { label: 'Enterprise Teams/Copilot Agents' },
+      // { label: 'Enterprise Teams/Copilot Agents' },
     ],
   },
   {
     title: 'MLOps & Cloud',
     tagline:
-      'Automated ETL pipelines, model lifecycle tracking & serverless cloud architecture',
-    badge: 'AWS & Azure Cloud',
+      'I take models and data pipelines from notebooks to reliable cloud deployment',
     accent: `#43e97b`,
-    value: 80,
+    value: 70,
     publish: true,
     details: [
       {
-        key: 'Expertise',
+        key: 'Capabilities',
         value: [
-          'Cloud Architecture',
-          'Serverless Computing',
-          'Model Deployment',
+          'Cloud Architecture & Serverless',
+          'Model Deployment & CI/CD',
           'ETL & Data Pipelines',
           'Experiment Tracking',
-          'CI/CD',
+          'Web Scraping & Data Cleaning',
         ],
       },
       {
-        key: 'Cloud & MLOps Tools',
+        key: 'Stack & Data',
         value: [
           'AWS CDK',
           'AWS Lambda',
           'AWS SageMaker',
-
           'Azure Foundry',
           'Docker',
           'MLflow',
           'Airflow',
+          'PySpark',
+          'Puppeteer',
         ],
-      },
-      {
-        key: 'Data Engineering',
-        value: ['PySpark', 'Web Scraping', 'Puppeteer', 'Data Cleaning'],
       },
     ],
     impact:
@@ -108,24 +94,23 @@ export const skills: Skill[] = [
   {
     title: 'Fullstack Dev',
     tagline:
-      'Event-driven microservices, interactive analytics dashboards & agentic web apps',
-    badge: `${siteMetadata.totalSoftwareEngineeringExperience}+ Yrs Engineering`,
+      'I build AI-enabled web products, APIs, dashboards, and workflow applications',
     accent: `#f7b71d`,
-    value: 80,
+    value: 70,
     publish: true,
     details: [
       {
-        key: 'Expertise',
+        key: 'Capabilities',
         value: [
-          'API Design',
-          'Microservices Architecture',
+          'API & Microservices Architecture',
           'Serverless Applications',
           'Fullstack Web Development',
+          'Interactive Analytics Dashboards',
           'Game Development',
         ],
       },
       {
-        key: 'Technologies',
+        key: 'Stack & Data',
         value: [
           'Python',
           'FastAPI',
@@ -135,11 +120,11 @@ export const skills: Skill[] = [
           'Node.js',
           'Streamlit',
           'Unity 3D (C#)',
+          'DynamoDB',
+          'PostgreSQL',
+          'MongoDB',
+          'CosmosDB',
         ],
-      },
-      {
-        key: 'Databases',
-        value: ['DynamoDB', 'PostgreSQL', 'MongoDB', 'CosmosDB'],
       },
     ],
     impact:
@@ -147,10 +132,10 @@ export const skills: Skill[] = [
     appliedIn: [
       { label: 'Retail Store Layout Simulator', href: '/blog/store-simulator' },
       {
-        label: 'Automated Trading Dashboard',
+        label: 'Automated Trading System',
         href: '/blog/automated-trading-system',
       },
-      { label: 'SOW & CV GenAI Apps' },
+      // { label: 'SOW & CV GenAI Apps' },
     ],
   },
 ];

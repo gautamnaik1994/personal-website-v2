@@ -82,7 +82,7 @@ export interface Skill {
   value: number;
   publish: boolean;
   tagline: string;
-  badge: string;
+  // badge: string;
   details: SkillDetail[];
   content?: ComponentType;
   accent: string;

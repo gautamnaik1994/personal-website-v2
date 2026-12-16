@@ -6,6 +6,13 @@
                 "dlx",
                 "next-devtools-mcp@latest"
             ]
+        },
+        "playwright": {
+            "command": "pnpm",
+            "args": [
+                "dlx",
+                "@playwright/mcp@latest"
+            ]
         }
     }
 }

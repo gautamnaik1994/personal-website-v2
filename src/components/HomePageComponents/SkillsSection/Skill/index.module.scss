@@ -1,136 +1,209 @@
-@keyframes rotateGradient {
-  from {
-    transform: rotate(0deg);
+// @keyframes rotateGradient {
+//   from {
+//     transform: rotate(0deg);
+//   }
+//   to {
+//     transform: rotate(360deg);
+//   }
+// }
+
+.left-sec {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding: 40px 20px;
+
+  background-color: var(--sideCardColor);
+  border-radius: var(--globalBorderRadius) var(--globalBorderRadius) 0 0;
+  min-height: 350px;
+}
+.pill {
+  font-size: 14px;
+  border-radius: 50px;
+  background-color: #ffffff0d;
+  color: var(--bodyColor);
+  padding: 0px 8px;
+  display: inline-block;
+
+  white-space: nowrap;
+}
+.info-sec {
+  padding: 25px 15px;
+  border-radius: var(--globalBorderRadius);
+  background-color: var(--cardColor);
+  overflow: hidden;
+  border-radius: 0 0 var(--globalBorderRadius) var(--globalBorderRadius);
+
+  // position: relative;
+  // z-index: 0;
+  // &::before {
+  //   content: '';
+  //   position: absolute;
+  //   z-index: -1;
+  //   left: -50%;
+  //   top: -50%;
+  //   width: 200%;
+  //   height: 200%;
+  //   background: conic-gradient(
+  //     transparent,
+  //     #3b82f6,
+  //     #8b5cf6,
+  //     #ec4899,
+  //     transparent 30%
+  //   );
+  //   animation: rotateGradient 4s linear infinite;
+  //   animation-play-state: paused; /* Start paused */
+  // }
+  // &::after {
+  //   content: '';
+  //   position: absolute;
+  //   z-index: -1;
+  //   inset: 2px; /* This determines the border thickness */
+  //   background: var(--cardColor); /* Matches your existing background */
+  //   border-radius: 14px; /* Slightly less than the parent to fit inside */
+  // }
+
+  // &:hover::before {
+  //   animation-play-state: running;
+  // }
+}
+.box-title {
+  font-weight: var(--fontWeightBold);
+  font-size: 24px;
+  color: var(--primary);
+  text-transform: uppercase;
+  // margin-bottom: 0.75rem;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tagline {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.proof-panel {
+  margin-top: 1.25rem;
+  padding: 15px 16px;
+  // border: 1px solid var(--bodyColor);
+  // border-left: 3px solid var(--accent);
+  border-radius: var(--globalBorderRadius);
+  background: #ffffff08;
+}
+
+.proof-label {
+  margin-bottom: 0.35rem;
+  // color: var(--accent);
+  font-size: 0.6875rem;
+  font-weight: var(--fontWeightBold);
+  letter-spacing: 0.11em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.impact {
+  margin: 0;
+  color: color-mix(in srgb, var(--bodyColor) 85%, white);
+  font-size: 1rem;
+  font-weight: var(--fontWeightMedium);
+  line-height: 1.5;
+}
+
+.applied-in {
+  margin-top: 0.9rem;
+}
+
+.applied-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.applied-item {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  padding: 4px 9px;
+  // border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--accent) 7%, transparent);
+  color: var(--bodyColor);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+a.applied-item {
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: color-mix(in srgb, var(--accent) 70%, white);
   }
-  to {
-    transform: rotate(360deg);
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
+.applied-item-static {
+  border-style: dashed;
+  background-color: transparent;
+  color: color-mix(in srgb, var(--bodyColor) 78%, transparent);
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+}
+
 .Skill {
-  // border-radius: var(--globalBorderRadius);
-  // background-color: var(--cardColor);
-  // padding: 15px;
-  // padding-top: 25px;
   margin-bottom: 40px;
+}
 
-  .left-sec {
-    text-align: center;
-    padding: 40px 20px;
-
-    background-color: var(--sideCardColor);
-    border-radius: var(--globalBorderRadius) var(--globalBorderRadius) 0 0;
-  }
-  .pill {
-    font-size: 14px;
-    border-radius: 50px;
-    background-color: #ffffff0d;
-    color: var(--bodyColor);
-    padding: 0px 8px;
-    display: inline-block;
-
-    white-space: nowrap;
-  }
-  .badge {
-    font-size: 14px;
-    border-radius: 50px;
-    background-color: #ffffff0d;
-    color: var(--bodyColor);
-    padding: 0px 8px;
-    display: inline-block;
-    margin-bottom: 2rem;
-  }
-  .info-sec {
-    padding: 25px 15px;
-    border-radius: 0 0 var(--globalBorderRadius) var(--globalBorderRadius);
-    background-color: var(--cardColor);
-    overflow: hidden;
-    // position: relative;
-    // z-index: 0;
-    // &::before {
-    //   content: '';
-    //   position: absolute;
-    //   z-index: -1;
-    //   left: -50%;
-    //   top: -50%;
-    //   width: 200%;
-    //   height: 200%;
-    //   background: conic-gradient(
-    //     transparent,
-    //     #3b82f6,
-    //     #8b5cf6,
-    //     #ec4899,
-    //     transparent 30%
-    //   );
-    //   animation: rotateGradient 4s linear infinite;
-    //   animation-play-state: paused; /* Start paused */
-    // }
-    // &::after {
-    //   content: '';
-    //   position: absolute;
-    //   z-index: -1;
-    //   inset: 2px; /* This determines the border thickness */
-    //   background: var(--cardColor); /* Matches your existing background */
-    //   border-radius: 14px; /* Slightly less than the parent to fit inside */
-    // }
-
-    // &:hover::before {
-    //   animation-play-state: running;
-    // }
-  }
-  .box-title {
-    font-weight: var(--fontWeightBold);
-    font-size: 24px;
-    color: var(--primary);
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-    text-align: center;
-    // min-height: 56px;
-    // line-height: 1.2;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .tagline {
-    color: var(--bodyColor);
-    background: #00000024;
-    padding: 15px 25px;
-    margin: -25px;
-    margin-bottom: 1rem;
-    overflow: hidden;
-    font-weight: var(--fontWeightMedium);
-  }
-
-  @include tablet {
+@include tablet {
+  .Skill {
     background-color: initial;
     display: flex;
     gap: 30px;
     padding: 0;
     margin-bottom: 30px;
+  }
 
-    .left-sec {
-      flex: 0 0 310px;
-      margin-bottom: 0;
-      border-radius: var(--globalBorderRadius);
-    }
-    .info-sec {
-      padding: 25px;
-      border-radius: var(--globalBorderRadius);
-      flex: 1;
-    }
-    .tagline {
-      &:before {
-        content: '';
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent);
-        display: inline-block;
-        vertical-align: middle;
-        margin-right: 8px;
-      }
-    }
+  .left-sec {
+    flex: 0 0 310px;
+    margin-bottom: 0;
+    border-radius: var(--globalBorderRadius);
+    // @include connector-notch(100%, 50%);
+  }
+  .info-sec {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    border-radius: var(--globalBorderRadius);
+    flex: 1;
+    // @include connector-notch(0%, 50%);
+  }
+  .details {
+    margin-bottom: 1.25rem;
+  }
+  .proof-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: auto;
+  }
+  .applied-in {
+    margin-top: 0;
   }
 }
 
@@ -140,34 +213,7 @@
     font-weight: var(--fontWeightBold);
     margin-bottom: 0.5rem;
   }
-
   .value {
-    overflow: auto;
-    position: relative;
-    display: flex;
-    gap: 5px;
-    flex-wrap: nowrap;
-    &::after {
-      content: '';
-      position: sticky;
-      right: 0;
-      flex-shrink: 0;
-      width: 50px;
-      background: linear-gradient(to right, #ffffff00, var(--cardColor));
-      pointer-events: none;
-      z-index: 2;
-    }
-  }
-  & + & {
-    margin-top: 1rem;
-  }
-  @include tablet {
-    .value {
-      flex-wrap: wrap;
-      gap: 8px 5px;
-      &::after {
-        display: none;
-      }
-    }
+    margin: 0;
   }
 }
