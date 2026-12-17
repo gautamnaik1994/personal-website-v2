@@ -36,7 +36,15 @@ const nextConfig = {
   images: {
     qualities: [100, 75],
   },
-  webpack(config) {
+  webpack(config, { dev, isServer, webpack }) {
+    if (dev && !isServer) {
+      config.plugins.push(
+        new webpack.SourceMapDevToolPlugin({
+          test: /\.css$/,
+          filename: '[file].map',
+        })
+      );
+    }
     config.module.rules.push({
       test: /\.d2$/,
       use: [], // no loader → Next.js ignores .d2 files

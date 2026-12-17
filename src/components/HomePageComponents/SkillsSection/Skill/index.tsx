@@ -39,14 +39,18 @@ const SkillComponent = ({
           <div className={styles['knowledge-distillation']}>
             <span className={styles['liquid-thread']} />
             <span
-              className={`${styles['data-fragment']} ${styles['data-fragment-left']}`}
+              className={`${styles['data-fragment']} ${styles['data-fragment-1']}`}
             />
             <span
-              className={`${styles['data-fragment']} ${styles['data-fragment-center']}`}
+              className={`${styles['data-fragment']} ${styles['data-fragment-2']}`}
             />
             <span
-              className={`${styles['data-fragment']} ${styles['data-fragment-right']}`}
+              className={`${styles['data-fragment']} ${styles['data-fragment-3']}`}
             />
+            <span
+              className={`${styles['data-fragment']} ${styles['data-fragment-4']}`}
+            />
+
             <span className={styles['refined-core']} />
             <span className={styles['distillation-cradle']} />
           </div>
@@ -54,12 +58,6 @@ const SkillComponent = ({
 
         <p className='screen-reader-text'>{tagline}</p>
       </div>
-
-      {/* <div className={styles.connector} aria-hidden='true'>
-        <span className={styles['connector-particle']} />
-        <span className={styles['connector-particle']} />
-        <span className={styles['connector-particle']} />
-      </div> */}
 
       <div className={styles[`info-sec`]}>
         <div className={styles.details}>
