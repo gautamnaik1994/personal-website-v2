@@ -81,9 +81,294 @@
   align-items: center;
 }
 
-.tagline {
-  font-size: 14px;
-  margin-bottom: 0;
+.liquid-narrative {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+  isolation: isolate;
+}
+
+.knowledge-distillation {
+  position: relative;
+  z-index: 1;
+  width: 148px;
+  height: 80px;
+}
+
+.liquid-thread {
+  position: absolute;
+  z-index: 0;
+  top: -12px;
+  left: 50%;
+  width: 2px;
+  height: 54px;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--accent) 42%, transparent) 22%,
+    color-mix(in srgb, var(--accent) 72%, white 10%) 78%,
+    transparent
+  );
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 40%, transparent);
+  transform: translateX(-50%);
+
+  &::after {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    width: 4px;
+    height: 14px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 34%, white);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 72%, transparent);
+    content: '';
+    transform: translateX(-50%);
+    animation: data-pulse-rise 2.4s linear infinite;
+  }
+}
+
+.data-fragment {
+  --fragment-destination-x: 0;
+  --fragment-destination-y: 0;
+  --fragment-delay: 0s;
+
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  left: 50%;
+  width: 6px;
+  height: 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 72%, white 18%);
+  border-radius: 70% 70% 70% 0;
+  background: color-mix(in srgb, var(--accent) 64%, transparent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 48%, transparent);
+  opacity: 0;
+  transform: translate(0, 34px) rotate(135deg) scale(0.28);
+  animation: data-fragment-rise 5.2s var(--fragment-delay) ease-in-out infinite;
+}
+
+.data-fragment-left {
+  --fragment-destination-x: -34px;
+  --fragment-destination-y: 8px;
+  --fragment-delay: -1.3s;
+}
+
+.data-fragment-center {
+  --fragment-destination-x: 0px;
+  --fragment-destination-y: 0px;
+  --fragment-delay: -3.1s;
+}
+
+.data-fragment-right {
+  --fragment-destination-x: 34px;
+  --fragment-destination-y: 12px;
+  --fragment-delay: -4.2s;
+}
+
+.refined-core {
+  position: absolute;
+  z-index: 3;
+  top: 38px;
+  left: 50%;
+  width: 20px;
+  height: 25px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 28%, white) 0%,
+    color-mix(in srgb, var(--accent) 88%, transparent) 42%,
+    color-mix(in srgb, var(--accent) 46%, var(--sideCardColor)) 100%
+  );
+  clip-path: polygon(50% 0, 92% 33%, 77% 100%, 23% 100%, 8% 33%);
+  filter: drop-shadow(
+    0 0 8px color-mix(in srgb, var(--accent) 52%, transparent)
+  );
+  transform: translateX(-50%);
+  animation: refined-core-pulse 5.2s ease-in-out infinite;
+
+  &::before {
+    position: absolute;
+    inset: 2px 10px 3px 2px;
+    background: color-mix(in srgb, white 36%, transparent);
+    clip-path: polygon(100% 0, 100% 100%, 0 82%, 30% 14%);
+    content: '';
+  }
+
+  &::after {
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    width: 3px;
+    height: 8px;
+    border-radius: 50%;
+    background: color-mix(in srgb, white 72%, transparent);
+    content: '';
+    transform: rotate(18deg);
+  }
+}
+
+.distillation-cradle {
+  position: absolute;
+  z-index: 1;
+  bottom: 1px;
+  left: 50%;
+  width: 124px;
+  height: 28px;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  border-top-color: color-mix(in srgb, var(--accent) 64%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--accent) 14%, transparent),
+    transparent 68%
+  );
+  box-shadow:
+    0 2px 18px color-mix(in srgb, var(--accent) 12%, transparent),
+    inset 0 -4px 12px color-mix(in srgb, var(--accent) 7%, transparent);
+  transform: translateX(-50%);
+
+  &::before,
+  &::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+    border-radius: inherit;
+    content: '';
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+    transform-origin: center;
+    animation: cradle-ripple 5.2s ease-out infinite;
+  }
+
+  &::after {
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    animation-delay: -2.6s;
+  }
+}
+
+@keyframes data-fragment-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 34px) rotate(135deg) scale(0.28);
+  }
+
+  22% {
+    opacity: 0.78;
+  }
+
+  74% {
+    opacity: 0.72;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(
+        var(--fragment-destination-x),
+        var(--fragment-destination-y)
+      )
+      rotate(135deg) scale(0.65);
+  }
+}
+
+@keyframes data-pulse-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 4px) scale(0.7);
+  }
+
+  24% {
+    opacity: 0.9;
+  }
+
+  82% {
+    opacity: 0.35;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -60px) scale(0.45);
+  }
+}
+
+@keyframes refined-core-pulse {
+  0%,
+  55%,
+  100% {
+    filter: drop-shadow(
+      0 0 7px color-mix(in srgb, var(--accent) 44%, transparent)
+    );
+    transform: translateX(-50%) scale(0.97);
+  }
+
+  72% {
+    filter: drop-shadow(
+      0 0 13px color-mix(in srgb, var(--accent) 64%, transparent)
+    );
+    transform: translateX(-50%) scale(1.04);
+  }
+}
+
+@keyframes cradle-ripple {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+
+  16% {
+    opacity: 0.62;
+  }
+
+  78% {
+    opacity: 0.12;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-thread {
+    &::after {
+      animation: none;
+      opacity: 0.45;
+      transform: translate(-50%, -28px);
+    }
+  }
+
+  .data-fragment {
+    animation: none;
+    opacity: 0.58;
+    transform: translate(
+        var(--fragment-destination-x),
+        var(--fragment-destination-y)
+      )
+      rotate(135deg);
+  }
+
+  .refined-core {
+    animation: none;
+  }
+
+  .distillation-cradle {
+    &::before {
+      animation: none;
+      opacity: 0.5;
+      transform: translate(-50%, -50%) scale(0.62);
+    }
+
+    &::after {
+      animation: none;
+      opacity: 0.22;
+      transform: translate(-50%, -50%) scale(0.92);
+    }
+  }
 }
 
 .proof-panel {

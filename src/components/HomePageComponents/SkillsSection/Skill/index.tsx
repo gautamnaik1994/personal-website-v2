@@ -33,9 +33,26 @@ const SkillComponent = ({
       <div className={styles['left-sec']}>
         <div className={styles[`box-title`]}>{name}</div>
 
-        <SkillMeter level={level} order={order} />
+        <div className={styles['liquid-narrative']} aria-hidden='true'>
+          <SkillMeter level={level} order={order} />
 
-        <p className={styles.tagline}>{tagline}</p>
+          <div className={styles['knowledge-distillation']}>
+            <span className={styles['liquid-thread']} />
+            <span
+              className={`${styles['data-fragment']} ${styles['data-fragment-left']}`}
+            />
+            <span
+              className={`${styles['data-fragment']} ${styles['data-fragment-center']}`}
+            />
+            <span
+              className={`${styles['data-fragment']} ${styles['data-fragment-right']}`}
+            />
+            <span className={styles['refined-core']} />
+            <span className={styles['distillation-cradle']} />
+          </div>
+        </div>
+
+        <p className='screen-reader-text'>{tagline}</p>
       </div>
 
       {/* <div className={styles.connector} aria-hidden='true'>
