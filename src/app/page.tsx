@@ -10,6 +10,8 @@ import FeaturedProjects from '@/components/HomePageComponents/ProjectsSection';
 import Timeline from '@/components/HomePageComponents/Timeline';
 import Declaration from '@/components/HomePageComponents/Declaration';
 import ContactMeSection from '@/components/HomePageComponents/ContactMeSection';
+// import RockPaperScissors from '@/components/HomePageComponents/RockPaperScissors';
+import Connect4Section from '@/components/HomePageComponents/Connect4Section';
 
 export default function Home() {
   return (
@@ -23,6 +25,8 @@ export default function Home() {
         <FeaturedBlogs className='section-spacer ' />
         <FeaturedProjects className='section-spacer ' />
         <Timeline className='section-spacer ' />
+        {/* <RockPaperScissors className='section-spacer ' /> */}
+        <Connect4Section className='section-spacer ' />
         <Declaration className='section-spacer ' />
         <ContactMeSection className='section-spacer ' />
       </Container>
