@@ -104,7 +104,8 @@ export interface Skill {
   impact: string;
   appliedIn: Array<{
     label: string;
-    href?: string;
+    href: string;
+    linkType: `internal` | `external`;
   }>;
 }
 

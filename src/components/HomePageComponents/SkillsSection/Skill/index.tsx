@@ -1,15 +1,13 @@
 import React, { ComponentType, ReactNode } from 'react';
 import SkillMeter from './SkillMeter';
 import styles from './index.module.scss';
+import InternalLinkButton from '@/components/Button/InternalLinkButton';
 import { type Skill as SkillType } from '@/types';
 
 interface Props {
   skill: SkillType;
   order: number;
 }
-
-const config_v2 = [`#4facfe`, `#43e97b`, `#f7b71d`];
-
 const SkillComponent = ({
   skill: {
     title: name,
@@ -51,7 +49,9 @@ const SkillComponent = ({
               className={`${styles['data-fragment']} ${styles['data-fragment-4']}`}
             />
 
-            <span className={styles['refined-core']} />
+            <div className={styles['refined-core']}>
+              <div className={styles['refined-core-shape']} />
+            </div>
             <span className={styles['distillation-cradle']} />
           </div>
         </div>
@@ -60,49 +60,44 @@ const SkillComponent = ({
       </div>
 
       <div className={styles[`info-sec`]}>
-        <div className={styles.details}>
+        <div>
           {details.map(({ key, value }): ReactNode => (
             <div key={key} className={styles.Item}>
-              <p className={styles[`label`]} style={{ color: accent }}>
-                {key}
-              </p>
+              <p className={styles[`label`]}>{key}</p>
               <p className={styles.value}>{value.join(', ')}</p>
             </div>
           ))}
         </div>
 
         <div className={styles['proof-panel']}>
-          <div className={styles['impact-block']}>
-            <div className={styles['proof-label']}>Impact</div>
-            <p className={styles.impact}>{impact}</p>
-          </div>
-
-          <div className={styles['applied-in']}>
-            <div className={styles['proof-label']}>Applied in</div>
-            <div className={styles['applied-list']}>
-              {appliedIn.map(({ label, href }) =>
-                href ? (
-                  <a
-                    key={label}
-                    className={styles['applied-item']}
-                    href={href}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                  >
-                    {label}&nbsp;
-                    <span className='icon-open-new-tab'></span>
-                  </a>
-                ) : (
-                  <span
-                    key={label}
-                    className={`${styles['applied-item']} ${styles['applied-item-static']}`}
-                  >
-                    {label}
-                    <span className='icon-open-new-tab'></span>
-                  </span>
-                )
-              )}
-            </div>
+          <div className={styles['proof-label']}>Applied in</div>
+          <div className={styles['applied-list']}>
+            {appliedIn.map(({ label, href, linkType }) =>
+              linkType === 'internal' ? (
+                <InternalLinkButton
+                  key={name + label}
+                  className={styles['applied-item']}
+                  href={href}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                >
+                  {label}&nbsp;
+                  <i className='icon-open-new-tab'></i>
+                </InternalLinkButton>
+              ) : (
+                <a
+                  key={name + label}
+                  className={styles['applied-item']}
+                  href={href}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                >
+                  {label}&nbsp;
+                  <i className='icon-open-new-tab'></i>
+                </a>
+              )
+            )}
+            <div className={styles.overlay}></div>
           </div>
         </div>
       </div>

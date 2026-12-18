@@ -10,6 +10,7 @@ export interface LinkProps {
   title?: string;
   href: string;
   rel?: string;
+  target?: string;
 }
 
 const InternalLinkButton: React.FC<LinkProps> = (props) => {

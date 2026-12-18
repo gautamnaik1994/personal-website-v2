@@ -43,8 +43,14 @@ export const skills: Skill[] = [
       {
         label: 'Sales Forecasting (14% MAPE)',
         href: '/blog/sales-forecasting',
+        linkType: 'internal',
       },
-      { label: 'Gemma 3 Medical Fine-Tuning', href: '/blog/llm-fine-tuning' },
+      {
+        label: 'Gemma 3 Medical Fine-Tuning',
+        href: '/blog/llm-fine-tuning',
+        linkType: 'internal',
+      },
+
       // { label: 'Enterprise Teams/Copilot Agents' },
     ],
   },
@@ -87,8 +93,13 @@ export const skills: Skill[] = [
       {
         label: 'Automated Trading System',
         href: '/blog/automated-trading-system',
+        linkType: 'internal',
       },
-      { label: 'SageMaker Gemma 3 Deployment', href: '/blog/llm-fine-tuning' },
+      {
+        label: 'SageMaker Gemma 3 Deployment',
+        href: '/blog/llm-fine-tuning',
+        linkType: 'internal',
+      },
     ],
   },
   {
@@ -130,10 +141,15 @@ export const skills: Skill[] = [
     impact:
       '-60% to -80% turnaround time across enterprise workflow & recruitment apps',
     appliedIn: [
-      { label: 'Retail Store Layout Simulator', href: '/blog/store-simulator' },
+      {
+        label: 'Retail Store Layout Simulator',
+        href: '/blog/store-simulator',
+        linkType: 'internal',
+      },
       {
         label: 'Automated Trading System',
         href: '/blog/automated-trading-system',
+        linkType: 'internal',
       },
       // { label: 'SOW & CV GenAI Apps' },
     ],

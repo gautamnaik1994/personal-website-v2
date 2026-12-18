@@ -12,6 +12,7 @@ import Declaration from '@/components/HomePageComponents/Declaration';
 import ContactMeSection from '@/components/HomePageComponents/ContactMeSection';
 // import RockPaperScissors from '@/components/HomePageComponents/RockPaperScissors';
 import Connect4Section from '@/components/HomePageComponents/Connect4Section';
+// import PacketRouter from '@/components/HomePageComponents/PacketRouter';
 
 export default function Home() {
   return (
@@ -27,6 +28,7 @@ export default function Home() {
         <Timeline className='section-spacer ' />
         {/* <RockPaperScissors className='section-spacer ' /> */}
         <Connect4Section className='section-spacer ' />
+        {/* <PacketRouter className='section-spacer ' /> */}
         <Declaration className='section-spacer ' />
         <ContactMeSection className='section-spacer ' />
       </Container>
