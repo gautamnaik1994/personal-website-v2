@@ -43,4 +43,4 @@ Shared types for these live in `src/types.ts`.
 
 **Path alias:** `@/*` → `src/*`.
 
-**Deploy:** Vercel; `vercel.json` uses an `ignoreCommand` that skips builds for every branch except `main`/`production`, so Renovate and other PR branches get no preview deployment. (`git.deploymentEnabled` keys are branch names, not environments, so a `"preview": false` entry there has no effect.)
+**Deploy:** Vercel; `vercel.json` only enables deployments for `main`/`production` (previews disabled).
