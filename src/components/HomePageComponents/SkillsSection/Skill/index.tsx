@@ -15,8 +15,6 @@ const SkillComponent = ({
     details,
     content: Content,
     accent,
-    tagline,
-    impact,
     appliedIn,
   },
   order,
@@ -49,15 +47,14 @@ const SkillComponent = ({
               className={`${styles['data-fragment']} ${styles['data-fragment-4']}`}
             />
 
-            <div className={styles['refined-core']}>
+            <div className={styles['refined-core']} title='Knowledge Crystal'>
               <div className={styles['refined-core-shape']} />
             </div>
             <span className={styles['distillation-cradle']} />
           </div>
         </div>
-
-        <p className='screen-reader-text'>{tagline}</p>
       </div>
+      <div className={styles['connector']}></div>
 
       <div className={styles[`info-sec`]}>
         <div>

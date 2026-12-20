@@ -9,9 +9,10 @@ interface Props {
   details: Array<{ key: string; value: string }>;
   links: Array<{ key: string; value: string }>;
   banner?: ImageData | undefined;
-  children: React.ReactNode;
+  // children: React.ReactNode;
   className?: string;
   externalProject?: boolean;
+  description: string;
 }
 
 export default function ProjectItem({
@@ -20,8 +21,9 @@ export default function ProjectItem({
   links,
   details,
   projectColor,
-  children,
+  // children,
   externalProject,
+  description,
   ...props
 }: Props): React.ReactElement {
   return (
@@ -49,7 +51,7 @@ export default function ProjectItem({
         </div>
 
         <h3>{title}</h3>
-        <article>{children}</article>
+        <article>{description}</article>
 
         <div>
           {details.map(({ key, value }) => (

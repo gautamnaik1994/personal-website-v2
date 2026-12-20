@@ -1,6 +1,7 @@
 ---
 title: Covid Dashboard
 order: 6
+slug: covid-dashboard
 publish: false
 category: AI & Machine Learning
 externalProject: false

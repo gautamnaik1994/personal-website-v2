@@ -16,26 +16,29 @@ keywords:
   - data-analytics
 bannerImage: sales-forecasting.png
 llmsSummary: >-
-  This case study develops a sales forecasting model from historical daily
-  sales data across 365 retail stores. It covers exploratory analysis,
-  hypothesis testing, time-series patterns, feature engineering, model
-  comparison, and deployment.
+  This case study forecasts retail sales using 188,340 daily records from 365
+  stores. It covers exploratory analysis, hypothesis testing, time-series
+  patterns, feature engineering, and model evaluation at store, regional, and
+  global levels. LightGBM was selected for store-level forecasts, while
+  Prophet performed best among the evaluated regional and global models by
+  MAPE. The forecasts are demonstrated in a Streamlit app; reported regional
+  and global MAPE did not meet the project's target of below 10%.
 keyTakeaways:
-  - 'The dataset contains 188,340 records covering 365 stores.'
-  - 'Sales is the target variable, with store, region, date, holiday, discount, and order information among the input fields.'
-  - 'The workflow includes exploratory data analysis, hypothesis testing, time-series analysis, and feature engineering.'
-  - 'The case study describes deployment and ongoing monitoring as parts of the forecasting workflow.'
-  - 'The post connects forecasts to inventory planning, financial planning, marketing, and supply-chain decisions.'
+  - The dataset contains 188,340 records from 365 stores, with fields including store, location, region, date, holiday, discount, orders, and sales.
+  - The workflow includes exploratory analysis, hypothesis testing, time-series analysis, and feature engineering.
+  - LightGBM was selected for store-level forecasting; Prophet performed best by MAPE for regional and global forecasts among the evaluated time-series models.
+  - Regional and global forecast errors were approximately 13–16% and 14% MAPE, respectively, above the project's below-10% target.
+  - The project includes a Streamlit app demonstrating the sales forecasting workflow.
 llmsExclude: false
 series: null
 relatedPosts: null
 relatedProjects:
-  - project-sales-forecasting
+  - sales-forecasting
 difficulty: intermediate
 prerequisites:
   - 'Python and basic data analysis'
   - 'Basic understanding of time-series data'
-canonicalUrl: null
+ 
 ---
 
 ## Introduction

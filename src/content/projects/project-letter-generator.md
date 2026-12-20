@@ -2,6 +2,7 @@
 title: Letter Generator
 order: 10
 publish: true
+slug: letter-generator
 externalProject: false
 projectColor: '#02b741'
 category: Software Engineering

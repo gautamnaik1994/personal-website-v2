@@ -23,16 +23,21 @@ keywords:
     - machine learning
 bannerImage: aspect-based-sentiment-analysis.png
 llmsSummary: >-
-  A case study of aspect-based sentiment analysis identifies product or service
-  aspects in reviews and classifies sentiment for each aspect. It compares a
-  two-stage BERT pipeline with a single-step approach using one pre-trained
-  BERT model.
+  This case study implements aspect-based sentiment analysis for SemEval 2014
+  laptop reviews using BERT and PyTorch. It compares a pipeline with separate
+  BERT models for aspect extraction and sentiment classification against a
+  shared BERT encoder with separate task heads. On the validation set, the
+  single-encoder variants achieved aspect-extraction F1 scores of 0.75–0.79;
+  mean pooling reached sentiment F1 scores of 0.89 for negative, 0.96 for
+  positive, and 0.50 for neutral sentiment. These are project results, not
+  evidence of performance across other domains.
 keyTakeaways:
-  - 'Aspect-based sentiment analysis associates sentiment with specific aspects mentioned in a review.'
-  - 'The initial approach used separate BERT models for aspect extraction and sentiment classification.'
-  - 'The two-model approach increased processing time and project complexity.'
-  - 'The explored single-step approach aims to extract aspects and classify their sentiment with one model.'
-  - 'The project uses Python, PyTorch, Hugging Face Transformers, Polars, and Pandas.'
+  - 'Aspect-based sentiment analysis extracts review aspects and assigns sentiment to each aspect, rather than producing one overall review label.'
+  - 'The article contrasts a two-model BERT pipeline with a shared BERT encoder and separate aspect-extraction and sentiment-classification heads.'
+  - 'The single-encoder models were evaluated on SemEval 2014 laptop reviews using aspect-extraction F1, per-class sentiment F1, and sentiment accuracy.'
+  - 'On the validation set, mean pooling achieved 0.79 aspect-extraction F1 and sentiment F1 scores of 0.89 for negative, 0.96 for positive, and 0.50 for neutral.'
+  - 'The relatively low neutral-sentiment F1 shows that the reported 0.91 sentiment accuracy does not reflect equally strong performance across all classes.'
+  - 'The implementation uses Python, PyTorch, Hugging Face Transformers, and data-processing tools including Polars and Pandas.'
 llmsExclude: false
 series: null
 relatedPosts: null
@@ -41,7 +46,7 @@ difficulty: advanced
 prerequisites:
   - 'Python programming'
   - 'Basic deep learning and NLP concepts'
-canonicalUrl: null
+ 
 ---
 
 

@@ -32,10 +32,10 @@ export interface Frontmatter {
   llmsExclude: boolean;
   series: BlogSeries | null;
   relatedPosts: string[] | null;
+  /** Slugs from published project frontmatter, not project filenames. */
   relatedProjects: string[] | null;
   difficulty: BlogDifficulty;
   prerequisites: string[] | null;
-  canonicalUrl: string | null;
 }
 
 export interface ReadingTime {
@@ -96,12 +96,10 @@ export interface Skill {
   title: string;
   value: number;
   publish: boolean;
-  tagline: string;
   // badge: string;
   details: SkillDetail[];
   content?: ComponentType;
   accent: string;
-  impact: string;
   appliedIn: Array<{
     label: string;
     href: string;

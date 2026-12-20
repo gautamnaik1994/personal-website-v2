@@ -2,6 +2,7 @@
 title: Ticlet
 image: ticlet.png
 order: 5
+slug: ticlet
 publish: false
 category: Software Engineering
 externalProject: true

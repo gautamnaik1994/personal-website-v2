@@ -1,6 +1,7 @@
 ---
 title: Sales Forecasting
 image: sales-forecasting.png
+slug: sales-forecasting
 order: 11
 publish: true
 homepage: true

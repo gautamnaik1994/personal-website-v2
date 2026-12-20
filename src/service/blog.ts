@@ -55,10 +55,13 @@ export async function getPosts(): Promise<Post[]> {
     })
   );
 
-  // Sort posts from newest to oldest
-  posts.sort((a, b) => +new Date(b.date) - +new Date(a.date));
+  // filter out unpublished posts (drafts) and sort by date (newest first)
+  const publishedPosts = posts.filter((post) => post.publish);
 
-  return posts;
+  // Sort posts from newest to oldest
+  publishedPosts.sort((a, b) => +new Date(b.date) - +new Date(a.date));
+
+  return publishedPosts;
 }
 
 /** `category` is the URL slug (e.g. `data-science`), not the display name. */

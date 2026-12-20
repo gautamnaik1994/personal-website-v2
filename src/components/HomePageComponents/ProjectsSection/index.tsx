@@ -25,9 +25,8 @@ const FeaturedProjects = async ({ className }: Props) => {
             details={project.details}
             projectColor={project.projectColor}
             externalProject={project.externalProject}
-          >
-            <project.content />
-          </ProjectItem>
+            description={project.description || ''}
+          ></ProjectItem>
         ))}
       </div>
       <div className='text-center'>

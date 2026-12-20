@@ -4,8 +4,6 @@ import siteMetadata from './siteMetaData';
 export const skills: Skill[] = [
   {
     title: 'AI, ML & Analytics',
-    tagline:
-      'I build forecasting, deep-learning, and agentic AI systems through to production',
     accent: `#4facfe`,
     value: 70,
     publish: true,
@@ -38,10 +36,9 @@ export const skills: Skill[] = [
         ],
       },
     ],
-    impact: `+${siteMetadata.profile.achievements.ecommerceProfit.percent}% e-commerce profit via forecasting,  -${siteMetadata.profile.achievements.bounceRate.percent}% bounce rate via PyTorch summarization`,
     appliedIn: [
       {
-        label: 'Sales Forecasting (14% MAPE)',
+        label: 'Sales Forecasting',
         href: '/blog/sales-forecasting',
         linkType: 'internal',
       },
@@ -56,8 +53,6 @@ export const skills: Skill[] = [
   },
   {
     title: 'MLOps & Cloud',
-    tagline:
-      'I take models and data pipelines from notebooks to reliable cloud deployment',
     accent: `#43e97b`,
     value: 70,
     publish: true,
@@ -87,8 +82,7 @@ export const skills: Skill[] = [
         ],
       },
     ],
-    impact:
-      'Zero-downtime serverless execution & automated retraining workflows',
+
     appliedIn: [
       {
         label: 'Automated Trading System',
@@ -104,8 +98,7 @@ export const skills: Skill[] = [
   },
   {
     title: 'Fullstack Dev',
-    tagline:
-      'I build AI-enabled web products, APIs, dashboards, and workflow applications',
+
     accent: `#f7b71d`,
     value: 70,
     publish: true,
@@ -138,8 +131,7 @@ export const skills: Skill[] = [
         ],
       },
     ],
-    impact:
-      '-60% to -80% turnaround time across enterprise workflow & recruitment apps',
+
     appliedIn: [
       {
         label: 'Retail Store Layout Simulator',

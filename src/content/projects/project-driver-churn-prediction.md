@@ -1,6 +1,7 @@
 ---
 title: Driver Churn Prediction
 image: churn-prediction.png
+slug: driver-churn-prediction
 order: 10
 publish: true
 homepage: false

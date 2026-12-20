@@ -15,25 +15,27 @@ keywords:
   - software-development
 bannerImage: fullstack-docker-multi-container.png
 llmsSummary: >-
-  This walkthrough covers a cryptocurrency price-tracking application built
-  with a frontend, backend, cache, and database. It explains how to containerize
-  the services with Docker and manage them with Docker Compose.
+  This walkthrough builds a real-time cryptocurrency price tracker to
+  demonstrate Docker and Docker Compose. A Next.js frontend receives price
+  updates from an Express backend over Socket.IO; Redis caches prices, and
+  MongoDB stores historical data. Docker Compose runs the frontend, backend,
+  Redis, and MongoDB services together.
 keyTakeaways:
-  - 'The application uses Next.js for the frontend and Express for the backend.'
-  - 'Socket.IO streams price data between the backend and frontend.'
-  - 'Redis caches price data in memory.'
-  - 'MongoDB stores historical price data.'
-  - 'Docker Compose defines and runs the MongoDB, Redis, backend, and frontend services.'
+  - 'The Express backend fetches price data from a third-party API and streams updates to the Next.js frontend with Socket.IO.'
+  - 'Redis caches price data; on a cache miss, the application retrieves data from MongoDB and stores it in the cache.'
+  - 'MongoDB stores historical price data, with a named volume configured to persist database files.'
+  - 'Docker Compose defines and runs the frontend, backend, Redis, and MongoDB services, including their environment settings and dependencies.'
+  - 'The project is presented as a demonstration of a multi-container application using Docker and Docker Compose.'
 llmsExclude: false
 series: null
 relatedPosts: null
 relatedProjects:
-  - project-fullstack-multi-container
+  - fullstack-docker-multi-container
 difficulty: intermediate
 prerequisites:
   - 'Basic familiarity with web application architecture'
   - 'Basic Docker knowledge'
-canonicalUrl: null
+ 
 ---
 
 ## Problem Statement

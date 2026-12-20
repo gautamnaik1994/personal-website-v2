@@ -17,23 +17,26 @@ keywords:
   - machine learning
 bannerImage: ola-driver-churn.png
 llmsSummary: >-
-  CSS custom properties let styles share and update values through var(). They
-  can be scoped to elements, provide fallbacks, and support dynamic styling
-  alongside preprocessors.
+  This case study analyzes monthly OLA driver data from 2019–2020 to explore
+  churn patterns and predict which drivers may leave. It uses PySpark for
+  data processing and compares four classification models; LightGBM achieved
+  the highest reported F1 score (0.941) and AUC (0.969). The analysis
+  highlights tenure, quarterly rating, and income as important predictors,
+  and discusses retention actions and the precision–recall trade-off.
 keyTakeaways:
-  - 'Declare reusable custom properties with names beginning with --.'
-  - 'Define properties in :root to make them available throughout the document.'
-  - 'Define properties on a selector to scope them to that element and its descendants.'
-  - 'Use the second argument of var() as a fallback when a property is unavailable.'
-  - 'Change a custom property with JavaScript using setProperty().'
-  - 'Custom properties can reduce repeated declarations, such as hover box-shadow values.'
+  - 'The dataset combines monthly driver records with demographic, tenure, income, and performance information.'
+  - 'Tenure, quarterly rating, and income were among the strongest model predictors; observed churn associations do not establish causation.'
+  - 'Among Random Forest, Gradient Boosting, LightGBM, and XGBoost, LightGBM had the highest reported F1 score (0.941) and AUC (0.969).'
+  - 'Lowering the classification threshold can catch more at-risk drivers by increasing recall, but it also creates more false positives; the article prioritizes recall.'
+  - 'Suggested retention actions include checking in with newer drivers, collecting feedback from consistently low-rated drivers, and considering city reassignment.'
+  - 'The hosted Streamlit demo uses a scikit-learn model because resource constraints prevented hosting the PySpark model.'
 llmsExclude: false
 series: null
 relatedPosts: null
 relatedProjects: null
 difficulty: beginner
 prerequisites: null
-canonicalUrl: null
+ 
 ---
 
 ## Introduction

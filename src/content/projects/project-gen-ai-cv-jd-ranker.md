@@ -1,6 +1,7 @@
 ---
 title: Gen AI CV JD Ranker
 image: gen-ai-cv-jd-ranker.png
+slug: gen-ai-cv-jd-ranker
 order: 11
 publish: true
 homepage: false

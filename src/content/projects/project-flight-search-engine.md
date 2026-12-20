@@ -2,6 +2,7 @@
 title: Flight Search Engine
 order: 3
 publish: true
+slug: flight-search-engine
 category: Software Engineering
 externalProject: false
 projectColor: '#323cda'

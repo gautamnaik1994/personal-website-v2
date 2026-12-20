@@ -9,22 +9,7 @@
   flex-direction: column;
   justify-content: space-between;
   margin-top: 1rem;
-  .imgContainer {
-    margin-bottom: -1rem;
-    height: 200px;
-    padding: 35px;
-    border-radius: 10px;
-    color: white;
-    text-align: center;
-    font-size: 30px;
-    font-weight: bold;
-    display: grid;
-    place-content: center;
-    line-height: 1.2;
-    position: relative;
-    top: -2rem;
-    box-shadow: 0 6px 40px 0px var(--boxShadowcolor);
-  }
+
   img {
     width: 100%;
     height: 100%;
@@ -38,42 +23,66 @@
     margin: 0;
     color: var(--primary);
   }
-  .linkHolder {
-    i {
-      width: 16px;
-      display: inline-block;
-    }
-    a + a {
-      margin-left: 15px;
-    }
-  }
-  .personalTag {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    font-size: 14px;
-    padding: 5px 9px;
-    font-weight: var(--fontWeightRegular);
-    background: rgb(0 0 0 / 50%);
-    border-radius: 9px 0 9px 0;
-    color: rgb(255 255 255 / 75%);
-  }
-  article > p {
+
+  article {
     line-height: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
   }
-  @include desktop {
+}
+
+@include desktop {
+  .ProjectItemStyles {
     margin-bottom: 0;
   }
 }
 
-.Item {
-  .label {
-    font-size: 16px;
-    font-weight: var(--fontWeightBold);
-    color: var(--accent);
+.linkHolder {
+  i {
+    width: 16px;
+    display: inline-block;
   }
+  a + a {
+    margin-left: 15px;
+  }
+}
+.personalTag {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: 14px;
+  padding: 5px 9px;
+  font-weight: var(--fontWeightRegular);
+  background: rgb(0 0 0 / 50%);
+  border-radius: 9px 0 9px 0;
+  color: rgb(255 255 255 / 75%);
+}
 
+.imgContainer {
+  margin-bottom: -1rem;
+  height: 200px;
+  padding: 35px;
+  border-radius: 10px;
+  color: white;
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  display: grid;
+  place-content: center;
+  line-height: 1.2;
+  position: relative;
+  top: -2rem;
+  box-shadow: 0 6px 40px 0px var(--boxShadowcolor);
+}
+
+.Item {
   & + & {
     margin-top: 1rem;
   }
+}
+
+.label {
+  font-size: 16px;
+  font-weight: var(--fontWeightBold);
+  color: var(--accent);
 }

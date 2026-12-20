@@ -1,6 +1,7 @@
 ---
 title: Meet & Greet
 image: mglogo.png
+slug: meet-greet
 order: 7
 publish: false
 category: Software Engineering

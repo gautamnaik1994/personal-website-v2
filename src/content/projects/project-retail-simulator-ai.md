@@ -1,6 +1,7 @@
 ---
 title: Retail Simulator AI
 image: retail-simulator-ai.png
+slug: retail-simulator-ai
 order: 15
 publish: true
 homepage: true

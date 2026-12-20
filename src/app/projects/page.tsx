@@ -68,9 +68,8 @@ async function ProjectsPage() {
                 details={project.details}
                 projectColor={project.projectColor}
                 externalProject={project.externalProject}
-              >
-                <project.content />
-              </ProjectItem>
+                description={project.description || ''}
+              ></ProjectItem>
             ))}
           </div>
 
@@ -85,9 +84,8 @@ async function ProjectsPage() {
                 details={project.details}
                 projectColor={project.projectColor}
                 externalProject={project.externalProject}
-              >
-                <project.content />
-              </ProjectItem>
+                description={project.description || ''}
+              ></ProjectItem>
             ))}
           </div>
         </Container>

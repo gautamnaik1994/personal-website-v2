@@ -1,6 +1,7 @@
 ---
 title: Therapy Analyzer Multi Agent
 image: gen-ai-therapy-multi-agent.png
+slug: gen-ai-therapy-multi-agent
 order: 14
 publish: false
 homepage: false

@@ -1,6 +1,7 @@
 ---
 title: Gen AI QnA Bot with Memory
 image: gen-ai-rag-memory.png
+slug: gen-ai-rag-qa-memory
 order: 13
 publish: true
 externalProject: false

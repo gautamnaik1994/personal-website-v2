@@ -4,6 +4,8 @@ import ProjectLD from '@/components/JsonLD/projectLD';
 import siteMetaData from '@/content/staticData/siteMetaData';
 import { getProjectBySlug, getProjects } from '@/service/projects';
 import type { Project } from '@/types';
+import Container from '@/components/Container';
+import styles from './index.module.scss';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -12,7 +14,7 @@ type Props = {
 export const dynamicParams = false;
 
 const projectUrl = (project: Project) =>
-  `${siteMetaData.siteUrl}/project/${project.slug}`;
+  `${siteMetaData.siteUrl}/projects/${project.slug}`;
 
 const projectImage = (project: Project) =>
   project.banner
@@ -29,7 +31,8 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <ProjectLD project={project} />
-      <main>
+      <header />
+      <main className={styles['postParent']}>
         <article>
           <h1>{project.title}</h1>
 
@@ -41,11 +44,6 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </ul>
           </section>
-
-          <section aria-label='Project content'>
-            <ProjectContent />
-          </section>
-
           <section aria-labelledby='project-details'>
             <h2 id='project-details'>Details</h2>
             <dl>
@@ -56,6 +54,27 @@ export default async function ProjectPage({ params }: Props) {
                 </div>
               ))}
             </dl>
+          </section>
+
+          <section aria-labelledby='project-details'>
+            <h2 id='project-details'>Links</h2>
+            <dl>
+              {project.links.map(({ key, value }) => (
+                <div key={key}>
+                  <dt>{key}</dt>
+                  <dd>
+                    <a href={value} target='_blank' rel='noopener noreferrer'>
+                      {value}
+                    </a>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section aria-label='Project content'>
+            <h2>About the project</h2>
+            <ProjectContent />
           </section>
         </article>
       </main>

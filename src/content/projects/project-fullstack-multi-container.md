@@ -1,6 +1,7 @@
 ---
 title: Multi-Container Docker Application
 image: fullstack-multi-container.png
+slug: fullstack-docker-multi-container
 order: 11
 publish: true
 homepage: false

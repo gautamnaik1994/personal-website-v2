@@ -1,307 +1,193 @@
 import siteMetaData from '@/content/staticData/siteMetaData';
-import { skills } from '@/content/staticData/skills';
-import socialLinks, { emailID } from '@/content/staticData/socialLinks';
+import skills from '@/content/staticData/skills';
+import socialLinks, {
+  emailID,
+  socialLinksMap,
+} from '@/content/staticData/socialLinks';
 import { categories, categoryToSlugMap, getPosts } from '@/service/blog';
 import { getProjects } from '@/service/projects';
 import { getWorkEx } from '@/service/workex';
 import type { Post, Project, WorkExperience } from '@/types';
 
-/** Shared builders for /llms.txt and /llms-full.txt. */
-const { profile } = siteMetaData;
-const siteUrl = siteMetaData.siteUrl;
-
-type DetailOption = { detailed: boolean };
-type LlmsJob = WorkExperience & { summary: string };
-
-const text = (value: string | undefined, label = `content`) => {
-  const normalized = (value ?? ``).replace(/\s+/g, ` `).trim();
-  if (!normalized) throw new Error(`Missing ${label}`);
-  return normalized;
-};
-
-const values = (items: string[] | undefined, label: string) => {
-  if (!items?.length) throw new Error(`Missing ${label}`);
-  return items.map((item) => text(item, label));
-};
-
-const block = (value: string) => {
-  const normalized = value.trim();
-  if (!normalized) throw new Error(`Missing section content`);
-  return normalized;
-};
-
-const absolute = (href: string | undefined, label = `URL`) => {
-  const candidate = text(href, label);
-  let url: URL;
-
-  try {
-    url = new URL(candidate, `${siteUrl}/`);
-  } catch {
-    throw new Error(`Invalid ${label}: ${candidate}`);
+export async function buildLlmsTxt({ detailed }: { detailed: boolean }) {
+  if (detailed) {
+    return buildLlmsFullTxt();
+  } else {
+    return buildLlmsTxtSimple();
   }
-
-  if (![`http:`, `https:`].includes(url.protocol)) {
-    throw new Error(`Unsupported ${label} protocol: ${url.protocol}`);
-  }
-  return url.toString();
-};
-
-const link = (label: string | undefined, href: string | undefined) =>
-  `[${text(label, `link label`)}](${absolute(href, `${text(label, `link label`)} URL`)})`;
-
-const date = (value: string | undefined) => {
-  const normalized = text(value, `date`);
-  const parsed = /^\d{4}-\d{2}-\d{2}$/.test(normalized)
-    ? new Date(`${normalized}T00:00:00Z`)
-    : null;
-
-  if (
-    !parsed ||
-    Number.isNaN(parsed.getTime()) ||
-    parsed.toISOString().slice(0, 10) !== normalized
-  ) {
-    throw new Error(`Invalid date: ${normalized}`);
-  }
-  return normalized;
-};
-
-const field = (label: string, value: string) =>
-  `- **${text(label)}:** ${text(value)}`;
-
-const section = (title: string, body: string) =>
-  `## ${text(title)}\n\n${block(body)}`;
-
-const socialUrl = (key: string) => {
-  const social = socialLinks.find(
-    (item) => item.key.toLowerCase() === key.toLowerCase()
-  );
-  return absolute(social?.value, `${key} URL`);
-};
-
-const blogUrl = absolute(`/blog`, `blog URL`);
-const postUrl = (post: Post) => absolute(`/blog/${post.slug}`, `post URL`);
-const projectUrl = (project: Project) =>
-  absolute(`/project/${project.slug}`, `${project.title} project URL`);
-
-const hasLlmsSummary = (job: WorkExperience): job is LlmsJob => {
-  if (typeof job.summary !== `string`) return false;
-  text(job.summary, `${job.title} summary`);
-  return true;
-};
-
-async function loadLlmsData() {
-  const [posts, projects, workEx] = await Promise.all([
-    getPosts(),
-    getProjects(),
-    getWorkEx(),
-  ]);
-
-  return { posts, projects, jobs: workEx.filter(hasLlmsSummary) };
 }
 
-type LlmsData = Awaited<ReturnType<typeof loadLlmsData>>;
+const baseUrl = siteMetaData.siteUrl;
+const blogUrl = `${baseUrl}/blog`;
+const projectsUrl = `${baseUrl}/projects`;
+const posts: Post[] = await getPosts();
+const projects: Project[] = await getProjects();
 
-const achievements = Object.values(profile.achievements);
-const compactAchievement = (achievement: (typeof achievements)[number]) =>
-  `${achievement.direction === `increase` ? `+` : `-`}${achievement.percent}% ${achievement.shortSubject} (${achievement.method})`;
-const detailedAchievement = (achievement: (typeof achievements)[number]) =>
-  `a ${achievement.percent}% ${achievement.direction} in ${achievement.subject} through ${achievement.method}`;
+const intro = `# Gautam Naik
 
-function header({ jobs }: LlmsData) {
-  const current = jobs.find((job) => /\bpresent\b/i.test(job.timeRange));
-  const currentRole = current
-    ? `He currently works as ${text(current.role)} at ${text(current.title)}. `
-    : ``;
+> Personal portfolio and technical blog of Gautam Naik, an AI/ML and Full-Stack Software Engineer at Centric Consulting based in Goa, India (${siteMetaData.totalExperience} years in software engineering, ${siteMetaData.totalAIMLExperience} years in AI/ML and Data Science).
 
-  return `# ${text(siteMetaData.title)} - ${text(profile.headline)}
+This site hosts technical articles, architecture write-ups, and engineering projects covering AI agents, quantitative trading systems, full-stack web development, and 3D/game simulations.
 
-> ${text(siteMetaData.description)}
+## Core Pages
 
-This is the portfolio and technical blog of ${text(siteMetaData.title)} (${absolute(`/`, `site URL`)}). ${currentRole}He has ${siteMetaData.totalSoftwareEngineeringExperience}+ years of software engineering experience, including ${siteMetaData.totalAIMLExperience}+ years focused on AI/ML and Data Science: ${values(profile.focusAreas, `profile focus areas`).join(`, `)}. The site contains his work history, projects, and in-depth engineering blog posts. Contact: ${text(emailID, `contact email`)}.`;
+- [Home](${baseUrl}/): Portfolio overview, skills, and selected work.
+- [Projects](${projectsUrl}): Directory of engineering, AI/ML, and simulation projects.
+- [Blog](${blogUrl}): Technical articles and engineering notes.
+`;
+
+async function buildLlmsTxtSimple() {
+  let postsContent = '';
+
+  posts.forEach((post) => {
+    postsContent += `- [${post.title}](${blogUrl}/${post.slug}): ${post.llmsSummary}\n`;
+  });
+
+  let projectsContent = '';
+
+  projects.forEach((project) => {
+    projectsContent += `- [${project.title}](${projectsUrl}/${project.slug}): ${project.llmsSummary}\n`;
+  });
+
+  let template = `${intro}
+
+## Blog Posts
+
+${postsContent}
+
+## Projects
+
+${projectsContent}
+
+## Contact
+
+- Email: gautamnaik1994@gmail.com
+- [LinkedIn](${socialLinksMap['LinkedIn']})
+- [GitHub](${socialLinksMap['GitHub']})
+
+## Optional
+
+- [llms-full.txt](${baseUrl}/llms-full.txt): Expanded metadata-rich version with every published project, complete skill groups, and post metadata.
+- [Streamlit Apps](https://share.streamlit.io/user/gautamnaik1994): Live Gen AI and data science demos.
+- [Stack Overflow](https://stackoverflow.com/users/2376317/gautam-naik?tab=profile): Stack Overflow profile.
+`;
+
+  return template;
 }
 
-function aboutSection({ detailed }: DetailOption) {
-  const impact = achievements
-    .map(detailed ? detailedAchievement : compactAchievement)
-    .join(detailed ? `; ` : `, `);
+async function buildLlmsFullTxt() {
+  let postsContent = '';
 
-  if (!detailed) {
-    return section(
-      `About`,
-      `- ${text(profile.role)} ${text(profile.shortSummary)}.\n- Key results: ${impact}.`
-    );
-  }
+  posts.forEach((post) => {
+    postsContent += `- [${post.title}](${blogUrl}/${post.slug}): ${post.llmsSummary}\n`;
+    postsContent += `  - Categories: ${post.categories.join(', ')}\n`;
+    // postsContent += `  - Tags: ${post.tags.join(', ')}\n`;
+    if (post.keyTakeaways?.length) {
+      postsContent += `  - Key Takeaways:\n${post.keyTakeaways
+        .map((takeaway) => `    - ${takeaway}`)
+        .join('\n')}\n`;
+    } else {
+      postsContent += `  - Key Takeaways: None\n`;
+    }
+    postsContent += `  - Keywords: ${post.keywords.join(', ')}\n`;
+    postsContent += `  - Difficulty: ${post.difficulty}\n`;
+    if (post.prerequisites?.length) {
+      postsContent += `  - Prerequisites: ${post.prerequisites.join(', ')}\n`;
+    }
+    if (post.series) {
+      postsContent += `  - Series: ${post.series.name} (Order: ${post.series.order})\n`;
+    }
+    if (post.relatedPosts?.length) {
+      postsContent += `  - Related Posts: ${post.relatedPosts.join(', ')}\n`;
+    }
+    if (post.relatedProjects?.length) {
+      const links = post.relatedProjects.map((slug) => {
+        const project = projects.find((project) => project.slug === slug);
+        if (!project) {
+          throw new Error(
+            `Post "${post.slug}" references an unknown or unpublished project: "${slug}"`
+          );
+        }
+        return `[${project.title}](${projectsUrl}/${project.slug})`;
+      });
 
-  return section(
-    `About`,
-    `${text(profile.role)} with ${siteMetaData.totalAIMLExperience}+ years of dedicated AI/ML and Data Science expertise, backed by ${siteMetaData.totalSoftwareEngineeringExperience}+ years of overall software engineering experience. Strong foundation in ${text(profile.foundations)}, complemented by cloud architecture (${text(profile.cloudArchitecture)}) and backend development (${text(profile.backendDevelopment)}) to build and deploy scalable, production-ready AI/ML systems.
+      postsContent += `  - Related Projects: ${links.join(', ')}\n`;
+    }
+    // keyTakeaways
+  });
 
-Key achievements include ${impact}.
+  let projectsContent = '';
 
-${text(profile.closing)}`
-  );
-}
+  projects.forEach((project) => {
+    projectsContent += `- [${project.title}](${projectsUrl}/${project.slug}): ${project.llmsSummary}\n`;
+    projectsContent += `  - Category: ${project.category}\n`;
+    projectsContent += `  - Tech Stack: ${project.techStack.join(', ')}\n`;
+    let linksContent = project.links
+      .map((link) => {
+        const url = link.key.includes('Blog Link')
+          ? `${baseUrl}${link.value}`
+          : link.value;
+        return `    - [${link.key}](${url})`;
+      })
+      .join('\n');
+    projectsContent += `  - Links:\n${linksContent}\n`;
+  });
 
-function skillsSection({ detailed }: DetailOption) {
-  const published = skills.filter((skill) => skill.publish);
-  if (!published.length) throw new Error(`No published skills`);
+  let skillsContent = '';
 
-  if (!detailed) {
-    const lines = published.map((skill) => {
-      const technologies = skill.details
-        .flatMap((detail) => detail.value.slice(0, 4))
-        .slice(0, 12);
-      return `- **${text(skill.title)}**: ${text(skill.tagline)}. ${values(technologies, `${skill.title} technologies`).join(`, `)}.`;
+  skills.forEach((skill) => {
+    skillsContent += `- ${skill.title}\n`;
+    skill.details.forEach((detail) => {
+      skillsContent += `  - ${detail.key}: ${detail.value.join(', ')}\n`;
     });
-    return section(`Core Expertise`, lines.join(`\n`));
-  }
-
-  const blocks = published.map((skill) => {
-    const details = skill.details.map((detail) =>
-      field(detail.key, values(detail.value, `${detail.key} values`).join(`, `))
-    );
-    const appliedIn = skill.appliedIn
-      .map((item) =>
-        item.href ? link(item.label, item.href) : text(item.label)
-      )
-      .join(`, `);
-
-    return `### ${text(skill.title)}
-
-${text(skill.tagline)}.
-
-${details.join(`\n`)}
-${field(`Impact`, skill.impact)}
-${field(`Applied in`, appliedIn)}`;
+    skillsContent += `  - Applied In:\n`;
+    skill.appliedIn.forEach((applied) => {
+      const url =
+        applied.linkType === 'internal'
+          ? `${baseUrl}${applied.href}`
+          : applied.href;
+      skillsContent += `    - [${applied.label}](${url})\n`;
+    });
   });
-  return section(`Core Expertise`, blocks.join(`\n\n`));
-}
 
-function experienceSection({ jobs }: LlmsData) {
-  if (!jobs.length) throw new Error(`No work experience summaries`);
-  const lines = jobs.map(
-    (job) =>
-      `- **${link(`${text(job.role)} at ${text(job.title)}`, job.companyUrl)}** (${text(job.timeRange)}): ${text(job.summary)}`
-  );
-  return section(`Work Experience`, lines.join(`\n`));
-}
+  let template = `${intro}
 
-function projectsSection(projects: Project[], { detailed }: DetailOption) {
-  if (!projects.length) throw new Error(`No published projects`);
+## About
 
-  if (!detailed) {
-    const featured = projects.filter((project) => project.homepage);
-    if (!featured.length) throw new Error(`No featured projects`);
-    const lines = featured.map(
-      (project) =>
-        `- ${link(project.title, projectUrl(project))}: ${text(project.description)} (${text(project.category)})`
-    );
-    return section(`Featured Projects`, lines.join(`\n`));
-  }
+Builds and deploys production AI/ML systems, serverless cloud architectures, and full-stack web applications using Python, FastAPI, LangChain, PyTorch, and AWS (CDK, Lambda, DynamoDB, API Gateway, Docker).
 
-  const blocks = projects.map((project) => {
-    const details = project.details.map((detail) =>
-      field(detail.key, detail.value)
-    );
-    const links = project.links.map((item) => link(item.key, item.value));
-    return [
-      `### ${link(project.title, projectUrl(project))}`,
-      ``,
-      text(project.description),
-      ``,
-      field(`Category`, project.category),
-      ...details,
-      field(`Links`, links.join(`, `)),
-    ].join(`\n`);
-  });
-  return section(`Projects`, blocks.join(`\n\n`));
-}
+Key outcomes:
+- Boosted e-commerce profits by 15% with ML systems for sales forecasting and inventory optimization.
+- Reduced bounce rates by 70% using deep-learning text summarization.
+- Accelerated recruitment by 60% and cut recruiter workload by 50% with generative AI apps (LangChain, LLMs) for CV evaluation and interview automation.
 
-function blogSection(posts: Post[], { detailed }: DetailOption) {
-  if (!posts.length) throw new Error(`No blog posts`);
+## Skills
 
-  if (!detailed) {
-    const lines = posts.map(
-      (post) =>
-        `- ${link(post.title, postUrl(post))}: ${text(post.description)} (${date(post.date)}; ${values(post.categories, `${post.title} categories`).join(`, `)})`
-    );
-    return section(`Blog Posts`, lines.join(`\n`));
-  }
+${skillsContent}
 
-  const blocks = posts.map((post) => {
-    const meta = [
-      field(`URL`, postUrl(post)),
-      field(`Published`, date(post.date)),
-      field(`Updated`, date(post.updatedDate)),
-      field(
-        `Categories`,
-        values(post.categories, `${post.title} categories`).join(`, `)
-      ),
-      field(`Tags`, values(post.tags, `${post.title} tags`).join(`, `)),
-      field(
-        `Keywords`,
-        values(post.keywords, `${post.title} keywords`).join(`, `)
-      ),
-      field(`Reading time`, post.readingTime.text),
-    ];
-    return `### ${link(post.title, postUrl(post))}
+## Blog Posts
 
-${text(post.description)}
+${postsContent}
 
-${meta.join(`\n`)}`;
-  });
-  return section(`Blog Posts`, blocks.join(`\n\n`));
-}
+## Projects
 
-function contactSection() {
-  return section(
-    `Contact`,
-    [
-      `- Email: ${text(emailID, `contact email`)}`,
-      `- ${link(`LinkedIn`, socialUrl(`Linkedin`))}`,
-      `- ${link(`GitHub`, socialUrl(`Github`))}`,
-    ].join(`\n`)
-  );
-}
+${projectsContent}
 
-function optionalSection({ detailed }: DetailOption) {
-  const categoryLinks = categories.map(
-    (category) =>
-      `- ${link(`${category} posts`, `/blog/category/${text(categoryToSlugMap[category], `${category} category slug`)}`)}: All blog posts in the ${category} category.`
-  );
 
-  const fullLink = detailed
-    ? []
-    : [
-        `- ${link(`llms-full.txt`, `/llms-full.txt`)}: Expanded metadata-rich version with every published project, complete skill groups, and post metadata.`,
-      ];
+## Contact
 
-  return section(
-    `Optional`,
-    [
-      ...fullLink,
-      `- ${link(`All Projects`, `/projects`)}: Every software engineering and AI/ML project.`,
-      `- ${link(`All Blog Posts`, blogUrl)}: Complete archive of engineering articles and deep dives.`,
-      ...categoryLinks,
-      `- ${link(`Snips & Tips`, `https://gautamnaik1994.gitbook.io/snippets`)}: Quick code snippets, engineering notes, and practical tips.`,
-      `- ${link(`Streamlit Apps`, socialUrl(`Streamlit`))}: Live Gen AI and data science demos.`,
-      `- ${link(`Stack Overflow`, socialUrl(`Stack Overflow`))}: Q&A profile.`,
-    ].join(`\n`)
-  );
-}
+- Email: ${emailID}
+- [LinkedIn](${socialLinksMap['LinkedIn']})
+- [GitHub](${socialLinksMap['GitHub']})
 
-export async function buildLlmsTxt({ detailed }: DetailOption) {
-  const data = await loadLlmsData();
-  return `${[
-    header(data),
-    aboutSection({ detailed }),
-    skillsSection({ detailed }),
-    experienceSection(data),
-    projectsSection(data.projects, { detailed }),
-    blogSection(data.posts, { detailed }),
-    contactSection(),
-    optionalSection({ detailed }),
-  ].join(`\n\n`)}\n`;
+## Optional
+
+- [llms.txt](${baseUrl}/llms.txt): Concise version with summaries of all published posts and projects.
+- [Streamlit Apps](https://share.streamlit.io/user/gautamnaik1994): Live Gen AI and data science demos.
+- [Stack Overflow](https://stackoverflow.com/users/2376317/gautam-naik?tab=profile): Stack Overflow profile.
+`;
+
+  return template;
 }
 
 export function llmsResponse(content: string) {

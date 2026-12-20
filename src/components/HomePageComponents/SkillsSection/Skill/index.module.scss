@@ -15,7 +15,12 @@
   text-align: center;
   padding: 40px 20px;
 
-  background-color: var(--sideCardColor);
+  // background-color: var(--sideCardColor);
+  background: linear-gradient(
+    180deg,
+    var(--sideCardColor) 60%,
+    color-mix(in srgb, var(--accent) 8%, var(--sideCardColor)) 100%
+  );
   border-radius: var(--globalBorderRadius) var(--globalBorderRadius) 0 0;
   min-height: 350px;
 }
@@ -461,14 +466,68 @@
   margin-bottom: 40px;
 }
 
+.connector {
+  display: none;
+}
+
 @include tablet {
   .Skill {
+    position: relative;
+    --card-width: 340px;
+    --gap: 30px;
     background-color: initial;
     display: flex;
     gap: 30px;
     padding: 0;
     margin-bottom: 30px;
   }
+  .connector {
+    position: absolute;
+    display: block;
+    width: var(--gap);
+    height: 2px;
+    --color: var(--bodyColor);
+    background: var(--color);
+    top: 50%;
+    transform: translateY(-50%);
+    left: calc(var(--card-width) - var(--gap));
+    opacity: 0.2;
+    transition:
+      opacity 0.3s ease,
+      --color 0.3s ease;
+
+    &:after,
+    &:before {
+      content: '';
+      position: absolute;
+
+      background: var(--color);
+      display: block;
+    }
+    &:before {
+      --dimension: 10px;
+      width: var(--dimension);
+      height: var(--dimension);
+      border-radius: 50%;
+      left: -6px;
+      top: -4px;
+    }
+    &:after {
+      --dimension: 10px;
+      width: var(--dimension);
+      height: var(--dimension);
+      right: -5px;
+      top: -4px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+    }
+  }
+
+  .Skill:hover .connector {
+    opacity: 0.8;
+    --color: var(--accent);
+  }
+
   .proof-label {
     font-size: 14px;
   }
@@ -477,7 +536,20 @@
     flex: 0 0 310px;
     margin-bottom: 0;
     border-radius: var(--globalBorderRadius);
-    // @include connector-notch(100%, 50%);
+    position: relative;
+    --notch-radius: 10px;
+    --notch-y: 50%; /* Vertical position of the notches (e.g., 50% for center, or 110px) */
+
+    width: var(--card-width);
+    height: 180px;
+    border-radius: 16px;
+
+    // mask-image: radial-gradient(
+    //   circle var(--notch-radius) at 100% var(--notch-y),
+    //   transparent 98%,
+    //   #000 100%
+    // );
+    // mask-composite: intersect;
   }
   .info-sec {
     display: flex;
@@ -486,7 +558,19 @@
     padding: 25px;
     border-radius: var(--globalBorderRadius);
     flex: 1;
-    // @include connector-notch(0%, 50%);
+    // --notch-depth: 11px;
+    // --notch-height: 24px;
+
+    // clip-path: polygon(
+    //   0% 0%,
+    //   /* Top-left corner */ 100% 0%,
+    //   /* Top-right corner */ 100% 100%,
+    //   /* Bottom-right corner */ 0% 100%,
+    //   /* Bottom-left corner */ 0% calc(50% + (var(--notch-height) / 2)),
+    //   /* Bottom edge of triangle */ var(--notch-depth) 50%,
+    //   /* Inner tip of triangle */ 0% calc(50% - (var(--notch-height) / 2))
+    //     /* Top edge of triangle */
+    // );
   }
   .applied-item {
     font-size: 16px;

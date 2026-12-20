@@ -1,6 +1,7 @@
 ---
 title: Grassdoor
 image: grassdoorlogo.png
+slug: grassdoor
 order: 0
 publish: true
 externalProject: true

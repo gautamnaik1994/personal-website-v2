@@ -2,6 +2,7 @@
 title: Mwell
 image: mwell.png
 order: 4
+slug: mwell
 publish: false
 category: Software Engineering
 externalProject: true

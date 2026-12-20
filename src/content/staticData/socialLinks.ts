@@ -4,7 +4,7 @@ export const emailID = `gautamnaik1994@gmail.com`;
 
 const socialLinks: SocialLink[] = [
   {
-    key: `Github`,
+    key: `GitHub`,
     value: `https://github.com/gautamnaik1994`,
     iconClassName: `github`,
   },
@@ -15,7 +15,7 @@ const socialLinks: SocialLink[] = [
   },
 
   {
-    key: `Linkedin`,
+    key: `LinkedIn`,
     value: `https://www.linkedin.com/in/gautamnaik1994/`,
     iconClassName: `linkedin`,
   },
@@ -25,5 +25,15 @@ const socialLinks: SocialLink[] = [
     iconClassName: `stack-overflow-color`,
   },
 ];
+
+const socialLinksMap: Record<string, string> = socialLinks.reduce(
+  (acc, link) => {
+    acc[link.key] = link.value;
+    return acc;
+  },
+  {} as Record<string, string>
+);
+
+export { socialLinksMap };
 
 export default socialLinks;

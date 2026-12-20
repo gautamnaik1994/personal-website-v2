@@ -26,15 +26,19 @@ keywords:
     - production ai
 bannerImage: llm-fine-tuning.png
 llmsSummary: >-
-  An end-to-end, notebook-style guide explains how to fine-tune large language
-  models for specific use cases. It covers data strategies, parameter-efficient
-  methods such as LoRA and QLoRA, evaluation, and production deployment.
+  This practical guide explains supervised fine-tuning and compares full
+  fine-tuning with parameter-efficient methods such as LoRA and QLoRA. Its
+  hands-on example trains an instruction-tuned Gemma 3 270M model on the
+  Counsel Chat dataset using PyTorch, then covers inference, evaluation, and
+  AWS SageMaker deployment. The dataset contains mental-health-related text;
+  the example is not intended for medical advice, diagnosis, or production use.
 keyTakeaways:
-  - 'Fine-tuning adapts a pre-trained model to a specific use case.'
-  - 'Fine-tuning can improve performance on domain-specific tasks.'
-  - 'The post covers LoRA and QLoRA as parameter-efficient techniques.'
-  - 'Training data quality and formatting affect fine-tuning results.'
-  - 'The guide discusses model evaluation and production deployment.'
+  - 'Fine-tuning adapts a pretrained model’s behavior; retrieval-augmented generation (RAG) supplies external context without changing model weights.'
+  - 'The example uses supervised fine-tuning to train Gemma 3 270M to generate topic labels from Counsel Chat examples.'
+  - 'LoRA trains a small set of adapter parameters; QLoRA adds quantization to reduce memory use.'
+  - 'The tutorial covers chat-template formatting, masking the prompt tokens from the training loss, inference, and task-specific evaluation.'
+  - 'It includes steps for training and serving the model with AWS SageMaker.'
+  - 'Counsel Chat contains mental-health-related text; the example must not be used for real medical advice, diagnosis, or production systems.'
 llmsExclude: false
 series: null
 relatedPosts: null
@@ -44,7 +48,7 @@ prerequisites:
   - 'Python programming'
   - 'Basic machine learning and deep learning concepts'
   - 'Familiarity with large language models'
-canonicalUrl: null
+ 
 ---
 
 ## Introduction

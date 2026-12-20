@@ -1,6 +1,7 @@
 ---
 title: Gen AI Interview Bot
 image: gen-ai-interview-bot.png
+slug: gen-ai-interview-bot
 order: 10
 publish: true
 homepage: false

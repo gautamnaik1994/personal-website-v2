@@ -17,14 +17,14 @@ keywords:
   - keymap
 bannerImage: create-backup.png
 llmsSummary: >-
-  A Vim command can save a copy of the current file with a .bak extension in the
-  same directory. The article explains how :w, %, and the chosen extension
-  combine to create that backup.
+  This beginner Vim tip shows how to save the current buffer as a sibling backup
+  file by running :w %.bak. Vim appends .bak to the current filename, so a file
+  named example.txt is written as example.txt.bak.
 keyTakeaways:
-  - 'Run :w %.bak to write a copy of the current file with a .bak suffix.'
-  - ':w writes the file to disk.'
-  - '% represents the current file name.'
-  - 'The .bak suffix is an arbitrary extension that names the backup.'
+  - 'Run :w %.bak to write the current buffer to a backup file in the same directory.'
+  - ':w writes the buffer to disk, and % expands to the current file name.'
+  - '.bak is appended to the full filename; for example, example.txt becomes example.txt.bak.'
+  - 'The command creates a separate copy without changing the current buffer name.'
 llmsExclude: false
 series: null
 relatedPosts:
@@ -34,7 +34,7 @@ relatedProjects: null
 difficulty: beginner
 prerequisites:
   - 'Basic familiarity with Vim commands'
-canonicalUrl: null
+ 
 ---
 
 Sometimes we have to create a copy of the current working file, just for trying out some new thing or feature.

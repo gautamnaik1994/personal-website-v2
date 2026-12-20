@@ -1,6 +1,7 @@
 ---
 title: Gautam Blogs
 order: 7
+slug: gautam-blogs
 publish: true
 homepage: false
 category: Software Engineering

@@ -16,6 +16,8 @@ export async function getProjects(): Promise<Project[]> {
         `@/content/projects/${file}`
       );
 
+      let slug = frontmatter.slug;
+
       if (frontmatter.image) {
         banner = await import(`@/content/projects/${frontmatter.image}`);
         banner = banner.default;
@@ -23,8 +25,8 @@ export async function getProjects(): Promise<Project[]> {
 
       return {
         ...frontmatter,
-        slug: projectSlugFromFile(file),
         content,
+        slug,
         banner,
       };
     })

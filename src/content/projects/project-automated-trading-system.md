@@ -1,6 +1,7 @@
 ---
 title: Automated Trading System
 image: automated-trading-system.png
+slug: automated-trading-system
 order: 9
 publish: true
 homepage: true

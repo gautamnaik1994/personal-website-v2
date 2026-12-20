@@ -81,7 +81,7 @@ export default function SkillMeterFn({
   }, []);
 
   return (
-    <div className={`SkillMeter ${className ?? ``}`}>
+    <div className={`SkillMeter ${className ?? ``}`} title='My Knowledge Level'>
       <div
         className='Glass'
         ref={glassRef}

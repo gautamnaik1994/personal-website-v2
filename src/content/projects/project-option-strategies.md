@@ -1,6 +1,7 @@
 ---
 title: Option Strategies
 image: text-logo.png
+slug: option-strategies
 order: 8
 publish: true
 category: Software Engineering

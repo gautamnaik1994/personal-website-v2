@@ -16,23 +16,26 @@ keywords:
   - css-variables
 bannerImage: css-variable.png
 llmsSummary: >-
-  CSS custom properties let styles share and update values through var(). They
-  can be scoped to elements, provide fallbacks, and support dynamic styling
-  alongside preprocessors.
+  This beginner guide introduces CSS custom properties: declare values with
+  names beginning with --, then use them with var(). It explains global and
+  element-level scoping, fallback values, and runtime updates with JavaScript.
+  Examples show how custom properties support themes and reusable styles,
+  including with Sass and styled-components; they complement rather than
+  replace preprocessors.
 keyTakeaways:
-  - 'Declare reusable custom properties with names beginning with --.'
-  - 'Define properties in :root to make them available throughout the document.'
-  - 'Define properties on a selector to scope them to that element and its descendants.'
-  - 'Use the second argument of var() as a fallback when a property is unavailable.'
-  - 'Change a custom property with JavaScript using setProperty().'
-  - 'Custom properties can reduce repeated declarations, such as hover box-shadow values.'
+  - 'Declare a custom property with a -- prefix, such as --primary, and read it with var(--primary).'
+  - 'Define properties in :root for document-wide use, or on a selector to scope them to that element and its descendants.'
+  - 'Pass a second value to var() as a fallback, for example var(--primary, red).'
+  - 'Use JavaScript style.setProperty() to update a custom property at runtime, such as when changing a theme.'
+  - 'Override a property in a state selector such as :hover to reuse a declaration while changing one of its values.'
+  - 'Custom properties work alongside Sass and styled-components; preprocessors still provide features such as nesting and mixins.'
 llmsExclude: false
 series: null
 relatedPosts: null
 relatedProjects: null
 difficulty: beginner
 prerequisites: null
-canonicalUrl: null
+ 
 ---
 
 ## Introduction

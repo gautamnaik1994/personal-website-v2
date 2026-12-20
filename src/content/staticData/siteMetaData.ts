@@ -1,3 +1,4 @@
+import socialLinks from './socialLinks';
 const siteMetaData = {
   siteUrl: `https://www.gautamnaik.com`,
   ogImage: `https://www.gautamnaik.com/img/og-image.png`,
@@ -33,50 +34,9 @@ const siteMetaData = {
   ],
   profile: {
     headline: `Software Engineer, Data Scientist & AI/ML Engineer`,
-    role: `Machine Learning Engineer`,
-    shortSummary: `bridging software engineering and AI to build and deploy scalable, production-ready AI/ML systems end to end`,
-    foundations: `supervised and unsupervised learning, deep learning, natural language processing, and MLOps`,
-    cloudArchitecture: `AWS Lambda, CDK, and Docker`,
-    backendDevelopment: `Python, FastAPI, and DynamoDB`,
-    focusAreas: [
-      `Generative AI and multi-agent systems`,
-      `MLOps`,
-      `cloud-native microservices`,
-      `full-stack development`,
-    ],
-    achievements: {
-      ecommerceProfit: {
-        direction: `increase` as const,
-        percent: 15,
-        subject: `e-commerce profit`,
-        shortSubject: `e-commerce profit`,
-        method: `ML sales forecasting and inventory optimisation`,
-      },
-      bounceRate: {
-        direction: `reduction` as const,
-        percent: 70,
-        subject: `bounce rate`,
-        shortSubject: `bounce rate`,
-        method: `deep-learning text summarisation`,
-      },
-      hiringSpeed: {
-        direction: `increase` as const,
-        percent: 60,
-        subject: `hiring speed`,
-        shortSubject: `faster hiring`,
-        method: `Generative AI CV evaluation and interview automation`,
-      },
-      recruiterWorkload: {
-        direction: `reduction` as const,
-        percent: 50,
-        subject: `recruiter workload`,
-        shortSubject: `recruiter workload`,
-        method: `Generative AI CV evaluation and interview automation`,
-      },
-    },
-    closing: `I am passionate about applying combined ML and Data Science expertise to build impactful, scalable solutions and bridge the gap between software engineering and AI-driven innovation.`,
+    role: `AI ML Engineer`,
   },
+  totalExperience: 11,
   totalAIMLExperience: 8,
-  totalSoftwareEngineeringExperience: 11,
 };
 export default siteMetaData;
