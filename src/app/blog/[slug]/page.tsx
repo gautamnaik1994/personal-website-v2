@@ -42,7 +42,7 @@ export default async function Page({
   }: PostContent = post;
 
   return (
-    <main>
+    <main className='blog-page-main'>
       <div className={styles[`dot-pattern`]}></div>
       <article className={`${styles.article} blog-article`}>
         <div className={styles.headerImageWrapper}>

@@ -488,9 +488,9 @@ a {
   display: none;
 }
 
-// .blueprint-grid:has(~ article.blog-article) {
-//   display: none;
-// }
+.blueprint-grid:has(~ .blog-page-main) {
+  display: none;
+}
 
 header {
   view-timeline-name: --header-timeline;

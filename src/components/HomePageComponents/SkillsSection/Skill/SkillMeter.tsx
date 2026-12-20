@@ -81,7 +81,11 @@ export default function SkillMeterFn({
   }, []);
 
   return (
-    <div className={`SkillMeter ${className ?? ``}`} title='My Knowledge Level'>
+    <div
+      className={`SkillMeter ${className ?? ``}`}
+      title='My Knowledge Level'
+      style={{ '--order': `${order}` } as React.CSSProperties}
+    >
       <div
         className='Glass'
         ref={glassRef}
@@ -140,7 +144,6 @@ export default function SkillMeterFn({
           />
         </svg>
       </div>
-      {/* <div className='glass-shadow' /> */}
     </div>
   );
 }

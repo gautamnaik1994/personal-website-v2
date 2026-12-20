@@ -30,7 +30,11 @@ const SkillComponent = ({
         <div className={styles[`box-title`]}>{name}</div>
 
         <div className={styles['liquid-narrative']} aria-hidden='true'>
-          <SkillMeter level={level} order={order} />
+          <SkillMeter
+            level={level}
+            order={order}
+            className={styles['skill-meter']}
+          />
 
           <div className={styles['knowledge-distillation']}>
             <span className={styles['liquid-thread']} />

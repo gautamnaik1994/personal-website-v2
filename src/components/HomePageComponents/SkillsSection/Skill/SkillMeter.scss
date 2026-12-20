@@ -1,37 +1,35 @@
+// slow bob animation for SkillMeter
+
+// @keyframes bob_sphere {
+//   0% {
+//     transform: translateY(0px);
+//   }
+//   50% {
+//     transform: translateY(-5px);
+//   }
+//   100% {
+//     transform: translateY(0px);
+//   }
+// }
+
 .SkillMeter {
   --glassDims: 130px;
+  --anim-duration: 2s;
+  --bubble-swim-duration: 2s;
   text-align: center;
   position: relative;
   min-height: var(--glassDims);
-  .glass-shadow {
-    background: black;
-    height: calc(var(--glassDims) / 9);
-    width: calc(var(--glassDims) * 0.9);
-    border-radius: 50%;
-    margin: auto;
-    margin-top: 1rem;
-    filter: blur(9px);
-  }
+  animation: bob var(--anim-duration) infinite ease-in-out;
+  animation-delay: calc(var(--order) * 0.5s);
   @include desktop {
-    .glass-shadow {
-      transition:
-        filter 0.3s ease-in-out,
-        height 0.3s ease-in-out,
-        width 0.3s ease-in-out;
-    }
-    .Glass {
-      transition: transform 0.3s ease-in-out;
-    }
-    &:hover {
-      .Glass {
-        transform: translateY(-10px);
-      }
-      .glass-shadow {
-        filter: blur(10px);
-        height: calc(var(--glassDims) / 10);
-        width: calc(var(--glassDims) * 0.8);
-      }
-    }
+    // .Glass {
+    //   transition: transform 0.3s ease-in-out;
+    // }
+    // &:hover {
+    //   .Glass {
+    //     transform: translateY(-10px);
+    //   }
+    // }
   }
 }
 
@@ -72,13 +70,13 @@
 .LiquidBackground {
   animation:
     swim 200s infinite linear alternate,
-    bob 2s infinite ease-in-out;
+    bob var(--anim-duration) infinite ease-in-out;
 }
 
 .LiquidForeground {
   animation:
     swim 200s infinite linear alternate-reverse,
-    bob2 2s infinite ease-in-out;
+    bob2 var(--anim-duration) infinite ease-in-out;
 }
 
 .BubbleHolder {
@@ -94,7 +92,7 @@
     position: absolute;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.3);
-    animation: swim-up 2s infinite linear;
+    animation: swim-up var(--bubble-swim-duration) infinite linear;
     height: 10px;
     bottom: -5px;
     left: 50%;

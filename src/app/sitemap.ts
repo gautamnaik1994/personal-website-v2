@@ -76,7 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const projectPages: SitemapEntry[] = projects.map((project) => ({
-    url: `${baseUrl}/project/${project.slug}`,
+    url: `${baseUrl}/projects/${project.slug}`,
     changeFrequency: CHANGE_FREQUENCY_MONTHLY,
     priority: 0.8,
   }));
