@@ -1,9 +1,3 @@
 {
-    "git": {
-        "deploymentEnabled": {
-            "main": true,
-            "production": true,
-            "preview": false
-        }
-    }
+    "ignoreCommand": "[ \"$VERCEL_GIT_COMMIT_REF\" != \"main\" ] && [ \"$VERCEL_GIT_COMMIT_REF\" != \"production\" ]"
 }
