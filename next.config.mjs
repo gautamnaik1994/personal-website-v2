@@ -35,6 +35,14 @@ const nextConfig = {
   },
   images: {
     qualities: [100, 75],
+    minimumCacheTTL: 60 * 60 * 24 * 10, // 10 days
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'stackoverflow.com',
+        pathname: '/users/flair/**',
+      },
+    ],
   },
   webpack(config, { dev, isServer, webpack }) {
     if (dev && !isServer) {
@@ -43,6 +51,17 @@ const nextConfig = {
           test: /\.css$/,
           filename: '[file].map',
         })
+      );
+    }
+    // Next always bundles a polyfill-module (Array.prototype.at/flat/flatMap,
+    // Object.fromEntries/hasOwn, trimStart/trimEnd) into the client bundle.
+    // These are Baseline features, so drop it (PageSpeed "Legacy JavaScript").
+    if (!isServer) {
+      config.plugins.push(
+        new webpack.NormalModuleReplacementPlugin(
+          /build[\\/]polyfills[\\/]polyfill-module/,
+          path.resolve('src/utils/emptyPolyfill.js')
+        )
       );
     }
     config.module.rules.push({

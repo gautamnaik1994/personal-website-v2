@@ -107,7 +107,7 @@
   .value {
     font-size: 30px;
     margin-bottom: 10px;
-    font-family: 'Rajdhani', sans-serif;
+    font-family: var(--font-rajdhani), sans-serif;
     font-weight: 700;
     letter-spacing: 2px;
     min-width: 32px;

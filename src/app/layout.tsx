@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import { GoogleTagManager } from '@next/third-parties/google';
+import LazyGTM from '@/components/LazyGTM';
 // import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { Ubuntu } from 'next/font/google';
+import { Ubuntu, Rajdhani } from 'next/font/google';
 import 'sanitize.css';
 import 'sanitize.css/typography.css';
 import 'sanitize.css/forms.css';
@@ -20,6 +20,13 @@ const ubuntuFont = Ubuntu({
   subsets: ['latin'],
   style: ['normal', 'italic'],
   weight: ['400', '500', '700'],
+  display: 'swap',
+});
+
+const rajdhaniFont = Rajdhani({
+  variable: '--font-rajdhani',
+  subsets: ['latin'],
+  weight: '700',
   display: 'swap',
 });
 
@@ -104,8 +111,8 @@ export default function RootLayout({
       <head>
         <meta name='googlebot' content='all' />
       </head>
-      <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID || ``} />
-      <body className={ubuntuFont.variable} suppressHydrationWarning>
+      <LazyGTM gtmId={process.env.NEXT_PUBLIC_GTM_ID || ''} />
+      <body className={`${ubuntuFont.variable} ${rajdhaniFont.variable}`} suppressHydrationWarning>
         <BlueprintGrid />
         <Navbar />
         <Sidebar />

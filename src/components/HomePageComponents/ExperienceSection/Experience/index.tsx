@@ -55,11 +55,6 @@ const ExperienceComponent = ({ className = `` }: Props): React.ReactNode => {
     ${styles.Experience} 
     ${className}`}
     >
-      <link rel='preconnect' href='https://fonts.gstatic.com' />
-      <link
-        href='https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&display=swap&text=0123456789'
-        rel='stylesheet'
-      />
       <div className={styles.imgContainer}>
         <SolarSystem />
       </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import socialLinks from '@/content/staticData/socialLinks';
 import { SocialLink } from '@/types';
 import styles from './index.module.scss';
@@ -58,12 +59,10 @@ const LinkBox = (): React.ReactElement => {
           title='View my StackOverflow profile'
           rel='noreferrer'
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src='https://stackoverflow.com/users/flair/2376317.png?theme=dark'
-            loading='lazy'
-            width='208'
-            height='58'
+            width={208}
+            height={58}
             alt='profile for Gautam Naik at Stack Overflow, Q&amp;A for professional and enthusiast programmers'
             title='profile for Gautam Naik at Stack Overflow, Q&amp;A for professional and enthusiast programmers'
           />
