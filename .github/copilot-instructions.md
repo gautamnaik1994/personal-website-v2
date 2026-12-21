@@ -2,12 +2,10 @@
 
 ## Stack and commands
 
-- This is a Next.js 16 App Router site using React 19, strict TypeScript, Sass
-  modules, Markdown/MDX, Serwist, and Vercel deployment.
-- Use Node.js 26 from `.nvmrc` and pnpm with `pnpm-lock.yaml`. Check `node -v`
-  after any unexpectedly silent build; a valid build should produce a route
-  summary and `.next/BUILD_ID`.
-- Run commands from the repository root.
+- This personal portfolio and technical blog uses the Next.js 16 App Router,
+  React 19, strict TypeScript, Sass modules, Markdown/MDX, Serwist, and Vercel.
+- Run commands from the repository root with Node.js 26 (`nvm use`, per
+  [`.nvmrc`](../.nvmrc)) and pnpm with `pnpm-lock.yaml`.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -20,15 +18,15 @@ pnpm format
 pnpm format-md
 ```
 
-`pnpm build` uses webpack. The `analyze` script is the build with the Next.js
-bundle analyzer enabled and writes reports under `.next/analyze/`. `pnpm dev`
-clears `.next` before starting the webpack dev server. `format` formats
-TypeScript/JavaScript under `src`; `format-md` formats Markdown and MDX.
+`pnpm dev` clears `.next` before starting the dev server. Dev and production
+builds use Turbopack; `pnpm analyze` runs its `next experimental-analyze`
+command. `format` formats TypeScript/JavaScript under `src`; `format-md`
+formats Markdown and MDX. If a build exits without a route summary or
+`.next/BUILD_ID`, check `node -v` before treating it as successful.
 
-There is no automated test runner or `test` script, so there is no single-test
-command. Use type checking and a production build to validate changes. A build
-is especially important after content or routing changes because it exercises
-MD/MDX imports and `generateStaticParams`.
+No automated test suite is configured. Use `pnpm verify-types` (`tsc --noEmit`)
+for static checks and `pnpm build` to exercise MD/MDX imports and
+`generateStaticParams` after content or routing changes.
 
 `pnpm lint` currently fails while loading `typescript-eslint` because this
 repository uses TypeScript 7.0, which that toolchain does not support. The
@@ -43,50 +41,47 @@ before changing App Router, MDX, metadata, PWA, or framework configuration.
 This installed Next.js version has breaking changes and is the source of truth
 over older examples. Preserve the generated Next.js guidance blocks in
 `AGENTS.md`, and follow upgrade reminders emitted by `next dev` or `next build`.
-The repository's `.mcp.json` configures the `next-devtools` MCP server for
-installed-docs lookup and dev-server inspection, plus Playwright MCP for
-browser-based visual and interaction checks.
+The workspace [`.mcp.json`](../.mcp.json) configures Next.js DevTools for
+installed-docs lookup and dev-server inspection, and Playwright for browser
+checks. In VS Code Copilot, use **MCP: List Servers** to check their status.
+Both servers need `pnpm` on the Copilot process's `PATH`.
 
-In route pages and `generateMetadata`, treat App Router `params` as a promise:
-await it before reading dynamic segment values. Dynamic blog, category, and
-pagination routes are prerendered with `generateStaticParams`; keep the returned
-keys aligned with the bracketed segment names. These routes set
-`dynamicParams = false`, so runtime-only slugs or pages cannot be rendered.
+In pages, layouts, and `generateMetadata`, await App Router `params` before
+reading dynamic segment values. Blog posts, categories, listing pagination,
+and project details use `generateStaticParams` with `dynamicParams = false`.
+Keep returned keys aligned with the bracketed segment names; params outside
+the generated set cannot be rendered on demand.
 
 ## Architecture
 
 - `src/app/` is the route and metadata layer. `src/app/layout.tsx` owns the
   site-wide shell, font, global Sass, navigation/sidebar/footer, analytics, and
   decorative background components.
-- Pages and layouts are Server Components unless they opt into interactivity.
-  Keep filesystem-backed loading in server code and place state, effects,
-  browser APIs, WebGL, and event handlers in narrowly scoped `'use client'`
-  components.
+- Load content in server code. Keep state, effects, browser APIs, WebGL, and
+  event handlers in narrowly scoped `'use client'` components.
 - `src/content/` is the source of truth for portfolio data. `src/service/`
   discovers and imports that content at build time, `src/types.ts` defines the
   shared contracts, and route/page components render the typed results.
-  `src/service/contentIndex.ts` owns the webpack `import.meta.webpackContext`
-  calls; the service layer dynamically imports the indexed MD/MDX modules.
-- Blog, project, painting, and work-experience entries do not have a central
-  registry. Their services scan their content directories and dynamic-import
-  the matching Markdown/MDX files and colocated assets. Do not switch these
-  services to request-time `fs`/`readdir`: `src/content` is a build-time source
-  and is not guaranteed to be deployed with server functions. Add a new content
-  family by creating another context in `contentIndex.ts`, not by reading the
-  filesystem in a route.
+  `src/service/contentIndex.ts` uses only the keys from Turbopack's
+  `import.meta.glob`; the services dynamically import the compiled MD/MDX
+  modules and colocated media.
+- There is no central content registry. Add new content families via a glob in
+  `contentIndex.ts`. Do not use `fs`/`readdir` at request time: `src/content`
+  is a build-time source and is not guaranteed to ship with server functions.
 - `next.config.mjs` is the content build pipeline. It enables `.md` and `.mdx`,
   exports YAML frontmatter, calculates reading time and TOCs, generates heading
-  slugs, highlights code, imports media, converts Mermaid fences, and composes
-  the Serwist and bundle-analyzer wrappers. Preserve that wrapper composition
-  and the plugin order when extending the config.
+  slugs, highlights code, imports media, and converts Mermaid fences. Preserve
+  `withSerwist(withMDX(nextConfig))` and the plugin order. Turbopack requires
+  package-name strings for MDX plugins, absolute paths for local plugins, and
+  serializable options.
 - `src/mdx-components.tsx` maps Markdown/MDX HTML and custom tags to the site's
   shared components. Register new MDX-only components there; do not add ad hoc
   imports to every article.
 - `src/app/llms.txt/` and `src/app/llms-full.txt/` generate LLM-oriented site
   summaries through `src/service/llms.ts`, reusing the same typed content
-  services as the rendered pages. These routes are force-static, and the
-  builder validates required text, dates, arrays, and URLs, so malformed
-  portfolio content can fail a production build.
+  services as the rendered pages. Both routes are force-static and use
+  `llmsSummary` from post and project frontmatter. Unresolved `relatedProjects`
+  references in published posts fail the build of `/llms-full.txt`.
 
 ## Content and route conventions
 
@@ -95,12 +90,12 @@ keys aligned with the bracketed segment names. These routes set
 - Each post is a directory at `src/content/blog/<slug>/index.mdx`, with its
   images and diagrams colocated in that directory. The directory name becomes
   the URL slug; `frontmatter.slug` does not control the route.
-- `src/service/blog.ts` sorts posts by `date` descending and controls the page
-  size (`postsPerPage`), category filtering, featured posts, and circular
-  previous/next links. Treat `postsPerPage` as the single source of truth rather
-  than repeating its value elsewhere. Current behavior includes every indexed
-  blog directory: blog `publish` is typed but ignored, and future dates are not
-  hidden. Keep drafts outside `src/content/blog/` unless the loader is changed.
+- `getPosts` in `src/service/blog.ts` filters by `publish` and sorts newest
+  first without hiding future dates. Unpublished posts are still indexed,
+  imported, and enumerated by `generateStaticParams`; the page and layout
+  call `notFound()` for them. Keep unfinished MDX or missing media out of the
+  scanned directory. The same service controls category filtering, featured
+  posts, circular previous/next links, and the shared `postsPerPage` value.
 - Blog `bannerImage` must name a file in the same post directory. The services
   dynamically import the banner as a static Next.js image object.
 - Category labels in frontmatter must exactly match the `Category` values in
@@ -115,8 +110,8 @@ keys aligned with the bracketed segment names. These routes set
 - Mermaid code fences are rewritten by `src/utils/remarkMermaid.mjs` into the
   client-side `Mermaid` component. Use fenced `mermaid` blocks and keep the
   flowchart-only Mermaid bundle in mind when changing diagram support.
-- Colocated `.d2` files are source-only. The webpack rule treats them as raw text
-  so they do not render; use an exported SVG/other image in the post.
+- Colocated `.d2` files are source-only. A Turbopack raw rule lets template
+  imports tolerate them; embed an exported image to show the diagram.
 
 ### Projects, paintings, and work experience
 
@@ -124,8 +119,8 @@ keys aligned with the bracketed segment names. These routes set
   by `publish`, ordered by descending `order`, and grouped into the exact
   `AI & Machine Learning` and `Software Engineering` categories. Any `.md` file
   in the directory is discovered; the `project-` prefix is only a convention.
-  Project detail slugs come from the filename with `project-` and `.md`
-  removed, and the `/project/[slug]` route is prerendered from that service.
+  `frontmatter.slug` determines `/projects/[slug]` and is what blog entries
+  reference in `relatedProjects` (the project must be published).
 - `homepage` selects projects for the homepage. Project `image` values refer to
   colocated files and are dynamically imported as Next.js image objects.
 - Painting entries are `.md` files with colocated images, filtered by `publish`,
@@ -140,8 +135,8 @@ Content additions in the scanned directories are generally discovered
 automatically. A new public top-level route or discovery surface is not:
 consider the `NAVIGATION` entry in `src/utils/constant.ts`, page metadata,
 JSON-LD, sitemap entry, PWA manifest shortcut, and whether `llms.txt` should
-describe it. Blog metadata and sitemap entries are derived from the content
-services, while core route links in `src/app/sitemap.ts` and
+describe it. Blog and project detail sitemap entries are derived from the
+content services; core route links in `src/app/sitemap.ts` and
 `src/app/manifest.ts` are explicit.
 
 Pagination is coordinated across `src/service/blog.ts`, the two
@@ -163,8 +158,10 @@ hard-coded site identity values.
   `src/styles/globals.scss`. Reuse the existing CSS variables instead of
   introducing component-local theme colors when an equivalent token exists.
 - `src/styles/_mixins.scss` is injected into Sass modules by
-  `next.config.mjs`; `tablet`, `desktop`, `ipadPro`, and
-  `ipadProLandscape` mixins can be used without a local import.
+  `next.config.mjs` via an absolute `@use` path; `tablet`, `desktop`, `ipadPro`,
+  and `ipadProLandscape` work without local imports. Use `:global(.class)`
+  for each global class, including nested ones; Turbopack does not support
+  `:global { ... }` or `:global .class` in these modules.
 - Keep client components limited to interactive leaves. Data fetched by a
   Server Component and passed to a client boundary should remain serializable.
 - MDX presentation is centralized in `src/components/MDComponents/` and the
@@ -172,18 +169,20 @@ hard-coded site identity values.
   links, images, alerts, asides, and expandable sections.
 - The homepage metaball header is hand-written WebGL in
   `src/components/HomePageComponents/Header/MetaBallsV2/`; changes to it require
-  a real-browser visual check.
+  a real-browser visual check. For accessibility changes, the
+  [audit guide](../docs/accessibility-audit.md#test-method-and-scope) lists
+  representative routes and desktop, mobile, and keyboard checks.
 
 ## Generated and deployment-sensitive files
 
-- `src/app/sw.ts` is the Serwist service-worker source. The Next.js config emits
-  `public/sw.js` and related files, which are generated and gitignored; do not
-  edit the generated copies.
+- `src/app/serwist/[path]/route.ts` uses `@serwist/turbopack` and esbuild to
+  bundle `src/app/sw.ts` and prerender `/serwist/sw.js`. `SerwistProvider` in
+  the root layout registers that URL; the route allows root scope and
+  `next.config.mjs` sets no-cache headers. Production precaching includes
+  `public/`, so keep stale worker output such as `public/sw.js` out of it.
 - Global security headers and image quality options are configured in
-  `next.config.mjs`. Preserve the MDX, Serwist, and analyzer wrappers when
-  extending it.
+  `next.config.mjs`.
 - `NEXT_PUBLIC_FACEBOOK_APP_ID` and `NEXT_PUBLIC_GTM_ID` are optional public
   environment variables used by the root layout. Do not put secrets in either.
-- Vercel deployment behavior is configured in `vercel.json`. Public routes are
-  statically generated, so content import or `generateStaticParams` errors are
-  build-blocking.
+- The `ignoreCommand` in `vercel.json` skips Vercel builds on branches other
+  than `main` and `production`, including PR preview builds on feature branches.

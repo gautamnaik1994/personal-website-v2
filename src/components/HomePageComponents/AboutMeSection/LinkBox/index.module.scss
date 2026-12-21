@@ -12,60 +12,60 @@
     margin-bottom: 6px;
     margin-top: 20px;
   }
-  :global {
-    .link-list {
+  // Classes come from AboutMe.mdx, so they are global. Turbopack only
+  // supports the function form of :global.
+  :global(.link-list) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    :global(.icon-open-new-tab) {
+      display: none;
+    }
+    a {
+      color: var(--bodyColor);
+      line-height: 2rem;
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      .icon-open-new-tab {
-        display: none;
-      }
-      a {
-        color: var(--bodyColor);
-        line-height: 2rem;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 0 8px;
-        border-radius: 5px;
-        margin: 0px -8px;
-        transition: background 0.1s;
-        &:hover {
-          background: rgb(128 128 128 / 27%);
-          .icon-open-new-tab {
-            display: inline-block;
-          }
+      align-items: center;
+      gap: 10px;
+      padding: 0 8px;
+      border-radius: 5px;
+      margin: 0px -8px;
+      transition: background 0.1s;
+      &:hover {
+        background: rgb(128 128 128 / 27%);
+        :global(.icon-open-new-tab) {
+          display: inline-block;
         }
       }
     }
-    i {
-      font-size: 20px;
+  }
+  i {
+    font-size: 20px;
+  }
+  :global(.icon-cake) {
+    color: #b178f4;
+  }
+  :global(.icon-email) {
+    color: #7af478;
+  }
+  :global(.icon-marker) {
+    color: #ff8c32;
+  }
+  :global(.masters-link) {
+    color: var(--bodyColor);
+    span {
+      color: var(--primary);
     }
-    .icon-cake {
-      color: #b178f4;
-    }
-    .icon-email {
-      color: #7af478;
-    }
-    .icon-marker {
-      color: #ff8c32;
-    }
-    .masters-link {
-      color: var(--bodyColor);
-      span {
-        color: var(--primary);
-      }
-    }
-    .edu-item {
-      display: flex;
-      gap: 5px;
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
-    .stack-badge {
-      margin-top: 10px;
-      display: block;
-    }
+  }
+  :global(.edu-item) {
+    display: flex;
+    gap: 5px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  :global(.stack-badge) {
+    margin-top: 10px;
+    display: block;
   }
   @include tablet {
     flex: 0 0 300px;

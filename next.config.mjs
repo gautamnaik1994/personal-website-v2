@@ -1,76 +1,37 @@
-// Import the MDX plugin
 import createMDX from '@next/mdx';
-import path from 'path';
-import remarkMdxTocWithSlugs from '@altano/remark-mdx-toc-with-slugs';
-import readingTime from 'remark-reading-time';
-import readingMdxTime from 'remark-reading-time/mdx.js';
-import rehypeSlug from 'rehype-slug';
-import rehypeMdxImportMedia from 'rehype-mdx-import-media';
-// import rehypeShiki from '@shikijs/rehype';
-import remarkFrontmatter from 'remark-frontmatter';
-import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
-import rehypeUnwrapImages from 'rehype-unwrap-images';
-import withSerwistInit from '@serwist/next';
-import rehypePrettyCode from 'rehype-pretty-code';
-import withBundleAnalyzer from '@next/bundle-analyzer';
-import remarkMermaid from './src/utils/remarkMermaid.mjs';
-const currentDir = path.resolve(process.cwd());
+import { fileURLToPath } from 'node:url';
+import { withSerwist } from '@serwist/turbopack';
 
-console.log(currentDir);
-
-const withSerwist = withSerwistInit({
-  swSrc: 'src/app/sw.ts',
-  swDest: 'public/sw.js',
-});
+const mixinsPath = fileURLToPath(
+  new URL('./src/styles/_mixins.scss', import.meta.url)
+);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Configure pageExtensions to support MDX
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx', 'md'],
   sassOptions: {
-    additionalData: `
-    @use "/src/styles/mixins.scss" as *;
-    `,
-    includePaths: ['src/styles'],
+    // Injected into every SCSS file. Absolute path: Turbopack's Sass worker
+    // resolves neither root-relative `@use` paths nor relative includePaths.
+    additionalData: `@use "${mixinsPath}" as *;`,
   },
   images: {
     qualities: [100, 75],
     minimumCacheTTL: 60 * 60 * 24 * 10, // 10 days
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'stackoverflow.com',
-        pathname: '/users/flair/**',
-      },
+      // {
+      //   protocol: 'https',
+      //   hostname: 'stackoverflow.com',
+      //   pathname: '/users/flair/**',
+      // },
     ],
   },
-  webpack(config, { dev, isServer, webpack }) {
-    if (dev && !isServer) {
-      config.plugins.push(
-        new webpack.SourceMapDevToolPlugin({
-          test: /\.css$/,
-          filename: '[file].map',
-        })
-      );
-    }
-    // Next always bundles a polyfill-module (Array.prototype.at/flat/flatMap,
-    // Object.fromEntries/hasOwn, trimStart/trimEnd) into the client bundle.
-    // These are Baseline features, so drop it (PageSpeed "Legacy JavaScript").
-    if (!isServer) {
-      config.plugins.push(
-        new webpack.NormalModuleReplacementPlugin(
-          /build[\\/]polyfills[\\/]polyfill-module/,
-          path.resolve('src/utils/emptyPolyfill.js')
-        )
-      );
-    }
-    config.module.rules.push({
-      test: /\.d2$/,
-      use: [], // no loader → Next.js ignores .d2 files
-      type: 'asset/source', // optional, prevents Next from choking
-    });
-
-    return config;
+  turbopack: {
+    rules: {
+      // .d2 diagram sources sit next to blog images and can be matched by the
+      // template `import()`s in service/blog.ts; load them as inert strings.
+      '*.d2': { type: 'raw' },
+    },
   },
   async headers() {
     return [
@@ -131,12 +92,9 @@ const nextConfig = {
         ],
       },
       {
-        source: '/sw.js',
+        // Service worker served by src/app/serwist/[path]/route.ts
+        source: '/serwist/:path*',
         headers: [
-          {
-            key: 'Content-Type',
-            value: 'application/javascript; charset=utf-8',
-          },
           {
             key: 'Cache-Control',
             value: 'no-cache, no-store, must-revalidate',
@@ -183,27 +141,27 @@ const rehypeSlugOptions = {
   prefix: 'c-h-',
 };
 
+// Plugins are given as module names/paths (not functions) so Turbopack can
+// pass them to the MDX loader; their options must be serializable.
 const withMDX = createMDX({
   extension: /\.(md|mdx)$/,
   options: {
     remarkPlugins: [
-      remarkMdxTocWithSlugs,
-      readingTime,
-      readingMdxTime,
-      remarkFrontmatter,
-      remarkMdxFrontmatter,
-      remarkMermaid,
+      '@altano/remark-mdx-toc-with-slugs',
+      'remark-reading-time',
+      'remark-reading-time/mdx.js',
+      'remark-frontmatter',
+      'remark-mdx-frontmatter',
+      // Absolute path: the loader's require.resolve can't resolve `./` paths.
+      fileURLToPath(new URL('./src/utils/remarkMermaid.mjs', import.meta.url)),
     ],
     rehypePlugins: [
-      rehypeUnwrapImages,
-      [rehypePrettyCode, rehypePrettyCodeOptions],
-      [rehypeSlug, rehypeSlugOptions],
-      rehypeMdxImportMedia,
+      'rehype-unwrap-images',
+      ['rehype-pretty-code', rehypePrettyCodeOptions],
+      ['rehype-slug', rehypeSlugOptions],
+      'rehype-mdx-import-media',
     ],
   },
 });
 
-// Use the MDX plugin
-export default withBundleAnalyzer({
-  enabled: process.env.ANALYZE === 'true',
-})(withSerwist(withMDX(nextConfig)));
+export default withSerwist(withMDX(nextConfig));

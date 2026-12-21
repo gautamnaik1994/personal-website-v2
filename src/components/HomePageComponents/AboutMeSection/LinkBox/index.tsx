@@ -59,7 +59,7 @@ const LinkBox = (): React.ReactElement => {
           title='View my StackOverflow profile'
           rel='noreferrer'
         >
-          <Image
+          <img
             src='https://stackoverflow.com/users/flair/2376317.png?theme=dark'
             width={208}
             height={58}

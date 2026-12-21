@@ -30,6 +30,7 @@ export default async function PaintingsPage() {
 
   return (
     <>
+      <header />
       <HeroFn title='Digital Paintings' />
       <Container className={styles.container}>
         <PaintingList paintings={paintings} />

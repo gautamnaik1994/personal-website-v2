@@ -17,21 +17,16 @@
   small {
     display: block;
   }
-  .social-links {
-    a {
-      font-size: 20px;
-      & + a {
-        margin-left: 15px;
-      }
-    }
-    i:before {
-      color: var(--bodyColor);
+}
+
+.social-links {
+  a {
+    font-size: 20px;
+    & + a {
+      margin-left: 15px;
     }
   }
-  @include tablet {
-    .social-links {
-      // display: none;
-    }
+  i:before {
+    color: var(--bodyColor);
   }
-  // add linear gradient
 }

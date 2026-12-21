@@ -1,18 +1,22 @@
 {
     "mcpServers": {
         "next-devtools": {
+            "type": "stdio",
             "command": "pnpm",
             "args": [
                 "dlx",
                 "next-devtools-mcp@latest"
-            ]
+            ],
+            "tools": ["*"]
         },
         "playwright": {
+            "type": "stdio",
             "command": "pnpm",
             "args": [
                 "dlx",
                 "@playwright/mcp@latest"
-            ]
+            ],
+            "tools": ["*"]
         }
     }
 }

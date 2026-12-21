@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import LazyGTM from '@/components/LazyGTM';
 // import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { SerwistProvider } from '@serwist/turbopack/react';
 import { Ubuntu, Rajdhani } from 'next/font/google';
 import 'sanitize.css';
 import 'sanitize.css/typography.css';
@@ -113,13 +114,15 @@ export default function RootLayout({
       </head>
       <LazyGTM gtmId={process.env.NEXT_PUBLIC_GTM_ID || ''} />
       <body className={`${ubuntuFont.variable} ${rajdhaniFont.variable}`} suppressHydrationWarning>
-        <BlueprintGrid />
-        <Navbar />
-        <Sidebar />
-        {children}
-        <OuterLinks />
-        <Footer />
-        <SpeedInsights />
+        <SerwistProvider swUrl='/serwist/sw.js'>
+          <BlueprintGrid />
+          <Navbar />
+          <Sidebar />
+          {children}
+          <OuterLinks />
+          <Footer />
+          <SpeedInsights />
+        </SerwistProvider>
       </body>
     </html>
   );
